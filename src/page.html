@@ -86,7 +86,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:6px 0 2px}input[list
 .big{font-size:24px;font-weight:800}.mute{color:var(--mute);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
 .saldo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700;text-align:left}.lv{flex:1 0 100%;display:block}.lv small{font-weight:500;opacity:.85}.lv>i{display:block;height:6px;border-radius:3px;background:#ffffff33;overflow:hidden;margin-top:3px}.lv>i>i{display:block;height:100%;background:#f0c75a;border-radius:3px;transition:width .6s}
-#petunjuk:empty{display:none}.menu td:last-child{text-align:right;white-space:nowrap;font-weight:600}.menu td{overflow-wrap:anywhere}.trayek.pendek{max-height:260px}.trayek button.on{background:#fff4d6}.jamrow[hidden]{display:none}#toko h2{margin:4px 0}#toko p{margin:6px 0}.toko-label{font-weight:700}.arah{display:block;font-size:13px;line-height:1.35;margin:4px 0}.arah>span{display:flex;gap:7px;align-items:flex-start;margin:4px 0}.arah small{display:inline!important;color:var(--mute)}.panah{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--r);flex:none;vertical-align:middle}.arah.penuh{margin:8px 0}.arah.penuh>div{display:flex;gap:7px;padding:5px 0;border-top:1px solid #eee}.panah-peta{background:none;border:0}.kepala{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.misi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee;min-height:40px}.misi small{color:var(--mute);white-space:nowrap}.misi button{padding:7px 14px;white-space:nowrap}.misi.beres span{color:var(--mute)}#harian p{margin:4px 0 0}.ada-rute #harian,#view:has(#hasil:not(:empty)) #harian{display:none}
+#petunjuk:empty{display:none}.menu td:last-child{text-align:right;white-space:nowrap;font-weight:600}.menu td{overflow-wrap:anywhere}.trayek.pendek{max-height:260px}.trayek button.on{background:#fff4d6}.jamrow[hidden]{display:none}#toko h2{margin:4px 0}#toko p{margin:6px 0}.toko-label{font-weight:700}.arah{display:block;font-size:13px;line-height:1.35;margin:4px 0}.arah>span{display:flex;gap:7px;align-items:flex-start;margin:4px 0}.arah small{display:inline!important;color:var(--mute)}.panah{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--r);flex:none;vertical-align:middle}.arah.penuh{margin:8px 0}.arah.penuh>div{display:flex;gap:7px;padding:5px 0;border-top:1px solid #eee}.panah-peta{background:none;border:0}.cari-iklan{margin:6px 0 2px}.cari-iklan input{padding:10px 44px 10px 12px}.cari-iklan input::-webkit-search-cancel-button{display:none}.cari-iklan .x{top:1px}@media(max-width:959px){.leaflet-container:has(.leaflet-popup) .leaflet-control-zoom{display:none}}.kepala{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.misi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee;min-height:40px}.misi small{color:var(--mute);white-space:nowrap}.misi button{padding:7px 14px;white-space:nowrap}.misi.beres span{color:var(--mute)}#harian p{margin:4px 0 0}.ada-rute #harian,#view:has(#hasil:not(:empty)) #harian{display:none}
 .pilah{display:flex;gap:4px;background:#eee5de;border-radius:10px;padding:4px;margin-top:10px}.pilah button{flex:1;border:0;background:none;padding:8px 4px;font-size:14px}.pilah button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0003}.bag{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#faf5f1;padding:6px 12px;border-bottom:1px solid #eee;font-size:13px}.bag button{padding:5px 10px;font-size:13px}
 .tebak{display:grid;grid-template-columns:1fr 1fr}.tebak button{min-height:52px;font-size:17px;font-weight:700}.tebak button:disabled{cursor:default;opacity:.55;color:var(--ink)}.tebak button.betul{opacity:1;background:#e7f6ec;border-color:#127a3e;color:#127a3e}.tebak button.salah{opacity:1;background:#fdecec;border-color:var(--r);color:var(--r)}.lebar1{width:100%;min-height:48px}
 .dapat{color:#127a3e;font-size:20px;white-space:nowrap}.kabar{list-style:none;margin:8px 0;padding:8px 12px;background:#fff4d6;border-radius:10px;font-weight:600}.kabar li{margin:3px 0}.aksi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.aksi button{min-height:46px;padding:9px 6px}.struk{border-top:1px solid #eee;padding-top:8px}.struk summary{cursor:pointer;font-weight:600;min-height:32px}
@@ -806,7 +806,7 @@ function akses(a){const k=kunciIklan(a);if(cacheAkses.has(k))return cacheAkses.g
  const h={trayek,tujuan};cacheAkses.set(k,h);return h}
 const chipTrayek=(t,n)=>t.slice(0,n).map(x=>chip(x.l)).join(' ')+(t.length>n?` <small style="display:inline">+${t.length-n} trayek lain</small>`:'');
 const kecIklan=a=>a.user?WIL[P[a.i][4]]?.[2]||'':'';
-let fk='',fl='',fc='',ft='',urutTurun=false,hal=0,formIklan,petaForm,pinForm,titikRute;
+let fq='',fk='',fl='',fc='',ft='',urutTurun=false,hal=0,formIklan,petaForm,pinForm,titikRute;
 function isiDaftar(){const box=$('#d-iklan');if(!box)return;
  const semua=[...iklanPengguna(),...ADS],urut=x=>[...new Set(x)].filter(Boolean).sort((a,b)=>a.localeCompare(b,'id'));
  const opsi=(id,awal,isi,v)=>$(id).innerHTML=`<option value="">${awal}</option>`+isi.map(x=>`<option value="${esc(x)}" ${x===v?'selected':''}>${esc(x)}</option>`).join('');
@@ -816,7 +816,8 @@ function isiDaftar(){const box=$('#d-iklan');if(!box)return;
  const ada=new Set(semua.flatMap(a=>akses(a).trayek.map(t=>t.k)));if(ft)ada.add(ft);
  $('#d-tra').innerHTML='<option value="">Semua trayek</option>'+Object.entries(MODE).map(([m,v])=>{const o=[...uniqRoutes].filter(([k,l])=>l.m===m&&ada.has(k)).sort((x,y)=>x[1].r.localeCompare(y[1].r,'id',{numeric:true}));
   return o.length?`<optgroup label="${v[0]}">${o.map(([k,l])=>`<option value="${esc(k)}" ${k===ft?'selected':''}>${esc(l.r)} · ${esc(l.n)}</option>`).join('')}</optgroup>`:''}).join('');
- const hasil=semua.filter(a=>(!fk||a.kategori===fk)&&(!fl||a.daerah.includes(fl))&&(!fc||kecIklan(a)===fc)&&(!ft||akses(a).trayek.some(t=>t.k===ft)));
+ const kataIklan=fq.toLowerCase().split(/\s+/).filter(Boolean),teksIklan=a=>[a.nama,a.promo,a.toko,a.menu].filter(Boolean).join(' ').toLowerCase();   // semua kata harus ada di judul, promo, nama toko, atau daftar produk
+ const hasil=semua.filter(a=>kataIklan.every(k=>teksIklan(a).includes(k))&&(!fk||a.kategori===fk)&&(!fl||a.daerah.includes(fl))&&(!fc||kecIklan(a)===fc)&&(!ft||akses(a).trayek.some(t=>t.k===ft)));
  // urut abjad; iklan yang diskonnya sedang aktif selalu di depan
  const punya=a=>aktif(vouchers[kunciIklan(a)])?0:1;
  hasil.sort((x,y)=>punya(x)-punya(y)||(urutTurun?-1:1)*x.nama.localeCompare(y.nama,'id',{sensitivity:'base'}));hasilIklan=hasil;
@@ -825,7 +826,7 @@ function isiDaftar(){const box=$('#d-iklan');if(!box)return;
  const kol=lebar?Math.max(2,Math.floor(box.clientWidth/200)):2,brs=lebar?Math.max(1,Math.floor((box.clientHeight+10)/190)):3,per=kol*brs,jml=Math.max(1,Math.ceil(hasil.length/per));
  hal=Math.min(Math.max(hal,0),jml-1);box.style.gridTemplateColumns=`repeat(${kol},minmax(0,1fr))`;box.classList.toggle('padat',lebar&&(box.clientHeight+10)/brs<235);box.style.gridTemplateRows=lebar?`repeat(${brs},minmax(0,1fr))`:'';
  const tampil=hasil.slice(hal*per,(hal+1)*per);
- $('#d-jml').textContent=`${hasil.length} iklan`;$('#d-reset').hidden=!(fk||fl||fc||ft);
+ $('#d-jml').textContent=`${hasil.length} iklan`;$('#d-reset').hidden=!(fq||fk||fl||fc||ft);
  $('#d-hal').textContent=`Halaman ${hal+1} dari ${jml}`;$('#d-prev').disabled=!hal;$('#d-next').disabled=hal>=jml-1;
  box.innerHTML=tampil.map((a,n)=>{const v=vouchers[kunciIklan(a)],t=akses(a).trayek,x=ft&&t.find(y=>y.k===ft);
   return`<button class="toko" data-n="${n}"><span class="muka" style="background:${esc(a.warna)}">${esc(a.ikon)}</span><span class="diskon ${aktif(v)?'aktif':''}">${aktif(v)?`✅ Diskon ${v.d}% aktif`:a.ref?'🛒 Afiliasi Shopee':'🎁 Diskon s.d. 20%'}</span>
@@ -842,11 +843,13 @@ async function muatFoto(daftar,box){const no=++giliranFoto,antre=daftar.map((a,n
 let tundaUkur;addEventListener('resize',()=>{clearTimeout(tundaUkur);tundaUkur=setTimeout(()=>{if(panel==='iklan')isiDaftar()},150)});
 function halamanIklan(){
  $('#etalase').innerHTML=`<div class="row kepala"><h2>🏪 Etalase UMKM</h2><span class="row"><b id="d-jml" role="status"></b><button id="d-reset">Hapus saringan</button><button class="ke-form pri" id="d-form">📣 Pasang iklan</button></span></div>
+ <div class="field cari-iklan"><input id="d-cari" type="search" aria-label="Cari iklan" placeholder="🔍 Cari judul iklan, nama toko, atau produk" autocomplete="off"><button class="x" id="d-cari-x" aria-label="Hapus kata kunci">✕</button></div>
  <div class="saringan"><div><label for="d-urut">Urutkan</label><select id="d-urut"><option value="">Nama A–Z</option><option value="1" ${urutTurun?'selected':''}>Nama Z–A</option></select></div><div><label for="d-kat">Kategori</label><select id="d-kat"></select></div><div><label for="d-tra">Trayek menuju lokasi</label><select id="d-tra"></select></div><div><label for="d-lok">Kota / kabupaten</label><select id="d-lok"></select></div><div><label for="d-kec">Kecamatan</label><select id="d-kec"></select></div></div>
  <div id="d-iklan"></div><div class="halaman"><button id="d-prev">‹ Sebelumnya</button><span id="d-hal" role="status"></span><button id="d-next">Berikutnya ›</button></div>`;
  const ubah=f=>e=>{f(e.target.value);hal=0;gambarIklan()},pindah=n=>()=>{hal+=n;isiDaftar();if(innerWidth<960)$('#etalase').scrollIntoView()};
+ const C=$('#d-cari');C.value=fq;C.oninput=ubah(v=>fq=v.trim());$('#d-cari-x').onclick=ubah(()=>{fq=C.value='';C.focus()});
  $('#d-urut').onchange=ubah(v=>urutTurun=!!v);$('#d-kat').onchange=ubah(v=>fk=v);$('#d-tra').onchange=ubah(v=>ft=v);
- $('#d-lok').onchange=ubah(v=>{fl=v;fc=''});$('#d-kec').onchange=ubah(v=>fc=v);$('#d-reset').onclick=ubah(()=>fk=fl=fc=ft='');
+ $('#d-lok').onchange=ubah(v=>{fl=v;fc=''});$('#d-kec').onchange=ubah(v=>fc=v);$('#d-reset').onclick=ubah(()=>{fq=fk=fl=fc=ft='';C.value=''});
  $('#d-prev').onclick=pindah(-1);$('#d-next').onclick=pindah(1);
  $('#d-form').onclick=()=>formIklan.scrollIntoView({behavior:'smooth'});
  gambarIklan();
@@ -867,7 +870,7 @@ function setForm(rute,stops,kunci=''){const box=$('#isian');
  if(rute===isianRute)return;isianRute=rute;if(rute)ruteTerakhir=rute;
  if(!rute){box.innerHTML='';return}
  box.innerHTML='<p class="row actions"><button id="ke-iklan">📣 Lihat atau pasang iklan di rute ini</button></p>';
- $('#ke-iklan').onclick=()=>{fk=fl=fc='';ft=kunci;bukaPanel('iklan');gambarIklan();
+ $('#ke-iklan').onclick=()=>{fq=fk=fl=fc='';ft=kunci;bukaPanel('iklan');gambarIklan();
   titikRute.clearLayers();const h=[...new Set(stops)];
   h.forEach(i=>L.circleMarker([P[i][1],P[i][2]],{radius:6,color:'#9b1c1c',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(name(i)).on('click',e=>{L.DomEvent.stopPropagation(e);pilihTitik([P[i][1],P[i][2]],labelOf.get(i))}).addTo(titikRute));
   petaForm.fitBounds(L.latLngBounds(h.map(i=>[P[i][1],P[i][2]])),{padding:[20,20],maxZoom:16});formIklan.scrollIntoView({behavior:'smooth',block:'nearest'})}}
