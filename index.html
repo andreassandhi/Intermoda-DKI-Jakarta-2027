@@ -933,8 +933,8 @@ function info(id){const el=$('#'+id),out=$('#i-wil-'+id);if(!out)return;const i=
 function suggest(id){const el=$('#'+id),box=$('#s-'+id);
  const show=()=>{info(id);const q=el.value.trim().toLowerCase();
   if(q.length<2){box.innerHTML='';return}
-  // ketik langsung selalu mencari di semua wilayah; yang cocok dengan saringan asal ditaruh paling atas
-  const luar=s=>id==='dari'&&wf[0]&&!inWil(s.i)?1:0;
+  // ketik langsung selalu mencari di semua wilayah; yang cocok dengan saringan wilayah ditaruh paling atas
+  const luar=s=>WF[id]?.f[0]&&!inWil(id,s.i)?1:0;
   const hit=allStops.filter(s=>s.key.includes(q)).sort((a,b)=>luar(a)-luar(b)||(b.key.startsWith(q)-a.key.startsWith(q))||a.label.localeCompare(b.label)).slice(0,30);
   box.innerHTML=hit.length?hit.map(s=>`<button data-l="${esc(s.label)}">${esc(s.label)}<small>${esc(wilText(s.i))}</small><small>Angkutan: ${[...new Set(ADJ.served[s.i].map(([n])=>DATA.lines[n].r))].slice(0,6).map(esc).join(', ')}${luar(s)?' · di luar saringan wilayah':''}</small></button>`).join(''):'<button disabled>Tidak ditemukan. Coba nama halte, stasiun, atau jalan lain.</button>'};
  el.oninput=show;
@@ -943,46 +943,47 @@ function suggest(id){const el=$('#'+id),box=$('#s-'+id);
  box.onclick=e=>{const b=e.target.closest('button[data-l]');if(!b)return;el.value=b.dataset.l;box.innerHTML='';info(id);el.blur()};
  document.querySelector(`[data-x="${id}"]`).onclick=()=>{el.value='';box.innerHTML='';info(id);el.focus()};
 }
-// ===== SARING ASAL PER WILAYAH =====
+// ===== SARING ASAL & TUJUAN PER WILAYAH (saringan sendiri-sendiri) =====
 const WIL=DATA.wil,LVL=['Provinsi','Kota / Kabupaten','Kecamatan','Kelurahan'];
-let wf=['','','',''],wOpen=false;
-const inWil=i=>{const w=WIL[P[i][4]];return !!w&&wf.every((v,n)=>!v||w[n]===v)};
-const wStops=()=>allStops.filter(s=>inWil(s.i));
-function wilBox(){return `<details class="wil" id="wil" ${wOpen?'open':''}><summary>📍 Saring per wilayah<span id="wnama"></span></summary><div class="grid">${LVL.map((t,n)=>`<div><label for="w${n}">${t}</label><select id="w${n}" data-n="${n}"></select></div>`).join('')}</div><div id="wres"></div></details>`}
-function fillWil(){
- const pilih=wf.filter(Boolean).at(-1);$('#wnama').textContent=pilih?` · ${pilih}`:'';
-  LVL.forEach((t,n)=>{const el=$('#w'+n),opts=[...new Set(WIL.filter(w=>wf.slice(0,n).every((v,k)=>!v||w[k]===v)).map(w=>w[n]))].sort((a,b)=>a.localeCompare(b));
+const WF={dari:{f:['','','',''],buka:false},ke:{f:['','','',''],buka:false}};
+const inWil=(id,i)=>{const w=WIL[P[i][4]];return !!w&&WF[id].f.every((v,n)=>!v||w[n]===v)};
+const wStops=id=>allStops.filter(s=>inWil(id,s.i));
+function wilBox(id){return `<details class="wil" id="wil-${id}" ${WF[id].buka?'open':''}><summary>📍 Saring per wilayah<span id="wnama-${id}"></span></summary><div class="grid">${LVL.map((t,n)=>`<div><label for="w-${id}-${n}">${t}</label><select id="w-${id}-${n}" data-n="${n}"></select></div>`).join('')}</div><div id="wres-${id}"></div></details>`}
+function fillWil(id){const wf=WF[id].f;
+ const pilih=wf.filter(Boolean).at(-1);$('#wnama-'+id).textContent=pilih?` · ${pilih}`:'';
+  LVL.forEach((t,n)=>{const el=$(`#w-${id}-${n}`),opts=[...new Set(WIL.filter(w=>wf.slice(0,n).every((v,k)=>!v||w[k]===v)).map(w=>w[n]))].sort((a,b)=>a.localeCompare(b));
   el.disabled=n>0&&!wf[n-1];el.innerHTML='<option value="">Semua</option>'+opts.map(o=>`<option ${o===wf[n]?'selected':''}>${esc(o)}</option>`).join('')});
- const R=$('#wres');if(!wf[0]){R.innerHTML='<p class="mute">Pilih provinsi dulu.</p>';return}
- const stops=wStops(),found=new Map();
+ const R=$('#wres-'+id);if(!wf[0]){R.innerHTML='<p class="mute">Pilih provinsi dulu.</p>';return}
+ const stops=wStops(id),found=new Map();
  stops.forEach(s=>DATA.lines.forEach(l=>{if(l.s.includes(s.i))found.set(l.m+'|'+l.r,l)}));
  const nama=wf.filter(Boolean).at(-1);
  R.innerHTML=`<p><b>${found.size} rute angkutan</b> dan ${stops.length.toLocaleString('id-ID')} halte di ${esc(nama)}. Ketuk rute untuk melihatnya di peta.</p>`+
-  (wf[2]?`<h4>Nama halte / jalan: ketuk untuk jadi titik berangkat</h4><div class="sug" style="display:block">${stops.map(s=>`<button data-s="${esc(s.label)}">${esc(s.label)}<small>${esc(wilText(s.i))}</small></button>`).join('')}</div>`:'<p class="mute">Pilih kecamatan atau kelurahan untuk memunculkan nama halte/jalannya.</p>')+
+  (wf[2]?`<h4>Nama halte / jalan: ketuk untuk jadi ${id==='dari'?'titik berangkat':'tujuan'}</h4><div class="sug" style="display:block">${stops.map(s=>`<button data-s="${esc(s.label)}">${esc(s.label)}<small>${esc(wilText(s.i))}</small></button>`).join('')}</div>`:'<p class="mute">Pilih kecamatan atau kelurahan untuk memunculkan nama halte/jalannya.</p>')+
   GRUP.map(([c,t,ks])=>{const isi=ks.map(m=>{const v=MODE[m],r=[...found].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true}));
    return r.length?`<h4>${v[0]} (${r.length})</h4><div class="angkot">${r.map(([k,l])=>`<button data-r="${k}" title="${esc(l.n)}">${chip(l)}</button>`).join(' ')}</div>`:''}).join('');
    return `<div class="grup ${c}">${t}</div>`+(isi||'<p class="mute">Tidak ada di wilayah ini.</p>')}).join('')+
   (wf[3]?'<p class="mute">Batas kelurahan adalah perkiraan (titik pusat terdekat), jadi halte di perbatasan bisa masuk kelurahan sebelah.</p>':'');
 }
-function setupWil(){
- const box=$('#wil');box.ontoggle=()=>wOpen=box.open;
- box.onchange=e=>{const n=+e.target.dataset.n;wf[n]=e.target.value;wf.fill('',n+1);fillWil();
-  const s=wStops();if(wf[0]&&s.length)fit(s.map(x=>[P[x.i][1],P[x.i][2]]))};
+function setupWil(id){
+ const box=$('#wil-'+id),wf=WF[id].f;box.ontoggle=()=>WF[id].buka=box.open;
+ box.onchange=e=>{const n=+e.target.dataset.n;wf[n]=e.target.value;wf.fill('',n+1);fillWil(id);
+  const s=wStops(id);if(wf[0]&&s.length)fit(s.map(x=>[P[x.i][1],P[x.i][2]]))};
  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.r){showRoute(b.dataset.r);if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'})}
-  if(b.dataset.s){$('#dari').value=b.dataset.s;info('dari');$('#dari').scrollIntoView({block:'center',behavior:'smooth'})}};
- fillWil();
+  if(b.dataset.s){$('#'+id).value=b.dataset.s;info(id);$('#'+id).scrollIntoView({block:'center',behavior:'smooth'})}};
+ fillWil(id);
 }
 function home(){trip=null;if(mapReady)showNetwork();
  V.innerHTML=`<div class="card"><h2>Mau pergi ke mana?</h2>
  <label>Tanggal perjalanan: <b>${tglID(date)}</b></label><div class="dates">${[['2026-12-27','27 Des<br>tarif lama'],['2026-12-31','31 Des<br>promo Rp1'],['2027-01-02','2 Jan 2027<br>tarif baru']].map(([v,t])=>`<button data-d="${v}" class="${date===v?'on':''}">${t}</button>`).join('')}</div>
- <div class="asal"><p class="mute">Dua cara memilih asal: ketik langsung nama halte/jalan, atau saring per wilayah.</p>${field('dari','Berangkat dari')}${wilBox()}</div>
- ${field('ke','Tujuan')}
+ <div class="asal"><p class="mute">Dua cara memilih asal dan tujuan: ketik langsung nama halte/jalan, atau saring per wilayah.</p>${field('dari','Berangkat dari')}${wilBox('dari')}</div>
+ <div class="asal">${field('ke','Tujuan')}${wilBox('ke')}</div>
  <p class="row"><button id="swap">⇅ Tukar asal & tujuan</button></p>
  <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no"></div></div>${banner()}<div id="res"></div>${myVouchers()}`;
  V.querySelector('.dates').onclick=e=>{const d=e.target.closest('button')?.dataset.d;if(!d)return;const a=$('#dari').value,b=$('#ke').value;date=d;home();$('#dari').value=a;$('#ke').value=b;info('dari');info('ke')};
- suggest('dari');suggest('ke');setupWil();
- $('#swap').onclick=()=>{const a=$('#dari').value;$('#dari').value=$('#ke').value;$('#ke').value=a;info('dari');info('ke')};
+ suggest('dari');suggest('ke');setupWil('dari');setupWil('ke');
+ $('#swap').onclick=()=>{const a=$('#dari').value;$('#dari').value=$('#ke').value;$('#ke').value=a;info('dari');info('ke');
+  [WF.dari,WF.ke]=[WF.ke,WF.dari];for(const id of['dari','ke']){$('#wil-'+id).open=WF[id].buka;setupWil(id)}};
  $('#cari').onclick=()=>{const a=byLabel.get($('#dari').value),b=byLabel.get($('#ke').value);
    if(a===undefined||b===undefined||a===b){$('#err').textContent='Pilih asal dan tujuan yang berbeda: ketik, lalu ketuk salah satu saran.';return}document.activeElement.blur();find(a,b)};
  $('#misi').onclick=()=>{for(let n=0;n<20;n++){const a=PLACES[Math.random()*PLACES.length|0],b=PLACES[Math.random()*PLACES.length|0];
