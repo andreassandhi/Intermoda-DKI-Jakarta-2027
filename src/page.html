@@ -66,6 +66,8 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .isian .aturan{margin:4px 0 8px;padding-left:18px;font-size:13px;color:var(--mute)}
 @media(max-height:520px) and (min-width:560px){#jendela{width:min(760px,calc(100vw - 24px))}#jendela .gulir{display:grid;grid-template-columns:1fr 1fr;align-items:start}}
 .tag{font-size:10px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;color:var(--mute)}
+.lin{display:inline-block;color:#fff;font-style:normal;font-weight:700;font-size:10px;line-height:14px;border-radius:4px;padding:0 4px;margin-left:2px;vertical-align:1px}.stn{padding:1px 5px;font-size:11px;font-weight:600;line-height:15px;box-shadow:0 1px 3px #0004}.stn:before{display:none}
+.stasiun{font-size:13px;line-height:1.4}.stasiun .judul{font-size:15px}.stasiun small{display:block;color:var(--mute);font-size:12px}.stasiun p{margin:8px 0 3px}.kereta{border-top:1px solid #eee;padding:5px 0}.kereta>div{margin:3px 0 0 4px}.stasiun+button{margin-top:10px}
 .area{background:#1f1b1a;color:#fff;border:0;font-size:11px;font-weight:600}.area:before{display:none}
 @media(min-width:960px){
  main{max-width:none;display:grid;grid-template-columns:minmax(380px,480px) 1fr;gap:12px;align-items:start}
@@ -135,7 +137,7 @@ const byLabel=new Map(),labelOf=new Map(),cnt={};
 const PLACES=['Stasiun KA Bandara Soekarno-Hatta','Stasiun KRL Bogor','Stasiun KRL Tangerang','Stasiun LRT Jabodebek Harjamukti','Lebak Bulus','Monumen Nasional','Kalideres','Stasiun LRT Velodrome','Term. Depok','Stasiun MRT Bundaran HI','Tanjung Priok','Blok M','Pasar Minggu','Ancol','Term. Kampung Melayu','Grogol','Ragunan','Juanda','Stasiun LRT Manggarai','Term. Kampung Rambutan','Tanah Abang','Kota','Senen Raya','Term. Pulo Gebang','Pinang Ranti'].filter(n=>byLabel.has(n)).map(n=>byLabel.get(n));
 let saldo=50000,skor=0,date='2027-01-02',jam=480,tab='main',trip=null,panel='peta';   // panel = isi tengah: peta, iklan, masukan, rules, atau promo
 function hud(){$('#saldo').textContent=rp(saldo);$('#skor').textContent=skor}
-function nav(){$('#nav').innerHTML=[['main','🎮 Main'],['iklan','🏪 Iklan'],['masukan','💬 Masukan'],['rules','📘 Aturan'],['promo','🎁 Promo'],['list','🚏 Daftar Halte'],['codes','🔢 Nomor Rute']].map(([k,t])=>`<button class="${(panel==='peta'?tab:panel)===k?'on':''}" data-t="${k}">${t}</button>`).join('')}
+function nav(){$('#nav').innerHTML=[['main','🎮 Main'],['iklan','🏪 Iklan'],['masukan','💬 Masukan'],['rules','📘 Aturan'],['promo','🎁 Promo dan Info Jakarta'],['list','🚏 Daftar Halte'],['codes','🔢 Nomor Rute']].map(([k,t])=>`<button class="${(panel==='peta'?tab:panel)===k?'on':''}" data-t="${k}">${t}</button>`).join('')}
 $('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;if(['iklan','masukan','rules','promo'].includes(t))return bukaPanel(t);
  const kembali=panel!=='peta';if(kembali)tutupPanel();if(kembali&&t==='main'&&tab==='main')return;tab=t;render()};   // kembali dari iklan/masukan: isian & perjalanan di kiri tidak direset
 function render(){nav();hud();({main:home,list,codes})[tab]();if(mapReady&&['peta','iklan'].includes(panel))map.invalidateSize()}
@@ -356,7 +358,7 @@ syarat:['📄 Syarat & Ketentuan',()=>`<div class="kisi">
 data:['📚 Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana datanya</h3><div style="overflow-x:auto"><table>
 <tr><th>Halte, lintasan & jadwal bus</th><td>GTFS PT Transjakarta, feed 30 Oktober 2026 (CC BY 4.0), lewat olahan ${luarSitus('https://github.com/fikrizki/tije-live-tracker','tije-live-tracker')}</td></tr>
 <tr><th>Nomor & nama rute</th><td>${luarSitus('https://transjakarta.co.id/rute','transjakarta.co.id/rute')}, diambil 27 Desember 2026</td></tr>
-<tr><th>Stasiun LRT Jakarta</th><td>${luarSitus('https://www.lrtjakarta.co.id','lrtjakarta.co.id')}; koordinat, jarak, dan waktu perkiraan</td></tr>
+<tr><th>Stasiun LRT Jakarta</th><td>${luarSitus('https://www.lrtjakarta.co.id','lrtjakarta.co.id')}. Titik stasiun dan lintasan dari OpenStreetMap; waktu tempuh perkiraan</td></tr>
 <tr><th>Stasiun MRT Jakarta</th><td>Disusun manual, belum diverifikasi ke situs resmi</td></tr>
 <tr><th>KRL, LRT Jabodebek, KA Bandara</th><td>Stasiun dan lintasan dari OpenStreetMap; waktu tempuh perkiraan</td></tr>
 <tr><th>Jam KRL & KA Bandara</th><td>Pemberitaan jadwal kereta (Gapeka) 1 Desember 2026. Sebagian jam terakhir dan jarak antar-kereta perkiraan</td></tr>
@@ -387,7 +389,7 @@ function promo(){const box=$('#panel'),kini=hariWIB(),nanti=PROMO.find(d=>d>kini
  const masih=INFO.butir.filter(x=>x.sampai>=kini),hit=masih.filter(x=>jenis==='semua'||x.k===jenis);
  const segar=(berita||[]).filter(x=>x.sampai>=kini&&!INFO.butir.some(y=>y.u.split('?')[0]===x.url)),baru=segar.filter(x=>jenis==='semua'||x.jenis===jenis);
  const kartu=x=>`<div class="info k-${x.k}"><div><small>${JENIS[x.k]}</small>${x.r?` <span class="cek">${x.r==='rencana'?'⚠️ Masih rencana':'📅 Data tahun lalu'}</span>`:''}</div><h3>${esc(x.n)}</h3><p><b>🗓️ ${esc(x.w)}</b></p><p>📍 ${esc(x.t)}</p>${x.h?`<p>🎟️ ${esc(x.h)}</p>`:''}<p class="mute">${esc(x.i)}</p><p class="row bawah">${x.halte&&byLabel.has(x.halte)?`<button data-ke="${INFO.butir.indexOf(x)}" title="Turun di ${esc(x.halte)}">🚏 Rute ke sini</button>`:''}<a href="${esc(x.u)}" target="_blank" rel="noopener">Baca di ${esc(x.s)} ↗</a></p></div>`;
- box.innerHTML=`<div class="card lembar"><h2>🎁 Promo & info Jakarta</h2><div class="kisi" style="margin-bottom:12px">
+ box.innerHTML=`<div class="card lembar"><h2>🎁 Promo dan Info Jakarta</h2><div class="kisi" style="margin-bottom:12px">
 ${kini>PROMO.at(-1)?'':`<div class="lebar rp1"><div class="angka">Rp1</div><div style="flex:1;min-width:220px"><h3>Tarif Rp1 Transjakarta, MRT, dan LRT Jakarta</h3><b>${status}</b><div class="tglp">${PROMO.map(d=>`<span class="${d===kini?'kini':d<kini?'lalu':''}">${pendek(d)}</span>`).join('')}</div><p class="mute">Tetap wajib tap in dan tap out. Tidak berlaku untuk LRT Jabodebek, KRL, dan KA Bandara. ${luarSitus('https://www.liputan6.com/news/read/8359255/mrt-hingga-transjakarta-cuma-rp-1-selama-nataru-ini-jadwal-dan-syaratnya','Baca di Liputan6 ↗')}</p></div><button class="pri" data-coba="2026-12-31">🎮 Coba main di tanggal promo</button></div>`}</div>
 <div class="bab" role="group" aria-label="Jenis info">${Object.entries(JENIS).map(([k,t])=>{const n=masih.filter(x=>k==='semua'||x.k===k).length+segar.filter(x=>k==='semua'||x.jenis===k).length;return n?`<button data-jenis="${k}" class="${jenis===k?'on':''}" aria-pressed="${jenis===k}">${t} (${n})</button>`:''}).join('')}</div>
 ${hit.length?`<div class="kisi rapat">${hit.map(kartu).join('')}</div>`:''}
@@ -515,18 +517,40 @@ const linePath=l=>l.g||l.s.map(i=>[P[i][1],P[i][2]]);
 // potongan garis untuk satu perjalanan (dari halte naik sampai halte turun)
 const legPath=leg=>{const l=DATA.lines[leg.line];return l.g?l.g.slice(l.gi[leg.a],l.gi[leg.b]+1):leg.stops.map(i=>[P[i][1],P[i][2]])};
 const fit=pts=>{if(pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:16})};
-const stroke=(m,pts,w,o)=>{if(w>3)L.polyline(pts,{color:'#fff',weight:w+4,opacity:.9,interactive:false}).addTo(overlay);return L.polyline(pts,{color:MODE[m][1],weight:w,opacity:o}).addTo(overlay)};
-function stopMarker(i,m,r){
- const c=L.circleMarker([P[i][1],P[i][2]],{radius:r,color:MODE[m][1],weight:3,fillColor:'#fff',fillOpacity:1}).addTo(overlay);
- const box=document.createElement('div');
- box.innerHTML=`<b>${name(i)}</b><br>${esc(P[i][3])}<br><button data-k="dari">Berangkat dari sini</button> <button data-k="ke">Ke sini</button>`;
- box.onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(tab!=='main'||!$('#'+k)){tab='main';render()}pasang(k,labelOf.get(i));map.closePopup()};
- c.bindPopup(box).bindTooltip(name(i));
+const stroke=(m,pts,w,o,warna)=>{if(w>3)L.polyline(pts,{color:'#fff',weight:w+4,opacity:.9,interactive:false}).addTo(overlay);return L.polyline(pts,{color:warna||MODE[m][1],weight:w,opacity:o}).addTo(overlay)};
+// ===== STASIUN REL: semua kereta yang berhenti di satu stasiun, seperti pada halte bus =====
+const LIN={'krl|B':['B','#d71920'],'krl|C':['C','#0072bc'],'krl|R':['R','#5f8f1a'],'krl|T':['T','#8b4a1e'],'krl|TP':['TP','#d6006e'],'bandara|A':['✈ KA Bandara','#1e3a8a'],'lrt|S':['LRT','#b91c1c'],'lrtj|CB':['LRT CB','#1d4ed8'],'lrtj|BK':['LRT BK','#15803d'],'mrt|M':['MRT','#166534']};
+const kunciLin=l=>l.m+'|'+l.r,warnaLin=l=>LIN[kunciLin(l)]?.[1],lencana=k=>`<i class="lin" style="background:${LIN[k][1]}">${LIN[k][0]}</i>`;
+const STN=new Map();   // titik stasiun -> Map(lin -> [[jalur, urutan]])
+DATA.lines.forEach(l=>{if(!LIN[kunciLin(l)])return;l.s.forEach((i,n)=>{if(!STN.has(i))STN.set(i,new Map());const m=STN.get(i),k=kunciLin(l);if(!m.has(k))m.set(k,[]);if(n<l.s.length-1)m.get(k).push([l,n])})});
+const namaStn=i=>esc(P[i][0].replace(/^Stasiun (LRT Jabodebek|KRL|LRT|MRT|KA(?= Bandara))\s*/,''));
+const namaLin=l=>l.m==='krl'?l.n.split(':')[0].replace(/ \(.*/,''):MODE[l.m][0]+(l.m==='lrtj'?' '+l.n.split(':')[0]:'');
+const jamStn=(l,n)=>{const g=l.t[n]/60,tetap=l.j.filter(x=>!x[3]);return tetap.length?'berangkat '+tetap.map(x=>pukul(x[1]/60+g)).join(', '):`±${pukul(Math.min(...l.j.map(x=>x[1]))/60+g)}–${pukul(Math.max(...l.j.map(x=>x[2]))/60+g)}, tiap ±${Math.round(Math.min(...l.j.map(x=>x[3]))/60)} mnt`};
+function rincianStn(i){const m=STN.get(i),w=WIL[P[i][4]];
+ const lin=[...m].map(([k,a])=>`<div class="kereta">${lencana(k)} <b>${esc(namaLin(DATA.lines.find(l=>kunciLin(l)===k)))}</b>${a.map(([l,n])=>`<div>→ ${esc(l.h)}${l.s[0]===l.s.at(-1)?' (melingkar)':''}<small>Berikutnya ${namaStn(l.s[n+1])}, ${((l.d[n+1]-l.d[n])/1000).toFixed(1).replace('.',',')} km, ±${Math.max(1,Math.round((l.t[n+1]-l.t[n])/60))} mnt<br>${jamStn(l,n)}</small></div>`).join('')||'<div><small>Stasiun akhir</small></div>'}</div>`).join('');
+ const dekat=ADJ.walk[i].map(([j])=>({j,d:jarak([P[i][1],P[i][2]],[P[j][1],P[j][2]])})).sort((a,b)=>a.d-b.d),st=dekat.filter(x=>STN.has(x.j)),bus=new Map();
+ dekat.filter(x=>!STN.has(x.j)).forEach(x=>ADJ.served[x.j].forEach(([n])=>{const l=DATA.lines[n];bus.set(kunciLin(l),l)}));
+ return`<div class="stasiun"><b class="judul">${name(i)}</b><small>${w?`Kel. ${esc(w[3])}, Kec. ${esc(w[2])}, ${esc(w[1])}`:esc(P[i][3])}</small><p><b>${m.size} lin kereta berhenti di sini</b></p>${lin}
+ ${st.length?`<p><b>Pindah ke stasiun dekat</b></p>${st.map(x=>`<div>${name(x.j)} <small style="display:inline">±${Math.round(x.d/10)*10} m</small> ${[...STN.get(x.j).keys()].map(lencana).join('')}</div>`).join('')}`:''}
+ ${bus.size?`<p><b>Angkutan dekat stasiun</b> (${bus.size} rute)</p><div>${[...bus.values()].slice(0,12).map(chip).join(' ')}${bus.size>12?` +${bus.size-12} lagi`:''}</div>`:''}</div>`}
+// titik + label nama; stasiun yang dipakai beberapa lin lebih besar dan bergaris hitam
+function titikStn(i,warna){const k=[...STN.get(i).keys()],c=stopMarker(i,null,k.length>1?7:5,k.length>1?'#111':warna);
+ L.tooltip({permanent:true,direction:'right',offset:[8,0],className:'stn'+(k.length>1?' temu':'')}).setLatLng([P[i][1],P[i][2]]).setContent(namaStn(i)+' '+k.map(lencana).join('')).addTo(overlay);return c}
+// label yang bertumpuk disembunyikan; muncul saat peta diperbesar. Stasiun temu didahulukan.
+function rapikanLabel(){const ada=[];[...document.querySelectorAll('.stn')].sort((a,b)=>b.classList.contains('temu')-a.classList.contains('temu')).forEach(x=>{const r=x.getBoundingClientRect(),kena=ada.some(q=>r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top);x.style.visibility=kena?'hidden':'';if(!kena)ada.push(r)})}
+map.on('zoomend',rapikanLabel);
+function stopMarker(i,m,r,warna){
+ const c=L.circleMarker([P[i][1],P[i][2]],{radius:r,color:warna||MODE[m][1],weight:3,fillColor:'#fff',fillOpacity:1}).addTo(overlay);
+ const isi=()=>{const box=document.createElement('div');
+ box.innerHTML=`${STN.has(i)?rincianStn(i):`<b>${name(i)}</b><br>${esc(P[i][3])}<br>`}<button data-k="dari">Berangkat dari sini</button> <button data-k="ke">Ke sini</button>`;
+ box.onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(tab!=='main'||!$('#'+k)){tab='main';render()}pasang(k,labelOf.get(i));map.closePopup()};return box};
+ return c.bindPopup(isi,STN.has(i)?{minWidth:250,maxWidth:300,maxHeight:340}:{}).bindTooltip(name(i));
 }
 function showNetwork(){
  document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();sorot='';setForm(null);tandaiRute();
  ORDER.filter(m=>on[m]).forEach(m=>DATA.lines.forEach((l,n)=>{if(l.m!==m)return;
-  stroke(m,linePath(l),m==='mrt'||m==='lrt'||LUAR.includes(m)?6:m==='brt'?3.5:2,m==='mikro'?.7:.85).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
+  stroke(m,linePath(l),m==='mrt'||m==='lrt'||LUAR.includes(m)?6:m==='brt'?3.5:2,m==='mikro'?.7:.85,warnaLin(l)).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
+ const stn=new Map();DATA.lines.forEach(l=>{if(on[l.m]&&LIN[kunciLin(l)])l.s.forEach(i=>stn.set(i,warnaLin(l)))});stn.forEach((w,i)=>titikStn(i,w));if(stn.size)rapikanLabel();
  $('#ket').textContent=Object.values(on).some(Boolean)?'Ketuk garis untuk menyorot satu rute. Cubit atau pakai tombol +/− untuk zoom.':'Cari rute di samping, atau buka tab 🔢 Nomor Rute untuk melihat lintasan tiap angkutan.';
 }
 // ===== IKLAN SELF-SERVICE & MASUKAN =====
@@ -795,12 +819,12 @@ function showRoute(key){
  document.body.classList.remove('trip');adLayer.clearLayers();
  const[m,r]=key.split('|'),ls=DATA.lines.filter(l=>l.m===m&&l.r===r);overlay.clearLayers();sorot=key;tandaiRute();
  setForm(`${labelRute([{m,r}])} · ${ls[0].n}`,ls.flatMap(l=>l.s),key);
- ls.forEach(l=>stroke(m,linePath(l),5,.95));
- areaLabels(ls[0].s);
+ const rel=!!LIN[key];ls.forEach(l=>stroke(m,linePath(l),5,.95,warnaLin(l)));
+ if(!rel)areaLabels(ls[0].s);
  {const g=linePath(ls[0]);L.marker(g[Math.floor(g.length/2)],{icon:busIcon(m,g.at(-1)[1]<g[0][1]),interactive:false}).addTo(overlay)}
- new Set(ls.flatMap(l=>l.s)).forEach(i=>stopMarker(i,m,5));
- fit(ls.flatMap(linePath));
- $('#ket').textContent=`${MODE[m][0]} ${r} · ${ls[0].n} (dua arah). Melewati ${areas([{stops:ls[0].s}]).join(' → ')}. Ketuk titik untuk nama halte.`;
+ new Set(ls.flatMap(l=>l.s)).forEach(i=>rel?titikStn(i,warnaLin(ls[0])):stopMarker(i,m,5));
+ fit(ls.flatMap(linePath));if(rel)rapikanLabel();
+ $('#ket').textContent=`${MODE[m][0]} ${r} · ${ls[0].n} (dua arah). Melewati ${areas([{stops:ls[0].s}]).join(' → ')}. ${rel?'Ketuk titik stasiun untuk melihat semua kereta, jam, dan tempat pindah.':'Ketuk titik untuk nama halte.'}`;
 }
 // label nama daerah di titik tengah tiap daerah yang dilewati
 function areaLabels(stops){for(const r of areas([{stops}])){const s=stops.filter(i=>P[i][3]===r),m=s[s.length>>1];
@@ -822,8 +846,8 @@ function showTrip(a,b,legs,step){
 const GRUP=[['in','✅ Termasuk tarif integrasi',Object.keys(MODE).filter(k=>!LUAR.includes(k))],['out','❌ Di luar integrasi, bayar terpisah',LUAR]];
 // lokasi satu halte: semua titik bernama sama di daerah itu (arah berbeda / peron berbeda)
 function showHalte(k){bukaPeta();const x=stopInfo.get(k);halte=k;document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();sorot='';setForm(null);
- const m=[...x.r.values()][0].m,ids=[...x.i];ids.forEach((i,n)=>{stopMarker(i,m,9);if(!n)L.tooltip({permanent:true,direction:'top',offset:[0,-12]}).setLatLng([P[i][1],P[i][2]]).setContent(name(i)).addTo(overlay)});
- fit(ids.map(i=>[P[i][1],P[i][2]]));tandaiHalte();
+ const m=[...x.r.values()][0].m,ids=[...x.i];let buka;ids.forEach((i,n)=>{const c=stopMarker(i,m,9);if(!n&&STN.has(i))buka=c;if(!n&&!STN.has(i))L.tooltip({permanent:true,direction:'top',offset:[0,-12]}).setLatLng([P[i][1],P[i][2]]).setContent(name(i)).addTo(overlay)});
+ fit(ids.map(i=>[P[i][1],P[i][2]]));tandaiHalte();buka?.openPopup();
  $('#ket').textContent=`${x.n}, ${WIL[P[ids[0]][4]]?.slice(1,3).reverse().join(', ')||x.reg}. Dilewati ${x.r.size} rute${ids.length>1?`, ${ids.length} titik`:''}. Ketuk titiknya untuk berangkat dari atau menuju halte ini.`}
 function tandaiHalte(){if(tab!=='list'||!$('#s'))return;
  document.querySelectorAll('#s .item').forEach(d=>{const ya=d.dataset.item===halte;d.classList.toggle('on',ya);d.firstElementChild.setAttribute('aria-expanded',ya);d.querySelector('.rinci')?.remove();if(!ya)return;

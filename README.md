@@ -9,13 +9,16 @@ Buka `index.html` di browser. Daftar rute, nomor rute, dan titik henti per daera
 |---|---|---|
 | Halte dan jadwal bus | GTFS PT Transjakarta (CC BY 4.0), feed 30 Okt 2026, lewat olahan [fikrizki/tije-live-tracker](https://github.com/fikrizki/tije-live-tracker) | Kode rute dicocokkan ke situs resmi; 10C dan JAK110B belum ada. Urutan halte belum diverifikasi |
 | Nomor dan nama rute | [transjakarta.co.id/rute](https://transjakarta.co.id/rute) | Sesuai situs |
-| Stasiun LRT Jakarta | [lrtjakarta.co.id](https://www.lrtjakarta.co.id) | Nama dan urutan sesuai; koordinat, jarak, waktu perkiraan |
+| Stasiun LRT Jakarta | [lrtjakarta.co.id](https://www.lrtjakarta.co.id) | Nama dan urutan sesuai; titik dan lintasan dari OpenStreetMap, waktu perkiraan |
 | Stasiun MRT Jakarta | Disusun manual | **Belum diverifikasi** |
 | Daerah halte | Batas wilayah © kontributor OpenStreetMap (ODbL) | Dihitung dari koordinat |
 | Tarif baru | Infografik haijakarta.id dan pemberitaan | Teks Pergub 31/2026 belum diperiksa |
 
 ## LRT Jabodebek
 Stasiun dan lintasan lin Cibubur dan Bekasi dari relasi OpenStreetMap (ODbL), dibuat dengan `src/lrtjabodebek.py`; waktu tempuh perkiraan. Tarif Rp5.000 + Rp700/km (maks. Rp20.000 jam sibuk, Rp10.000 akhir pekan) dari pemberitaan, belum dicek ke KAI. Dibayar terpisah dari tarif integrasi DKI.
+
+## Stasiun rel di peta
+Titik stasiun KRL, KA Bandara, dan LRT memakai node stasiun OpenStreetMap (`src/stasiun.py`, sudah dijalankan sekali). Ketuk titik untuk melihat semua lin yang berhenti, arah, jam, stasiun berikutnya, dan angkutan dekatnya (`rincianStn()`); stasiun dengan beberapa lin bergaris hitam. Warna lin ada di `LIN`.
 
 ## KRL Commuter Line
 Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung Priok dari relasi OpenStreetMap (`src/krl.py`); waktu tempuh perkiraan. KA Bandara Soekarno-Hatta (`src/bandara.py`) disertakan dengan tarif dari pemberitaan yang **belum terverifikasi** dan hanya ditawarkan untuk perjalanan ke/dari bandara. Tarif dari pemberitaan, belum dicek ke KAI Commuter.
@@ -42,7 +45,7 @@ Pengaman: kolom `status` (`Tayang otomatis` dan `Layak tayang` tampil, lainnya t
 Aturan (cara bermain, tarif, pasang iklan, sumber data, hak cipta & tanggal pembuatan) dan Promo (tarif Rp1 serta acara, sale mal, jalan ditutup, dan jam angkutan akhir tahun dari `src/info.json`; tiap butir punya tautan sumber dan hilang sendiri setelah tanggal `sampai`; `r` = rencana / tahun lalu; tanpa iklan toko) tampil di tengah menggantikan peta; di bawahnya ada berita terbaru yang dicari `perbaruiInfo` di `src/server.gs` tiap 6 jam (hanya judul, sumber, tanggal, dan tautan; isi berita tidak disalin); isinya di `BAB` dan `promo()` dalam `src/page.html`. Tanggal "Terakhir diperbarui" diisi `assemble.py`. Daftar Halte dan Nomor Rute ada di samping: ketuk halte untuk melihat lokasinya, ketuk rute untuk melihat lintasannya. Logo kendaraan di Nomor Rute menyaring daftar sekaligus jaringan di peta; tidak ada saringan di atas peta.
 
 ## Peta
-Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT/LRT hanya menghubungkan titik stasiun (perkiraan).
+Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT hanya menghubungkan titik stasiun (perkiraan).
 
 ## Slot iklan UMKM
 Di akhir perjalanan ada 3 bendera sepanjang rute. Isinya diatur di `src/iklan.json` (`daerah` dan `rute` menentukan kapan muncul), lalu `python3 src/assemble.py`. Semua data saat ini **contoh fiktif**.

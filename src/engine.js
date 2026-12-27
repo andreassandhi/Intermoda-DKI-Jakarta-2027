@@ -59,6 +59,7 @@ function core(legs,date){
 }
 
 let DATA,ADJ;
+const STASIUN=/^Stasiun (MRT|LRT|KRL)/;   // jalan kaki maksimal: antar-stasiun 550 m (mis. LRT-KRL Manggarai), stasiun-halte 400 m, antar-halte 250 m
 const dist=(a,b)=>{const x=(a[2]-b[2])*110500,y=(a[1]-b[1])*111000;return Math.hypot(x,y)};
 function prepare(data){
   DATA=data;const P=data.places;
@@ -69,9 +70,9 @@ function prepare(data){
   const grid={};used.forEach(i=>(grid[cell(P[i])]??=[]).push(i));
   const walk=P.map(()=>[]);
   used.forEach(i=>{const a=Math.floor(P[i][1]/0.004),b=Math.floor(P[i][2]/0.004);
-    for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(const j of grid[(a+x)+','+(b+y)]||[]){
+    const st=STASIUN.test(P[i][0]),R=st?2:1;for(let x=-R;x<=R;x++)for(let y=-R;y<=R;y++)for(const j of grid[(a+x)+','+(b+y)]||[]){
       if(i===j)continue;const d=dist(P[i],P[j]);
-      const lim=/^Stasiun (MRT|LRT|KRL)/.test(P[i][0])||/^Stasiun (MRT|LRT|KRL)/.test(P[j][0])?400:250;
+      const lim=st&&STASIUN.test(P[j][0])?550:st||STASIUN.test(P[j][0])?400:250;
       if(d<=lim)walk[i].push([j,d/70+2]);}});
   ADJ={served,walk,used};
 }
