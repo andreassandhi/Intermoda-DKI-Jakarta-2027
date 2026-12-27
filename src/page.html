@@ -4,18 +4,18 @@
 <title>Integrasi Intermoda DKI Jakarta 2027</title>
 <meta name="claude:search" content="Game edukasi tarif integrasi angkutan umum Jakarta 2027. Pemain memilih asal dan tujuan, menebak tarif, lalu menempuh rute di peta dengan Mikrotrans, TransJakarta, MRT dan LRT. Bukan aplikasi resmi.">
 <style>
-:root{--r:#9b1c1c;--bg:#f6f1ec;--ink:#1f1b1a;--card:#fff;--mute:#6f6662}
+:root{--r:#0a4b8c;--bahaya:#b3261e;--marka:#ffc72c;--garis:#d3dae0;--bg:#e8ecef;--ink:#13202e;--card:#fff;--mute:#54606b;--papan:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif-condensed,system-ui,sans-serif}
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--r);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header small{opacity:.85}
 main{max-width:680px;margin:0 auto;padding:12px}
 .peta{margin-bottom:10px}
 #leaflet{height:65vh;border-radius:12px;background:#eef0ea;z-index:0}
 .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.logos button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;font-size:12px;line-height:1.2;text-align:center;border-bottom:4px solid var(--w)}.logos .veh{width:58px;height:auto}.logos button.on{background:#fff;color:var(--ink);border-color:var(--w);box-shadow:0 0 0 2px var(--w);font-weight:700}
-.trayek{max-height:max(300px,calc(100vh - 500px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #cfc4bd;border-radius:10px;margin-top:8px}.trayek .item{border-bottom:1px solid #eee}.trayek .item>button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 12px;background:none;color:var(--ink)}.trayek .item>button:hover{background:#faf5f1}.trayek .item.on{background:#fff4d6}.trayek .item small{display:block;color:var(--mute)}
+.trayek{max-height:max(300px,calc(100vh - 500px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px;margin-top:8px}.trayek .item{border-bottom:1px solid #eee}.trayek .item>button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 12px;background:none;color:var(--ink)}.trayek .item>button:hover{background:#f2f5f7}.trayek .item.on{background:#fff4d6}.trayek .item small{display:block;color:var(--mute)}
 #s .item.on>button .chip{display:none}.lewat{gap:4px}.lewat button{border:0;padding:3px 1px;background:none}.rinci{padding:0 12px 10px;font-size:13px}.rinci p{margin:4px 0}.rinci summary{cursor:pointer;font-weight:600;padding:3px 0}.rinci ol{max-height:220px;overflow-y:auto}
-.lembar{font-size:15px;line-height:1.5}.lembar>h2{margin:0 0 8px;font-size:20px}.lembar .bab{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.kisi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.kisi>div{border:1px solid #e5dcd5;border-radius:12px;padding:12px 14px;min-width:0}.kisi>.lebar{grid-column:1/-1}.lembar h3{margin:0 0 6px;font-size:16px}.lembar p{margin:6px 0}.lembar ul,.lembar ol{margin:6px 0;padding-left:20px}.lembar table{font-size:14px}.lembar a{color:var(--r)}
+.lembar{font-size:15px;line-height:1.5}.lembar>h2{margin:0 0 8px;font-size:20px}.lembar .bab{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.kisi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.kisi>div{border:1px solid #d3dae0;border-radius:12px;padding:12px 14px;min-width:0}.kisi>.lebar{grid-column:1/-1}.lembar h3{margin:0 0 6px;font-size:16px}.lembar p{margin:6px 0}.lembar ul,.lembar ol{margin:6px 0;padding-left:20px}.lembar table{font-size:14px}.lembar a{color:var(--r)}
 .kisi.rapat{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.info{display:flex;flex-direction:column;border-top:4px solid var(--w,#9b1c1c)!important}.info small{color:var(--mute);font-weight:600}.info p{margin:3px 0}.info .bawah{margin-top:auto;padding-top:8px;gap:6px 12px}.info .bawah button{padding:7px 10px;font-size:13px}.k-acara{--w:#9b1c1c}.k-jalan{--w:#c2410c}.k-angkutan{--w:#0b2e6f}.k-belanja{--w:#0f766e}.k-wisata{--w:#127a3e}.cek{background:#fff4d6;color:#5c3d00;border:1px solid #f0c75a;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}
-.berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}.lembar .berita a{display:flex;flex-direction:column;gap:2px;border:1px solid #e5dcd5;border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);line-height:1.35}.berita a:hover,.berita a:focus-visible{border-color:var(--r)}.berita small{color:var(--mute)}
+.berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}.lembar .berita a{display:flex;flex-direction:column;gap:2px;border:1px solid #d3dae0;border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);line-height:1.35}.berita a:hover,.berita a:focus-visible{border-color:var(--r)}.berita small{color:var(--mute)}
 .setuju{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0 4px}#i-setuju{width:22px;height:22px;min-height:0;flex:none;margin:0}#d-syarat{width:min(94vw,820px);max-height:88vh;border:0;border-radius:14px;padding:18px}#d-syarat .gulir{max-height:68vh;overflow:auto}#d-syarat::backdrop{background:#0008}
 .vsaya [data-voucher]{cursor:pointer}.vsaya .ke-lokasi{margin-top:6px;min-height:40px}.vsaya>summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px;align-content:center}.vsaya>summary{list-style:none}.vsaya>summary::-webkit-details-marker{display:none}.vsaya>summary::after{content:'Buka ▾';float:right;font-size:13px;font-weight:600;color:var(--r)}.vsaya[open]>summary::after{content:'Tutup ▴'}
 .rp1{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;background:#fff4d6;border-color:#f0c75a!important}.rp1 .angka{font-size:56px;font-weight:800;line-height:1;color:var(--r)}.tglp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.tglp span{background:#fff;border:1px solid #f0c75a;border-radius:8px;padding:4px 10px;font-weight:600}.tglp .lalu{opacity:.5;text-decoration:line-through}.tglp .kini{background:#127a3e;color:#fff;border-color:#127a3e}
@@ -30,20 +30,20 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .ad{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:6px}.ad small{display:block;color:var(--mute)}
 .voucher{display:inline-block;margin-top:4px;border:2px dashed #127a3e;border-radius:8px;padding:4px 8px;background:#eefaf1;font-weight:700;color:#127a3e}
 .voucher.habis{border-color:#999;background:#f1f1f1;color:#777}
-.asal{border:1px solid #cfc4bd;border-radius:12px;padding:8px 10px 10px;margin:8px 0}.asal>p{margin:0 0 4px}
+.asal{border:1px solid #bcc7d0;border-radius:12px;padding:8px 10px 10px;margin:8px 0}.asal>p{margin:0 0 4px}
 .grup{width:100%;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:4px}
 .grup.in{background:#e7f6ec;color:#127a3e}.grup.out{background:#fdecec;color:#9b1c1c}
 .cap{font-size:10px;font-weight:700;border-radius:4px;padding:0 4px;margin-top:2px;display:block}.cap.in{background:#e7f6ec;color:#127a3e}.cap.out{background:#fdecec;color:#9b1c1c}
-.isian details{border:1px solid #cfc4bd;border-radius:10px;padding:8px 10px;margin-top:8px}.isian summary{cursor:pointer;font-weight:600;font-size:14px}
-.isian input,.isian select,.isian textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid #cfc4bd;border-radius:10px;background:#fff}.isian .hasil{margin-top:8px}
+.isian details{border:1px solid #bcc7d0;border-radius:10px;padding:8px 10px;margin-top:8px}.isian summary{cursor:pointer;font-weight:600;font-size:14px}
+.isian input,.isian select,.isian textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid #bcc7d0;border-radius:10px;background:#fff}.isian .hasil{margin-top:8px}
 .tanpapeta .peta{display:none}main{overflow-anchor:none}main>div{display:flex;flex-direction:column;min-width:0}#res{scroll-margin-top:10px}#view:has(#hasil:not(:empty)) #cari-rute{position:sticky;bottom:0;z-index:5;box-shadow:0 -6px 14px -6px #0004,0 1px 4px #0001}#cari-rute p{margin:6px 0}#kotak-cari{scroll-margin-top:8px}.ada-rute #view #cari-rute{position:static!important}@media(max-width:959px){#view:has(#hasil:not(:empty)) #cari-rute{bottom:-84px}}
 .slot .mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slots{display:grid;grid-template-columns:1fr auto 1fr;gap:0 6px;margin-top:6px}.slots>button{align-self:start;margin-top:22px;height:44px;padding:0 10px}.slot{min-width:0}.slot .field input{padding:10px 34px 10px 10px;font-size:14px;font-weight:600;text-overflow:ellipsis;cursor:pointer}.slot .field input::placeholder{font-weight:400}.slot .x{padding:7px 9px;font-size:15px}.slot .mute{font-size:11px}
-.tempat{max-height:max(200px,calc(100vh - 480px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #cfc4bd;border-radius:10px}.tempat>div{padding:10px 12px;border-bottom:1px solid #eee}.tempat>div:last-child{border:0}.tempat small{display:block;color:var(--mute)}.tempat .row{margin:6px 0 0;gap:6px}.tempat .row button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
+.tempat{max-height:max(200px,calc(100vh - 480px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px}.tempat>div{padding:10px 12px;border-bottom:1px solid #eee}.tempat>div:last-child{border:0}.tempat small{display:block;color:var(--mute)}.tempat .row{margin:6px 0 0;gap:6px}.tempat .row button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
 #panel{min-width:0}#panel>.card{margin:0 0 10px}
-.foto{aspect-ratio:4/3;width:100%;display:block;object-fit:cover;background:#e7e0da;border-radius:10px}
+.foto{aspect-ratio:4/3;width:100%;display:block;object-fit:cover;background:#dbe2e8;border-radius:10px}
 #jendela{border:0;padding:0;border-radius:16px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 12px 40px #0008;overflow:hidden}
-#jendela[open]{display:flex;flex-direction:column}#jendela::backdrop{background:#1f1b1acc}
+#jendela[open]{display:flex;flex-direction:column}#jendela::backdrop{background:#13202ecc}
 #jendela .gulir{overflow-y:auto;overscroll-behavior:contain}#jendela .foto{border-radius:0}
 #jendela .kosong{display:flex;align-items:center;justify-content:center;font-size:64px;height:130px;color:#fff}
 #jendela .isi{padding:14px 16px}#jendela h2{margin:6px 0 4px;font-size:20px;line-height:1.25;overflow-wrap:anywhere}#jendela p{margin:6px 0;overflow-wrap:anywhere}
@@ -65,18 +65,11 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .tag{font-size:10px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;color:var(--mute)}
 .lin{display:inline-block;color:#fff;font-style:normal;font-weight:700;font-size:10px;line-height:14px;border-radius:4px;padding:0 4px;margin-left:2px;vertical-align:1px}.stn{padding:1px 5px;font-size:11px;font-weight:600;line-height:15px;box-shadow:0 1px 3px #0004}.stn:before{display:none}
 .stasiun{font-size:13px;line-height:1.4}.stasiun .judul{font-size:15px}.stasiun small{display:block;color:var(--mute);font-size:12px}.stasiun p{margin:8px 0 3px}.kereta{border-top:1px solid #eee;padding:5px 0}.kereta>div{margin:3px 0 0 4px}.stasiun+button{margin-top:10px}
-.area{background:#1f1b1a;color:#fff;border:0;font-size:11px;font-weight:600}.area:before{display:none}
-@media(min-width:960px){
- main{max-width:none;display:grid;grid-template-columns:minmax(380px,480px) 1fr;gap:12px;align-items:start}
- .peta{position:sticky;top:12px;margin:0}
- #leaflet{height:calc(100vh - 96px);min-height:420px}
- #panel{grid-column:2}main>div{grid-column:1;grid-row:1/span 2}#etalase{margin:0}#d-iklan{flex:1;min-height:0}.toko .muka{aspect-ratio:auto;flex:1} .sendiri main{grid-template-columns:minmax(0,1fr)}.sendiri main>div{grid-row:auto;flex-direction:row;align-items:center;gap:12px}.sendiri nav,.sendiri .saldo{margin:0}.sendiri nav{flex:1}.sendiri .saldo{gap:4px 24px;flex:0 0 min(420px,40%)}.sendiri #panel{grid-column:1}
- .mode-iklan.sendiri main{grid-template-columns:minmax(0,1fr) 340px}.mode-iklan.sendiri main>div{grid-column:1/-1}.mode-iklan.sendiri #panel{grid-column:2}#etalase{position:sticky;top:12px}#etalase .ke-form{display:none}
-}
+.area{background:#13202e;color:#fff;border:0;font-size:11px;font-weight:600}.area:before{display:none}
 /* tab Iklan, Masukan, Aturan, Promo: hanya isinya sendiri, tanpa pencarian rute dan voucher */
 .sendiri #view{display:none}.lihat-peta #panel{display:none}.sendiri:not(.mode-iklan) #panel>.isian{max-width:720px;margin:0 auto 10px}
 nav{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}nav i{font-style:normal}
-button,select,input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #cfc4bd;background:#fff;color:var(--ink)}
+button,select,input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #bcc7d0;background:#fff;color:var(--ink)}
 button{cursor:pointer}button.pri{background:var(--r);border-color:var(--r);color:#fff;font-weight:600}button.on{background:var(--ink);color:#fff}
 .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px #0001}
 .card h2,.card h3{margin:0 0 8px;font-size:16px}
@@ -87,19 +80,19 @@ label{display:block;font-size:12px;color:var(--mute);margin:6px 0 2px}input[list
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
 .saldo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700;text-align:left}.lv{flex:1 0 100%;display:block}.lv small{font-weight:500;opacity:.85}.lv>i{display:block;height:6px;border-radius:3px;background:#ffffff33;overflow:hidden;margin-top:3px}.lv>i>i{display:block;height:100%;background:#f0c75a;border-radius:3px;transition:width .6s}
 #petunjuk:empty{display:none}.menu td:last-child{text-align:right;white-space:nowrap;font-weight:600}.menu td{overflow-wrap:anywhere}.trayek.pendek{max-height:260px}.trayek button.on{background:#fff4d6}.jamrow[hidden]{display:none}#toko h2{margin:4px 0}#toko p{margin:6px 0}.toko-label{font-weight:700}.arah{display:block;font-size:13px;line-height:1.35;margin:4px 0}.arah>span{display:flex;gap:7px;align-items:flex-start;margin:4px 0}.arah small{display:inline!important;color:var(--mute)}.panah{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--r);flex:none;vertical-align:middle}.arah.penuh{margin:8px 0}.arah.penuh>div{display:flex;gap:7px;padding:5px 0;border-top:1px solid #eee}.panah-peta{background:none;border:0}.cari-iklan{margin:6px 0 2px}.cari-iklan input{padding:10px 44px 10px 12px}.cari-iklan input::-webkit-search-cancel-button{display:none}.cari-iklan .x{top:1px}@media(max-width:959px){.leaflet-container:has(.leaflet-popup) .leaflet-control-zoom{display:none}}.kepala{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.misi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee;min-height:40px}.misi small{color:var(--mute);white-space:nowrap}.misi button{padding:7px 14px;white-space:nowrap}.misi.beres span{color:var(--mute)}#harian p{margin:4px 0 0}.ada-rute #harian,#view:has(#hasil:not(:empty)) #harian{display:none}
-.pilah{display:flex;gap:4px;background:#eee5de;border-radius:10px;padding:4px;margin-top:10px}.pilah button{flex:1;border:0;background:none;padding:8px 4px;font-size:14px}.pilah button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0003}.bag{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#faf5f1;padding:6px 12px;border-bottom:1px solid #eee;font-size:13px}.bag button{padding:5px 10px;font-size:13px}
-.tebak{display:grid;grid-template-columns:1fr 1fr}.tebak button{min-height:52px;font-size:17px;font-weight:700}.tebak button:disabled{cursor:default;opacity:.55;color:var(--ink)}.tebak button.betul{opacity:1;background:#e7f6ec;border-color:#127a3e;color:#127a3e}.tebak button.salah{opacity:1;background:#fdecec;border-color:var(--r);color:var(--r)}.lebar1{width:100%;min-height:48px}
+.pilah{display:flex;gap:4px;background:#e1e7ec;border-radius:10px;padding:4px;margin-top:10px}.pilah button{flex:1;border:0;background:none;padding:8px 4px;font-size:14px}.pilah button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0003}.bag{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f2f5f7;padding:6px 12px;border-bottom:1px solid #eee;font-size:13px}.bag button{padding:5px 10px;font-size:13px}
+.tebak{display:grid;grid-template-columns:1fr 1fr}.tebak button{min-height:52px;font-size:17px;font-weight:700}.tebak button:disabled{cursor:default;opacity:.55;color:var(--ink)}.tebak button.betul{opacity:1;background:#e7f6ec;border-color:#127a3e;color:#127a3e}.tebak button.salah{opacity:1;background:#fdecec;border-color:var(--bahaya);color:var(--bahaya)}.lebar1{width:100%;min-height:48px}
 .dapat{color:#127a3e;font-size:20px;white-space:nowrap}.kabar{list-style:none;margin:8px 0;padding:8px 12px;background:#fff4d6;border-radius:10px;font-weight:600}.kabar li{margin:3px 0}.aksi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.aksi button{min-height:46px;padding:9px 6px}.struk{border-top:1px solid #eee;padding-top:8px}.struk summary{cursor:pointer;font-weight:600;min-height:32px}
-#d-progres,#d-info{width:min(94vw,640px);max-height:88vh;border:0;border-radius:14px;padding:18px;color:var(--ink)}#d-progres::backdrop,#d-info::backdrop{background:#0008}#d-progres h2,#d-info h2{margin:0 0 10px}#d-progres h3{margin:14px 0 6px;font-size:16px}#d-progres .gulir,#d-info .gulir{max-height:66vh;overflow:auto}.angka4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.angka4>div{background:#faf5f1;border-radius:10px;padding:8px 10px}.angka4 b,.angka4 small{display:block}.angka4 b{font-size:18px}.koleksi{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.koleksi>div{border:1px solid #e5dcd5;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}.koleksi .veh{width:64px;height:auto;margin:0 auto 4px}.koleksi b,.koleksi small{display:block}.koleksi small{color:var(--mute)}.koleksi .ikon{font-size:26px;line-height:34px}.belum .veh,.belum .ikon{filter:grayscale(1);opacity:.4}
+#d-progres,#d-info{width:min(94vw,640px);max-height:88vh;border:0;border-radius:14px;padding:18px;color:var(--ink)}#d-progres::backdrop,#d-info::backdrop{background:#0008}#d-progres h2,#d-info h2{margin:0 0 10px}#d-progres h3{margin:14px 0 6px;font-size:16px}#d-progres .gulir,#d-info .gulir{max-height:66vh;overflow:auto}.angka4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.angka4>div{background:#f2f5f7;border-radius:10px;padding:8px 10px}.angka4 b,.angka4 small{display:block}.angka4 b{font-size:18px}.koleksi{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.koleksi>div{border:1px solid #d3dae0;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}.koleksi .veh{width:64px;height:auto;margin:0 auto 4px}.koleksi b,.koleksi small{display:block}.koleksi small{color:var(--mute)}.koleksi .ikon{font-size:26px;line-height:34px}.belum .veh,.belum .ikon{filter:grayscale(1);opacity:.4}
 .pesta{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2000}.pesta i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:jatuh 1.9s ease-in forwards}@keyframes jatuh{to{transform:translateY(105vh) rotate(620deg);opacity:.2}}
 /* HP: menu selalu terjangkau jempol di bawah layar */
-@media(max-width:959px){nav{position:fixed;left:0;right:0;bottom:0;z-index:1500;margin:0;gap:0;flex-wrap:nowrap;background:#fff;box-shadow:0 -2px 10px #0003;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1 1 0;min-width:0;height:60px;border:0;border-radius:0;padding:5px 2px 0;background:none;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px}nav button i{font-size:20px;line-height:24px}nav button.on{background:#fbeeee;color:var(--r);box-shadow:inset 0 3px var(--r)}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#view:has(#hasil:not(:empty)) #cari-rute{bottom:calc(60px + env(safe-area-inset-bottom))}}
-.promo{background:#fff4d6;border:1px solid #f0c75a}.ok{color:#127a3e}.no{color:var(--r)}
+@media(max-width:959px){nav{position:fixed;left:0;right:0;bottom:0;z-index:1500;margin:0;gap:0;flex-wrap:nowrap;background:#fff;box-shadow:0 -2px 10px #0003;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1 1 0;min-width:0;height:60px;border:0;border-radius:0;padding:5px 2px 0;background:none;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px}nav button i{font-size:20px;line-height:24px}nav button.on{background:#e6eff8;color:var(--r);box-shadow:inset 0 3px var(--r)}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#view:has(#hasil:not(:empty)) #cari-rute{bottom:calc(60px + env(safe-area-inset-bottom))}}
+.promo{background:#fff4d6;border:1px solid #f0c75a}.ok{color:#127a3e}.no{color:var(--bahaya)}
 ol{margin:6px 0;padding-left:20px}
 .field{position:relative}.field input{width:100%;padding:13px 44px 13px 12px;font-size:16px}
 .field input:focus{outline:2px solid #d99a2b;border-color:#d99a2b}
 .x{position:absolute;right:4px;top:4px;border:0;background:none;font-size:18px;color:var(--mute);padding:9px 12px}
-.sug{background:#fff;border:1px solid #cfc4bd;border-radius:10px;margin-top:4px;max-height:232px;overflow-y:auto}
+.sug{background:#fff;border:1px solid #bcc7d0;border-radius:10px;margin-top:4px;max-height:232px;overflow-y:auto}
 .sug:empty{display:none}
 .sug button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;border-radius:0;padding:10px 12px;background:#fff}
 .sug small{display:block;color:var(--mute)}
@@ -110,20 +103,63 @@ ol{margin:6px 0;padding-left:20px}
 @media(max-width:959px){.batang{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));z-index:1400;margin:0;padding:8px 12px;background:#fff;box-shadow:0 -4px 14px #0003;gap:6px 8px}.batang>span{flex:1 0 100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.batang button{flex:1 1 0}body:has(.batang){padding-bottom:calc(150px + env(safe-area-inset-bottom))}}
 .lipat>summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px;list-style:none}.lipat>summary::-webkit-details-marker{display:none}.lipat>summary>:first-child{flex:1;margin:0}.lipat>summary::after{content:'Buka ▾';font-size:13px;font-weight:600;color:var(--r)}.lipat[open]>summary::after{content:'Tutup ▴'}
 .ongkos{background:#eefaf1;border:1px solid #127a3e;border-radius:10px;padding:8px 12px;margin:8px 0}.ongkos>b{font-size:22px;color:#127a3e}.ongkos ul{list-style:none;margin:4px 0;padding:0;font-size:14px}.ongkos li{margin:3px 0}.ongkos small{display:block;color:var(--mute)}
+/* ===== TAMPILAN: papan rute. Menu = garis jalur dengan halte; peta memenuhi layar ===== */
+header h1,.card h2,.card h3,#etalase h2,.lembar h2,.lembar h3,#jendela h2,#muat b{font-family:var(--papan);font-weight:600;letter-spacing:.01em}
+header{border-bottom:4px solid var(--marka)}
+button,select,input,textarea{border-radius:6px}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--marka);outline-offset:1px}
+.saldo{border-radius:6px}.saldo .lv>i>i{background:var(--marka)}.card{box-shadow:none;border-radius:8px}
+.toko,.trayek,.tempat,.sug,.kisi>div{border-radius:6px}
+nav{gap:0;flex-wrap:nowrap}nav button{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 3px 6px;border:0;border-radius:0;background:none;font-size:12px;line-height:1.2;color:var(--ink)}
+nav button::before{content:'';position:absolute;top:12px;left:0;right:0;height:4px;background:var(--r)}nav button:first-child::before{left:50%}nav button:last-child::before{right:50%}
+nav button i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--r);transform:scale(.75);transition:transform .15s,background .15s}
+nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:none;color:var(--ink);font-weight:700}nav button.on i{transform:scale(1.1);background:var(--marka);border-color:var(--ink)}
+.slot>label::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;border:3px solid var(--r);background:#fff;margin-right:5px;vertical-align:-1px;box-sizing:content-box;width:6px;height:6px}.slot:last-child>label::before{background:var(--marka);border-color:var(--ink)}
+.card.peta{padding:0;overflow:hidden}.vsaya .ad{align-items:flex-start}#leaflet{border-radius:0}#ket{padding:8px 12px}#ket:empty,#isian:empty{display:none}#isian{padding:0 12px 8px}#isian p{margin:0}#isian button{min-height:38px;padding:6px 12px}
+/* garis jalur berjalan = sedang memuat */
+.jalur{position:relative;display:flex;justify-content:space-between;align-items:center;height:16px}.jalur::before{content:'';position:absolute;left:5px;right:5px;height:4px;background:currentColor;opacity:.45}
+.jalur i{position:relative;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--r)}.jalur u{position:absolute;left:0;width:100%;animation:jalan 1.8s ease-in-out infinite alternate}.jalur u::before{content:'';display:block;width:30px;height:14px;border-radius:4px 7px 3px 3px;background:var(--marka);border:2px solid var(--ink)}
+@keyframes jalan{from{transform:translateX(0)}to{transform:translateX(calc(100% - 30px))}}
+#muat{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:var(--r);color:#fff;transition:opacity .3s}#muat>div{width:min(300px,72vw)}#muat b{display:block;font-size:26px}#muat .jalur{margin:18px 0 14px}#muat.selesai{opacity:0;pointer-events:none}
+.muat-peta{position:absolute;left:50%;bottom:34px;width:180px;margin-left:-90px;padding:0;z-index:900;color:var(--r);opacity:0;transition:opacity .2s;pointer-events:none}.memuat>.muat-peta{opacity:1}.muat-peta u{animation-play-state:paused}.memuat>.muat-peta u{animation-play-state:running}
+.tunggu{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:3000;width:230px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 14px;font-size:14px}.tunggu .jalur{margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.jalur u{animation-duration:6s}nav button i{transition:none}}
+@media(max-width:959px){main{padding:10px 12px}.card.peta{margin:0 -12px 10px;border-radius:0}nav button{padding:5px 2px 0;gap:3px;font-size:11px}nav button::before{top:13px}header{padding:10px 14px}header h1{font-size:18px}header small{font-size:12px}#leaflet{height:62vh;height:62dvh}}
+/* laptop: satu layar tanpa gulir halaman; hanya isi panel kiri yang bergulir bila panjang */
+@media(min-width:960px){
+ html,body{height:100%;overflow:hidden;overflow:clip}body{display:flex;flex-direction:column;height:100dvh}
+ header{flex:none;display:flex;align-items:baseline;gap:4px 16px;padding:8px 16px}header #tamu{margin-left:auto}
+ main{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:clamp(380px,27vw,460px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ main>div{min-height:0;background:var(--card);padding-top:10px;border-right:1px solid var(--garis)}main>div>nav{margin:0 10px 8px}main>div>.saldo{flex:none;width:auto;margin:0 16px 4px;padding:8px 12px}
+ #view{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 16px 10px;scrollbar-width:thin;scrollbar-color:var(--garis) transparent}
+ #view .card{border-radius:0;margin:0;padding:10px 0;border-bottom:1px solid var(--garis)}#view .card:last-child{border-bottom:0}#view .card.promo{padding:8px 12px;margin:8px 0;border:1px solid #f0c75a;border-radius:6px}
+ #view:has(#t)>.card{display:flex;flex-direction:column;min-height:100%}#view:has(#t) #t{flex:1 1 220px;min-height:220px;max-height:none;height:0}
+ .card.peta{position:relative;margin:0;height:100%;min-height:0;border-radius:0}#leaflet{height:100%}
+ .ket-peta{position:absolute;z-index:800;top:12px;right:12px;max-width:min(520px,55%);background:#fff;border-radius:6px;box-shadow:0 2px 10px #13202e40}
+ .mode-iklan.lihat-peta #ke-etalase{position:absolute;z-index:801;top:12px;left:60px;width:auto;margin:0}
+ #etalase{margin:0;border-radius:0;min-height:0;overflow-y:auto;scrollbar-width:thin}#etalase .ke-form{display:none}#d-iklan{flex:1;min-height:0}.toko .muka{aspect-ratio:auto;flex:1}
+ #panel{min-height:0;overflow-y:auto;scrollbar-width:thin;padding:14px 16px}
+ .sendiri main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.sendiri main>div{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--garis);padding:8px 6px}.sendiri main>div>nav{flex:1;margin:0;max-width:900px}.sendiri main>div>.saldo{flex:0 0 min(420px,36%);margin:0 10px 0 auto}
+ .mode-iklan.sendiri main{grid-template-columns:minmax(0,1fr) 360px}.mode-iklan.sendiri main>div{grid-column:1/-1}.mode-iklan.sendiri #panel{padding:0;border-left:1px solid var(--garis)}.mode-iklan.sendiri #panel>.card{border-radius:0;margin:0}
+}
+/* laptop berlayar pendek: dirapatkan supaya pencarian rute muat tanpa digulir */
+@media(min-width:960px) and (max-height:800px){header{padding:4px 16px}main>div{padding-top:6px}main>div>nav{margin-bottom:4px}nav button{font-size:11.5px}main>div>.saldo{padding:5px 12px 7px}.saldo .lv small{display:none}#view .card{padding:5px 0}#view .card h2{margin-bottom:2px}#cari-rute .actions{margin:2px 0}#kotak-cari .field input{padding-top:8px;padding-bottom:8px}#kotak-cari .x{top:0}#cari-rute .slot .field input,#cari-rute .jamrow input,#cari-rute .jamrow button{padding-top:6px;padding-bottom:6px}.slots{margin-top:0}.slots>button{height:36px}.slot .x{top:0}#cari-rute .actions button{min-height:38px;padding:6px 10px}.jamrow{margin:2px 0}.geser button{min-height:30px}.dates button{padding:4px;line-height:1.3}.lipat>summary{min-height:30px}}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;margin:4px 0;border-radius:6px;background:#0b7a45;color:#fff;font-weight:700;text-decoration:none}
 </style></head><body>
-<header><h1>🚐 Integrasi Intermoda DKI Jakarta 2027</h1><small>Game edukasi tarif integrasi 2027 · bukan aplikasi resmi Pemprov DKI</small> <small id="tamu" hidden></small></header>
+<div id="muat" role="status"><div><b>Integrasi Intermoda</b><div class="jalur"><i></i><i></i><i></i><i></i><i></i><u></u></div><span>Menyiapkan peta dan jadwal…</span></div></div>
+<script>addEventListener('load',()=>setTimeout(()=>document.getElementById('muat')?.remove(),1500))</script>
+<header><h1>Integrasi Intermoda DKI Jakarta 2027</h1><small>Game edukasi tarif integrasi 2027 · bukan aplikasi resmi Pemprov DKI</small> <small id="tamu" hidden></small></header>
 <main>
 <div>
 <nav id="nav"></nav>
-<button class="saldo" id="profil" aria-haspopup="dialog"><span>💳 <span id="saldo"></span></span><span id="runtun"></span><span>⭐ <span id="skor">0</span> poin</span><span class="lv"><small id="lv-nama"></small><i><i id="lv-isi"></i></i></span></button>
+<button class="saldo" id="profil" aria-haspopup="dialog"><span><span id="saldo"></span></span><span id="runtun"></span><span><span id="skor">0</span> poin</span><span class="lv"><small id="lv-nama"></small><i><i id="lv-isi"></i></i></span></button>
 <div id="view"></div>
 </div>
 <section class="card isian" id="etalase" aria-label="Etalase iklan" hidden></section>
 <aside class="peta card" id="peta">
  <button id="ke-etalase">← Kembali ke etalase</button>
  <div id="leaflet"></div>
- <div class="mute" id="ket"></div>
- <div class="isian" id="isian"></div>
+ <div class="ket-peta"><div class="mute" id="ket"></div>
+ <div class="isian" id="isian"></div></div>
 </aside>
 <section id="panel" hidden></section>
 </main>
@@ -197,7 +233,7 @@ const lv=()=>LEVEL.findLastIndex(x=>skor>=x[0]);
 const selang=(a,b)=>a?Math.round((new Date(b)-new Date(a))/864e5):99;
 const runtunKini=()=>selang(PG.hari,hariWIB())<=2?PG.runtun:0;   // libur satu hari tidak memutus
 function hud(){$('#saldo').textContent=rp(saldo);$('#skor').textContent=skor.toLocaleString('id-ID');const n=lv(),a=LEVEL[n],z=LEVEL[n+1],r=runtunKini();
- $('#runtun').textContent=r?`🔥 ${r} hari`:'';$('#lv-nama').textContent=`Level ${n+1} · ${a[1]}${z?` · ${(z[0]-skor).toLocaleString('id-ID')} poin lagi ke ${z[1]}`:''}`;$('#lv-isi').style.width=(z?(skor-a[0])/(z[0]-a[0])*100:100)+'%'}
+ $('#runtun').textContent=r?`${r} hari`:'';$('#lv-nama').textContent=`Level ${n+1} · ${a[1]}${z?` · ${(z[0]-skor).toLocaleString('id-ID')} poin lagi ke ${z[1]}`:''}`;$('#lv-isi').style.width=(z?(skor-a[0])/(z[0]-a[0])*100:100)+'%'}
 const modaNaik=()=>new Set(PG.rute.map(k=>k.split('|')[0]));
 const LENCANA=[['🎫','Perjalanan pertama',()=>[PG.jalan,1]],['🚌','10 perjalanan',()=>[PG.jalan,10]],['🚄','50 perjalanan',()=>[PG.jalan,50]],['🎯','5 tebakan tepat beruntun',()=>[PG.terbaik,5]],['🏹','10 tebakan tepat beruntun',()=>[PG.terbaik,10]],
  ['🔗','Naik semua angkutan integrasi',()=>[[...modaNaik()].filter(m=>!LUAR.includes(m)).length,Object.keys(MODE).length-LUAR.length]],['🌐','Naik semua jenis angkutan',()=>[modaNaik().size,Object.keys(MODE).length]],
@@ -211,7 +247,7 @@ const PETUNJUK=['Ampera 1: mulai dari koridor 13 sebelum Velbak, lalu pikirkan L
 const jalurRahasia=t=>RAHASIA.find(x=>x.ke===t.b&&t.o.legs.at(-1).stops.at(-1)===x.ke&&t.o.legs.map(l=>l.r).join()===x.langkah(0).map(y=>y[0]).join());
 // titik gabungan (mis. Puri Beta 1 dan 2) dicoba semua, ambil yang tiba lebih dulu
 function cariRahasia(a,b){const x=RAHASIA.find(r=>r.ke===b);if(!x)return null;
- return(ANGGOTA.get(a)||[a]).filter(i=>AWAL13.has(i)).map(i=>rangkai(x.langkah(i),date,jam)).filter(Boolean).sort((p,q)=>p.min-q.min).map(o=>({...o,tag:`🕵️ Jalur rahasia ${x.nama}`,rahasia:x}))[0]||null}
+ return(ANGGOTA.get(a)||[a]).filter(i=>AWAL13.has(i)).map(i=>rangkai(x.langkah(i),date,jam)).filter(Boolean).sort((p,q)=>p.min-q.min).map(o=>({...o,tag:`Jalur rahasia ${x.nama}`,rahasia:x}))[0]||null}
 // tantangan hari ini: sama untuk semua pemain, ditentukan tanggal (WIB)
 const acakTgl=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}};
 const naik=m=>[`naik-${m}`,`Naik ${MODE[m][0]}`,1,t=>+t.o.legs.some(l=>l.m===m)],lewatD=d=>[`lewat-${d}`,`Lewati ${d}`,1,t=>+areas(t.o.legs).includes(d)];
@@ -225,7 +261,7 @@ function tantangan(){const tgl=hariWIB();if(harian?.tgl!==tgl){const r=acakTgl(t
   harian={tgl,a,b,misi:[['rute',`${P[a][0]} → ${P[b][0]}`,1,t=>+(t.a===a&&t.b===b)],...MISI.map(x=>x[r()*x.length|0])]}}
  if(PG.misi.tgl!==tgl)PG.misi={tgl,n:{},semua:false};return harian}
 function kartuHarian(){const h=tantangan(),n=k=>PG.misi.n[k]||0,beres=h.misi.filter(m=>n(m[0])>=m[2]).length;
- return`<details class="card lipat" id="harian" ${setelan('tantangan')==='0'?'':'open'}><summary><h2>🏆 Tantangan hari ini</h2><b>${beres}/3</b></summary>${h.misi.map((m,i)=>{const ok=n(m[0])>=m[2];return`<div class="misi ${ok?'beres':''}"><span>${ok?'✅':i?'⬜':'🚩'} ${esc(m[1])}${m[2]>1&&!ok?` <small>${n(m[0])}/${m[2]}</small>`:''}</span>${i||ok?`<small>${ok?'selesai':'+50'}</small>`:'<button class="pri" id="main-harian">▶ Main</button>'}</div>`}).join('')}<p class="mute">${PG.misi.semua?'Semua selesai. Tantangan baru muncul besok.':'Tiap tantangan +50 poin. Selesaikan ketiganya: tambahan +100.'}</p></details>`}
+ return`<details class="card lipat" id="harian" ${(setelan('tantangan')??(innerWidth<960||innerHeight>=880?'1':'0'))==='0'?'':'open'}><summary><h2>Tantangan hari ini</h2><b>${beres}/3</b></summary>${h.misi.map((m,i)=>{const ok=n(m[0])>=m[2];return`<div class="misi ${ok?'beres':''}"><span>${ok?'✅':i?'⬜':'🚩'} ${esc(m[1])}${m[2]>1&&!ok?` <small>${n(m[0])}/${m[2]}</small>`:''}</span>${i||ok?`<small>${ok?'selesai':'+50'}</small>`:'<button class="pri" id="main-harian">Main</button>'}</div>`}).join('')}<p class="mute">${PG.misi.semua?'Semua selesai. Tantangan baru muncul besok.':'Tiap tantangan +50 poin. Selesaikan ketiganya: tambahan +100.'}</p></details>`}
 function misiHarian(){const h=tantangan();date=awalTarif();jam=480;home();pasang('dari',labelOf.get(h.a));pasang('ke',labelOf.get(h.b));find(h.a,h.b)}
 function misiAcak(){for(let n=0;n<20;n++){const a=PLACES[Math.random()*PLACES.length|0],b=PLACES[Math.random()*PLACES.length|0];
  if(a!==b&&options(a,b,date,jam).length){if(!$('#dari'))home();pasang('dari',labelOf.get(a));pasang('ke',labelOf.get(b));find(a,b);return}}}
@@ -233,28 +269,28 @@ function misiAcak(){for(let n=0;n<20;n++){const a=PLACES[Math.random()*PLACES.le
 function catat(t){tantangan();const lama=t.mulaiLv,punya=new Set(lencanaPunya().map(x=>x[1])),kini=hariWIB(),kabar=[];
  const baru=[...new Set(t.o.legs.map(l=>l.m+'|'+l.r))].filter(k=>!PG.rute.includes(k));PG.rute.push(...baru);
  PG.daerah=[...new Set([...PG.daerah,...areas(t.o.legs)])];PG.jalan++;
- const s=selang(PG.hari,kini);if(s){PG.runtun=s<=2?PG.runtun+1:1;PG.hari=kini;PG.runtunMaks=Math.max(PG.runtunMaks,PG.runtun);kabar.push(`🔥 Hari ke-${PG.runtun} bermain`)}
- if(baru.length)kabar.push(`🧭 ${baru.length} rute baru di koleksimu (${PG.rute.length} dari ${uniqRoutes.size})`);
- for(const[k,teks,target,cek]of harian.misi){const a=PG.misi.n[k]||0;if(a>=target)continue;PG.misi.n[k]=Math.min(target,a+cek(t,baru.length));if(PG.misi.n[k]>=target){skor+=50;t.poin+=50;kabar.push(`🏆 Tantangan selesai: ${teks} (+50)`)}}
- if(!PG.misi.semua&&harian.misi.every(m=>PG.misi.n[m[0]]>=m[2])){PG.misi.semua=true;skor+=100;t.poin+=100;kabar.push('🎊 Semua tantangan hari ini selesai (+100)')}
- const rh=jalurRahasia(t);if(rh){if(!PG.rahasia.includes(rh.ke)){PG.rahasia.push(rh.ke);skor+=100;t.poin+=100;kabar.push(`🕵️ Jalur rahasia ditemukan: ${P[rh.ke][0]} ${rh.nama} (+100)`)}kabar.push(`💡 ${rh.info}`)}
+ const s=selang(PG.hari,kini);if(s){PG.runtun=s<=2?PG.runtun+1:1;PG.hari=kini;PG.runtunMaks=Math.max(PG.runtunMaks,PG.runtun);kabar.push(`Hari ke-${PG.runtun} bermain`)}
+ if(baru.length)kabar.push(`${baru.length} rute baru di koleksimu (${PG.rute.length} dari ${uniqRoutes.size})`);
+ for(const[k,teks,target,cek]of harian.misi){const a=PG.misi.n[k]||0;if(a>=target)continue;PG.misi.n[k]=Math.min(target,a+cek(t,baru.length));if(PG.misi.n[k]>=target){skor+=50;t.poin+=50;kabar.push(`Tantangan selesai: ${teks} (+50)`)}}
+ if(!PG.misi.semua&&harian.misi.every(m=>PG.misi.n[m[0]]>=m[2])){PG.misi.semua=true;skor+=100;t.poin+=100;kabar.push('Semua tantangan hari ini selesai (+100)')}
+ const rh=jalurRahasia(t);if(rh){if(!PG.rahasia.includes(rh.ke)){PG.rahasia.push(rh.ke);skor+=100;t.poin+=100;kabar.push(`Jalur rahasia ditemukan: ${P[rh.ke][0]} ${rh.nama} (+100)`)}kabar.push(`${rh.info}`)}
  lencanaPunya().filter(x=>!punya.has(x[1])).forEach(x=>kabar.push(`${x[0]} Lencana baru: ${x[1]}`));
- if(lv()>lama)kabar.unshift(`⬆️ Naik ke level ${lv()+1}: ${LEVEL[lv()][1]}`);
+ if(lv()>lama)kabar.unshift(`Naik ke level ${lv()+1}: ${LEVEL[lv()][1]}`);
  t.kabar=kabar.map(esc);simpanPG();if(t.guess===t.o.fare.paid||lv()>lama)pesta()}
 function pesta(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='pesta';d.setAttribute('aria-hidden','true');
  d.innerHTML=Array.from({length:26},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#9b1c1c','#f0c75a','#1565c0','#127a3e','#db2777'][i%5]};animation-delay:${Math.random()*.4}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),2400)}
-async function bagikan(t){const teks=`${t.guess===t.o.fare.paid?'🎯 Tebakan biaya saya tepat!':'🚍 Saya baru sampai!'} ${P[t.a][0]} → ${P[t.b][0]}: ${rp(t.o.fare.paid)}, ${t.o.legs.length} kendaraan. Level ${lv()+1} ${LEVEL[lv()][1]}. Coba tebak juga:`;
+async function bagikan(t){const teks=`${t.guess===t.o.fare.paid?'Tebakan biaya saya tepat!':'Saya baru sampai!'} ${P[t.a][0]} → ${P[t.b][0]}: ${rp(t.o.fare.paid)}, ${t.o.legs.length} kendaraan. Level ${lv()+1} ${LEVEL[lv()][1]}. Coba tebak juga:`;
  try{if(navigator.share)await navigator.share({text:teks,url:SITUS});else{await navigator.clipboard.writeText(teks+' '+SITUS);$('#bagi').textContent='✅ Teks disalin'}}catch(e){if(e.name!=='AbortError')$('#bagi').textContent='Tidak bisa membagikan di browser ini'}}
 function bukaProgres(){const D=$('#d-progres'),n=lv(),r=runtunKini(),naikM=modaNaik();
  D.innerHTML=`<h2 id="pg-judul">Level ${n+1} · ${LEVEL[n][1]}</h2><div class="gulir"><div class="angka4">${[['⭐',skor.toLocaleString('id-ID'),'poin'],['🚍',PG.jalan,'perjalanan'],['🎯',PG.terbaik,'tebakan tepat beruntun'],['🔥',r,'hari bermain']].map(x=>`<div><b>${x[0]} ${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
  <h3>Koleksi angkutan</h3><div class="koleksi">${Object.keys(MODE).map(m=>{const ada=PG.rute.filter(k=>k.startsWith(m+'|')).length,z=[...uniqRoutes.values()].filter(l=>l.m===m).length;return`<div class="${naikM.has(m)?'':'belum'}">${veh(m)}<b>${MODE[m][0]}</b><small>${ada}/${z} rute</small></div>`}).join('')}</div>
  <h3>Lencana (${lencanaPunya().length}/${LENCANA.length})</h3><div class="koleksi">${LENCANA.map(x=>{const[a,z]=x[2]();return`<div class="${a>=z?'':'belum'}"><span class="ikon">${x[0]}</span><b>${x[1]}</b><small>${a>=z?'✅ didapat':`${a}/${z}`}</small></div>`}).join('')}</div>
- <h3>Jalur rahasia (${PG.rahasia.length}/${RAHASIA.length})</h3><ul class="kabar">${RAHASIA.map((x,i)=>PG.rahasia.includes(x.ke)?`<li>🕵️ <b>${name(x.ke)} ${x.nama}</b>: ${x.langkah(0).map(y=>y[0]).join(' › ')}. ${x.info}</li>`:`<li>🔒 Petunjuk ${PETUNJUK[i]}</li>`).join('')}</ul>
+ <h3>Jalur rahasia (${PG.rahasia.length}/${RAHASIA.length})</h3><ul class="kabar">${RAHASIA.map((x,i)=>PG.rahasia.includes(x.ke)?`<li><b>${name(x.ke)} ${x.nama}</b>: ${x.langkah(0).map(y=>y[0]).join(' › ')}. ${x.info}</li>`:`<li>Petunjuk ${PETUNJUK[i]}</li>`).join('')}</ul>
  <p class="mute">Libur sehari tidak memutus hitungan hari. Progres hanya tersimpan di perangkat ini.</p></div><p class="row"><button class="pri" id="pg-tutup" autofocus>Tutup</button><button id="pg-hapus">Hapus progres</button></p>`;
  $('#pg-tutup').onclick=()=>D.close();$('#pg-hapus').onclick=e=>{if(!e.target.dataset.yakin){e.target.dataset.yakin=1;e.target.textContent='Yakin? Ketuk lagi untuk menghapus';return}localStorage.removeItem('intermoda-progres');location.reload()};
  D.onclick=e=>{if(e.target===D)D.close()};if(!D.open)D.showModal()}
 $('#profil').onclick=bukaProgres;
-function nav(){$('#nav').innerHTML=[['main','🎮','Main'],['jelajah','🔎','Rute & Halte'],['promo','🎁','Promo dan Info Jakarta'],['iklan','🏪','Iklan'],['rules','📘','Aturan'],['masukan','💬','Masukan']].map(([k,i,t])=>{const ya=(panel==='peta'?tab:panel)===k;return`<button class="${ya?'on':''}" data-t="${k}" ${ya?'aria-current="page"':''}><i>${i}</i> <span>${t}</span></button>`}).join('')}
+function nav(){$('#nav').innerHTML=[['main','Main'],['jelajah','Rute & Halte'],['promo','Promo dan Info Jakarta'],['iklan','Iklan'],['rules','Aturan'],['masukan','Masukan']].map(([k,t])=>{const ya=(panel==='peta'?tab:panel)===k;return`<button class="${ya?'on':''}" data-t="${k}" ${ya?'aria-current="page"':''}><i></i><span>${t}</span></button>`}).join('')}
 $('#nav').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;if(['iklan','masukan','rules','promo'].includes(t))return bukaPanel(t);
  const kembali=panel!=='peta';if(kembali)tutupPanel();if(kembali&&t==='main'&&tab==='main')return;tab=t;render();if(innerWidth<960)scrollTo({top:0,behavior:'smooth'})};   // kembali dari iklan/masukan: isian & perjalanan di kiri tidak direset
 function render(){nav();hud();({main:home,jelajah})[tab]();if(mapReady&&['peta','iklan'].includes(panel))map.invalidateSize()}
@@ -264,29 +300,30 @@ function bukaPeta(){if(panel!=='peta'&&panel!=='iklan')tutupPanel();else if(pane
 function bukaPanel(p,diam){const lama=panel;panel=p;if(tab!=='main'){tab='main';render()}else nav();
  const ik=p==='iklan',B=document.body.classList;B.toggle('mode-iklan',ik);B.toggle('tanpapeta',!ik);B.add('sendiri');B.remove('lihat-peta');$('#panel').hidden=false;$('#etalase').hidden=!ik;
  if(!ik)({masukan,rules,promo})[p]();else if(lama!==p)halamanIklan();else isiDaftar();
- const isi=$(ik?'#etalase':'#panel');if(diam)return;if(innerWidth<960||isi.getBoundingClientRect().top<0)isi.scrollIntoView({behavior:'smooth'})}
-function banner(){return PROMO.includes(date)?'<div class="card promo"><b>🎁 Promo aktif: tarif Rp1</b> Transjakarta (termasuk Transjabodetabek), MRT, LRT Jakarta.</div>':date<NEWDATE?'<div class="card promo">Tanggal ini masih <b>tarif lama</b>. Aturan baru mulai 2 Januari 2027.</div>':''}
+ const isi=$(ik?'#etalase':'#panel');$('#panel').scrollTop=0;if(diam)return;if(innerWidth<960||isi.getBoundingClientRect().top<0)isi.scrollIntoView({behavior:'smooth'})}
+function banner(){return PROMO.includes(date)?'<div class="card promo"><b>Promo aktif: tarif Rp1</b> Transjakarta (termasuk Transjabodetabek), MRT, LRT Jakarta.</div>':date<NEWDATE?'<div class="card promo">Tanggal ini masih <b>tarif lama</b>. Aturan baru mulai 2 Januari 2027.</div>':''}
 // menit sejak 00.00 -> "07.05"; lewat tengah malam diberi tanda
 const pukul=m=>{m=Math.round(m);const n=(m%1440+1440)%1440;return String(n/60|0).padStart(2,'0')+'.'+String(n%60).padStart(2,'0')+(m>=1440?' (besok)':'')};
 const pasti=l=>!l.tiap;   // jam dari jadwal resmi, bukan perkiraan frekuensi
 const tiapText=l=>pasti(l)?'jadwal tetap':`tiap ±${Math.round(l.tiap)} mnt`;
 const akhirText=l=>pasti(l)?'':l.akhir===null?'jalan 24 jam':`terakhir ±${pukul(l.akhir)}`;
-const jadwalRow=(legs,mulai)=>`<ul class="jadwal"><li>🕗 Berangkat <b>${pukul(mulai)}</b></li>${legs.map(l=>`<li>${chip(l)} naik ${pasti(l)?'':'±'}<b>${pukul(l.naik)}</b> <span class="mute">${[tiapText(l),akhirText(l)].filter(Boolean).join(' · ')}</span>${mepet(l)}</li>`).join('')}</ul>`;
+const jadwalRow=(legs,mulai)=>`<ul class="jadwal"><li>Berangkat <b>${pukul(mulai)}</b></li>${legs.map(l=>`<li>${chip(l)} naik ${pasti(l)?'':'±'}<b>${pukul(l.naik)}</b> <span class="mute">${[tiapText(l),akhirText(l)].filter(Boolean).join(' · ')}</span>${mepet(l)}</li>`).join('')}</ul>`;
 const mepet=l=>!pasti(l)&&l.akhir!==null&&l.akhir-l.naik<45?' <b class="no">⚠️ hampir habis</b>':'';
 // tanggal naik satu kendaraan: bisa keesokan harinya bila lewat tengah malam
 const tglNaik=l=>tambahHari(date,Math.floor(l.naik/1440));
 const skemaTarif=d=>PROMO.includes(d)?'promo Rp1':d<NEWDATE?'tarif lama':'tarif integrasi 2027';
 const sibukText=l=>l.m!=='lrtj'?'':sibuk(date,l.naik)?' · jam sibuk':' · di luar jam sibuk';
-const waktuSoal=t=>`<div class="waktu-soal"><b>📅 ${tglID(date)}</b><span>Berlaku <b>${skemaTarif(date)}</b></span><ul>${t.o.legs.map(l=>`<li>${chip(l)} naik ${tglNaik(l)===date?'':tglID(tglNaik(l))+' '}pukul <b>${pukul(l.naik)}</b>${sibukText(l)} · ${l.km.toFixed(1)} km</li>`).join('')}</ul></div>`;
+const waktuSoal=t=>`<div class="waktu-soal"><b>${tglID(date)}</b><span>Berlaku <b>${skemaTarif(date)}</b></span><ul>${t.o.legs.map(l=>`<li>${chip(l)} naik ${tglNaik(l)===date?'':tglID(tglNaik(l))+' '}pukul <b>${pukul(l.naik)}</b>${sibukText(l)} · ${l.km.toFixed(1)} km</li>`).join('')}</ul></div>`;
 // satu tombol utama yang selalu terlihat: menempel di bawah layar HP, di atas kartu pada layar lebar
 const batang=(teks,tombol)=>`<div class="batang"><span>${teks}</span>${tombol}</div>`;
-const tampakkan=()=>{if(innerWidth<960)$('#peta').scrollIntoView({block:'start'});else{const r=V.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)V.scrollIntoView({block:'start'})}};
+const tampakkan=()=>{if(innerWidth<960)$('#peta').scrollIntoView({block:'start'});else V.scrollTop=0};
+const keAtas=()=>{scrollTo({top:0});V.scrollTop=0};
 const tglID=d=>new Date(d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const field=(id,t)=>`<label for="${id}">${t}</label><div class="field"><input id="${id}" autocomplete="off" placeholder="ketik min. 2 huruf"><button class="x" data-x="${id}" aria-label="Hapus">✕</button></div><div class="sug" id="s-${id}"></div><div class="mute" id="i-wil-${id}"></div>`;
 const allStops=[...byLabel].map(([label,i])=>({label,i,key:label.toLowerCase()}));
 // wilayah lengkap satu halte: kelurahan, kecamatan, kota/kabupaten, provinsi
 const wilText=i=>{const w=WIL[P[i][4]];return w?`Kel. ${w[3]}, Kec. ${w[2]}, ${w[1]}, ${w[0]}`:P[i][3]};
-function info(id){const el=$('#'+id),out=$('#i-wil-'+id);if(!out)return;const i=byLabel.get(el.value);out.textContent=i===undefined?'':`📍 ${wilText(i)}`}
+function info(id){const el=$('#'+id),out=$('#i-wil-'+id);if(!out)return;const i=byLabel.get(el.value);out.textContent=i===undefined?'':`${wilText(i)}`}
 function suggest(id){const el=$('#'+id),box=$('#s-'+id);
  const show=()=>{info(id);const q=el.value.trim().toLowerCase();
   if(q.length<2){box.innerHTML='';return}
@@ -310,7 +347,7 @@ function pasang(id,label){const lain=id==='dari'?'ke':'dari';$('#'+id).value=lab
 function tandaiHasil(){document.querySelectorAll('#hasil [data-p]').forEach(b=>{const on=$('#'+b.dataset.p).value===b.dataset.l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function isiHasil(){const hit=cocok(),R=$('#hasil');
  R.innerHTML=kata.trim().length<2?'':(hit.length?`<p class="mute" role="status">${hit.length.toLocaleString('id-ID')} tempat${hit.length>MAKS_HASIL?`, ditampilkan ${MAKS_HASIL}. Persempit dengan kata kunci atau kecamatan.`:''}</p><div class="tempat">${hit.slice(0,MAKS_HASIL).map(s=>{const l=esc(s.label);
-  return`<div><b>${l}</b>${arahRingkas(ANGGOTA.get(s.i)||[s.i])}<small>${esc(wilText(s.i))}</small><p class="row"><button data-p="dari" data-l="${l}">🟢 Berangkat dari</button><button data-p="ke" data-l="${l}">🚩 Tujuan</button></p></div>`}).join('')}</div>`:'<p>Tidak ditemukan. Coba nama halte, stasiun, jalan, atau kecamatan lain.</p>');
+  return`<div><b>${l}</b>${arahRingkas(ANGGOTA.get(s.i)||[s.i])}<small>${esc(wilText(s.i))}</small><p class="row"><button data-p="dari" data-l="${l}">Berangkat dari</button><button data-p="ke" data-l="${l}">Tujuan</button></p></div>`}).join('')}</div>`:'<p>Tidak ditemukan. Coba nama halte, stasiun, jalan, atau kecamatan lain.</p>');
  tandaiHasil()}
 function setupCari(){
  const el=$('#cari-tempat');el.value=kata;
@@ -328,10 +365,10 @@ function home(){trip=null;document.body.classList.remove('ada-rute');if(mapReady
  V.innerHTML=`<div id="res"></div>${kartuHarian()}<div class="card" id="kotak-cari"><label for="cari-tempat">Cari tempat: halte, stasiun, jalan, atau kecamatan</label><div class="field"><input id="cari-tempat" autocomplete="off" placeholder="ketik min. 2 huruf"><button class="x" id="hapus-kata" aria-label="Hapus kata kunci">✕</button></div>
  <div id="hasil"></div></div>
  <div class="card" id="cari-rute"><h2>Mau pergi ke mana?</h2>
- <div class="slots">${slot('dari','🟢 Berangkat dari')}<button id="swap" aria-label="Tukar asal dan tujuan" title="Tukar asal dan tujuan">⇅</button>${slot('ke','🚩 Tujuan')}</div>
+ <div class="slots">${slot('dari','Berangkat dari')}<button id="swap" aria-label="Tukar asal dan tujuan" title="Tukar asal dan tujuan">⇅</button>${slot('ke','Tujuan')}</div>
  <p class="mute" id="petunjuk" role="status"></p>
- <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no" role="alert"></div>
- <label for="jam">🕗 Jam berangkat</label><div class="jamrow"><input type="time" id="jam" value="${pukul(jam).replace('.',':')}"><button id="jam-kini">Sekarang</button></div>
+ <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">Misi acak</button></p><div id="err" class="no" role="alert"></div>
+ <label for="jam">Jam berangkat</label><div class="jamrow"><input type="time" id="jam" value="${pukul(jam).replace('.',':')}"><button id="jam-kini">Sekarang</button></div>
  <div class="geser"><label>Tanggal perjalanan: <b>${tglID(date)}</b></label><button data-geser="-4" aria-label="Tanggal sebelumnya">‹</button><button data-geser="4" aria-label="Tanggal berikutnya">›</button></div><div class="dates">${kotakTanggal()}</div>
 </div>${banner()}${myVouchers()}`;
  const geser=V.querySelector('.geser'),mundur=()=>geser.querySelector('[data-geser="-4"]').disabled=awalKotak<=hariWIB();mundur();
@@ -348,8 +385,8 @@ function home(){trip=null;document.body.classList.remove('ada-rute');if(mapReady
 }
 // jalan kaki di awal/akhir perjalanan
 const walks=(a,b,legs)=>{const s=legs[0].stops[0],e=legs.at(-1).stops.at(-1),w=[];
- if(s!==a)w.push(`🚶 Awal: jalan kaki dari ${name(a)} ke ${name(s)} (±${Math.round(dist(P[a],P[s]))} m)`);
- if(e!==b)w.push(`🚶 Akhir: turun di ${name(e)}, jalan kaki ke ${name(b)} (±${Math.round(dist(P[e],P[b]))} m)`);
+ if(s!==a)w.push(`Awal: jalan kaki dari ${name(a)} ke ${name(s)} (±${Math.round(dist(P[a],P[s]))} m)`);
+ if(e!==b)w.push(`Akhir: turun di ${name(e)}, jalan kaki ke ${name(b)} (±${Math.round(dist(P[e],P[b]))} m)`);
  return w.length?`<p class="mute">${w.join('<br>')}</p>`:''};
 // ilustrasi kendaraan (gambar sendiri, bukan aset operator), menghadap kanan
 function veh(m){
@@ -369,7 +406,7 @@ const vehicleRow=legs=>`<div class="kendaraan">${legs.map((l,n)=>`${n?'<span cla
 const busIcon=(m,west)=>L.divIcon({className:'bus-icon',iconSize:[72,31],iconAnchor:[36,22],html:veh(m).replace('width="120" height="52"',`width="72" height="31"${west?' style="transform:scaleX(-1)"':''}`)});
 // daerah yang dilewati, berurutan sesuai halte
 const areas=legs=>legs.flatMap(l=>l.stops.map(i=>P[i][3])).filter((r,n,x)=>r&&x.indexOf(r)===n);
-const areaText=legs=>`<p>📍 <b>Melewati:</b> ${areas(legs).join(' → ')}</p>`;
+const areaText=legs=>`<p><b>Melewati:</b> ${areas(legs).join(' → ')}</p>`;
 // tidak ada angkutan pada jam ini: cari jam terdekat berikutnya (langkah 30 menit)
 function jamBuka(a,b){for(let m=jam+30;m<1440;m+=30){const o=options(a,b,date,m);if(!o.length)continue;
   const n=m+Math.max(0,Math.floor(o[0].legs[0].wait)-5);return n<1440&&options(a,b,date,n).length?n:m}return null}   // berangkat 5 menit sebelum kendaraan pertama
@@ -379,9 +416,9 @@ const terlihat=new Set(),kunciLihat=(a,b)=>[a,b,date].join('|'),ongkosTampil=()=
 const ongkos=x=>{const f=x.fare;return`<div class="ongkos"><span>Ongkos</span> <b>${rp(f.paid)}</b><ul>${x.legs.map((l,i)=>`<li>${chip(l)} ${rp(f.charges[i])}</li>`).join('')}</ul>${f.cashback?`<small>Setelah klaim cashback ${rp(f.cashback)}: <b>${rp(f.net)}</b></small>`:''}<small>${skemaTarif(date)}, per orang</small></div>`};
 function find(a,b){const buka=ongkosTampil();if(buka)terlihat.add(kunciLihat(a,b));const o=options(a,b,date,jam),rh=cariRahasia(a,b),ada=RAHASIA.findIndex(x=>x.ke===b),R=$('#res');$('#err').textContent='';document.body.classList.add('ada-rute');   // hasil di paling atas panel
  if(rh){const k=x=>x.legs.map(l=>l.r+l.stops[0]+'-'+l.stops.at(-1)).join(),s=o.findIndex(x=>k(x)===k(rh));if(s>=0)o.splice(s,1);o.unshift(rh)}
- if(!o.length){const m=jamBuka(a,b);R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><p>${m!==null?`🌙 Tidak ada angkutan yang cocok pada pukul <b>${pukul(jam)}</b>. Paling cepat berangkat sekitar <b>${pukul(m)}</b>.`:`Tidak ditemukan rute naik kendaraan mulai pukul ${pukul(jam)} pada tanggal ini. Mungkin cukup jalan kaki, atau coba jam atau tanggal lain.`}</p><p class="row">${m!==null?`<button class="pri" data-jam="${m}">Berangkat ${pukul(m)}</button>`:''}<button data-ubah>✏️ Ubah pencarian</button></p></div>`;
+ if(!o.length){const m=jamBuka(a,b);R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><p>${m!==null?`Tidak ada angkutan yang cocok pada pukul <b>${pukul(jam)}</b>. Paling cepat berangkat sekitar <b>${pukul(m)}</b>.`:`Tidak ditemukan rute naik kendaraan mulai pukul ${pukul(jam)} pada tanggal ini. Mungkin cukup jalan kaki, atau coba jam atau tanggal lain.`}</p><p class="row">${m!==null?`<button class="pri" data-jam="${m}">Berangkat ${pukul(m)}</button>`:''}<button data-ubah>Ubah pencarian</button></p></div>`;
   R.onclick=e=>{if(e.target.dataset.jam){jam=+e.target.dataset.jam;$('#jam').value=pukul(jam).replace('.',':');find(a,b)}else if('ubah'in e.target.dataset)ubah()};R.scrollIntoView();return}
- R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button data-ongkos aria-pressed="${buka}">${buka?'🙈 Sembunyikan ongkos':'💰 Tampilkan ongkos'}</button><button data-ubah>✏️ Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>🤫 Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>⏱️ ±${Math.round(x.min)} menit, tiba ±<b>${pukul(x.mulai+x.min)}</b> · 🚌 ${x.legs.length} kendaraan</p>${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${terlihat.has(kunciLihat(a,b))?'🚍 Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">🗺️ Lihat di peta</button></div></div>`).join('');
+ R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>⏱️ ±${Math.round(x.min)} menit, tiba ±<b>${pukul(x.mulai+x.min)}</b> · 🚌 ${x.legs.length} kendaraan</p>${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div></div>`).join('');
  showTrip(a,b,o[0].legs);R.scrollIntoView();
  R.onclick=e=>{if('ubah'in e.target.dataset)return ubah();if('ongkos'in e.target.dataset){setelan('ongkos',buka?'0':'1');return find(a,b)}
   const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:'smooth',block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined){const t={a,b,o:o[i]};if(!terlihat.has(kunciLihat(a,b)))return quiz(t);trip=Object.assign(t,{guess:null,step:0,cb:false,poin:0,bonus:0,mulaiLv:lv()});ride()}};
@@ -390,11 +427,11 @@ function quiz(t){trip=t;delete t.guess;showTrip(t.a,t.b,t.o.legs);const net=t.o.
  let c=new Set([net]);for(const v of[...(PROMO.includes(date)?[2,3,5000,3500]:[3500,5000,10000,2000,7000,8500,13500])]){if(c.size>=4)break;c.add(v)}
  c=[...c].sort((x,y)=>x-y);
  V.innerHTML=`<div class="card"><h2>Tebak dulu 🤔</h2><p>Berapa total biaya untuk perjalanan ini?</p>${waktuSoal(t)}<div class="row tebak">${c.map(v=>`<button data-v="${v}">${rp(v)}</button>`).join('')}</div></div>`;
- if(innerWidth<960||V.getBoundingClientRect().top<0)V.scrollIntoView({block:'start'});
+ if(innerWidth<960)V.scrollIntoView({block:'start'});else V.scrollTop=0;
  V.querySelector('.tebak').onclick=e=>{const v=e.target.dataset.v;if(v===undefined||t.guess!==undefined)return;t.guess=+v;t.step=0;t.cb=false;t.poin=0;t.mulaiLv=lv();const tepat=+v===net;
   PG.beruntun=tepat?PG.beruntun+1:0;PG.terbaik=Math.max(PG.terbaik,PG.beruntun);const bonus=tepat?Math.min(50,10*(PG.beruntun-1)):0;if(tepat){skor+=50+bonus;t.poin+=50+bonus}t.bonus=bonus;simpanPG();hud();
   V.querySelectorAll('[data-v]').forEach(b=>{b.disabled=true;if(+b.dataset.v===net)b.classList.add('betul');else if(b===e.target)b.classList.add('salah')});
-  const h=document.createElement('div');h.setAttribute('role','status');h.innerHTML=`<p>${tepat?`<b class="ok">🎯 Tepat! +50 poin</b>${bonus?` <b class="ok">+${bonus} bonus ${PG.beruntun} tebakan beruntun</b>`:''}`:`<b class="no">Belum tepat.</b> Biayanya <b>${rp(net)}</b>${t.o.legs.length>1?` (${t.o.fare.charges.map(rp).join(' + ')})`:''}.`}</p>${batang('Siap berangkat?','<button class="pri" id="mulai">🚍 Mulai perjalanan</button>')}`;
+  const h=document.createElement('div');h.setAttribute('role','status');h.innerHTML=`<p>${tepat?`<b class="ok">Tepat! +50 poin</b>${bonus?` <b class="ok">+${bonus} bonus ${PG.beruntun} tebakan beruntun</b>`:''}`:`<b class="no">Belum tepat.</b> Biayanya <b>${rp(net)}</b>${t.o.legs.length>1?` (${t.o.fare.charges.map(rp).join(' + ')})`:''}.`}</p>${batang('Siap berangkat?','<button class="pri" id="mulai">Mulai perjalanan</button>')}`;
   V.firstElementChild.append(h);$('#mulai').onclick=ride;$('#mulai').focus({preventScroll:true})};
 }
 // ===== SUARA KENDARAAN: dibuat di browser (Web Audio), tanpa berkas audio =====
@@ -426,9 +463,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)hentikan()}
 function ride(){const t=trip,legs=t.o.legs,f=t.o.fare;
  if(t.step>=legs.length)return receipt();
  const l=legs[t.step],c=f.charges[t.step];
- V.innerHTML=`<div class="card">${batang(`<b>${t.step+1}/${legs.length}</b> ${chip(l)} turun di <b>${name(l.stops.at(-1))}</b>`,`<button class="pri" id="tap">📳 Tap ${rp(c)} & berangkat</button><button id="suara" class="suara" aria-label="Suara kendaraan" aria-pressed="${suara}">${suara?'🔊':'🔇'}</button>`)}<div class="hero">${veh(l.m)}</div><h3>Kendaraan ${t.step+1} dari ${legs.length}: ${chip(l)}</h3><p><b>Nomor rute ${esc(l.r)}</b> · ${esc(DATA.lines[l.line].n)}</p>
+ V.innerHTML=`<div class="card">${batang(`<b>${t.step+1}/${legs.length}</b> ${chip(l)} turun di <b>${name(l.stops.at(-1))}</b>`,`<button class="pri" id="tap">Tap ${rp(c)} & berangkat</button><button id="suara" class="suara" aria-label="Suara kendaraan" aria-pressed="${suara}">${suara?'🔊':'🔇'}</button>`)}<div class="hero">${veh(l.m)}</div><h3>Kendaraan ${t.step+1} dari ${legs.length}: ${chip(l)}</h3><p><b>Nomor rute ${esc(l.r)}</b> · ${esc(DATA.lines[l.line].n)}</p>
  <div>Naik di <b>${name(l.stops[0])}</b>, arah ${esc(l.h)}<br>${panah(sudut([P[l.stops[0]][1],P[l.stops[0]][2]],[P[l.stops[1]][1],P[l.stops[1]][2]]))} Berikutnya <b>${pendekNama(l.stops[1])}</b><br>Turun di <b>${name(l.stops.at(-1))}</b><br><span class="mute">${l.stops.length-1} pemberhentian · ${l.km.toFixed(1)} km · ±${Math.round(l.min)} mnt (+ tunggu ±${Math.round(l.wait)} mnt)</span></div>
- <p>📅 ${tglID(tglNaik(l))}<br>🕗 Kendaraan berikutnya di sini: <b>${l.nanti.map(m=>(pasti(l)?'':'±')+pukul(m)).join(', ')}</b><br><span class="mute">${[tiapText(l),akhirText(l)].filter(Boolean).join(' · ')}. Perkiraan dari jadwal, bukan GPS.</span>${mepet(l)}</p>
+ <p>${tglID(tglNaik(l))}<br>Kendaraan berikutnya di sini: <b>${l.nanti.map(m=>(pasti(l)?'':'±')+pukul(m)).join(', ')}</b><br><span class="mute">${[tiapText(l),akhirText(l)].filter(Boolean).join(' · ')}. Perkiraan dari jadwal, bukan GPS.</span>${mepet(l)}</p>
  ${walks(t.a,t.b,legs)}${areaText([l])}<p>Potongan saldo di perjalanan ini: <b>${rp(c)}</b></p></div>`;
  showTrip(t.a,t.b,legs,t.step);tampakkan();$('#tap').focus({preventScroll:true});
  $('#suara').onclick=e=>{suara=!suara;try{localStorage.setItem('intermoda-suara',suara?'1':'0')}catch(x){}e.currentTarget.textContent=suara?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',suara);if(!suara)hentikan()};
@@ -449,12 +486,12 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  const old=fare(legs,'2026-12-27',date),diff=f.net-old.net;
  const transit=legs.slice(1).map((l,i)=>{const a=legs[i].stops.at(-1),b=l.stops[0];return a===b?name(a):`${name(a)} → jalan kaki ke ${name(b)}`});
  if(!t.done){t.done=true;skor+=50;t.poin+=50;catat(t);showTrip(t.a,t.b,legs);t.baru=true}hud();
- V.innerHTML=`<div class="card"><div class="kepala"><h2>🎉 Sampai tujuan!</h2><b class="dapat">+${t.poin} poin</b></div>
+ V.innerHTML=`<div class="card"><div class="kepala"><h2>Sampai tujuan!</h2><b class="dapat">+${t.poin} poin</b></div>
  <p>${name(t.a)} → ${name(t.b)}, <b>${rp(f.paid)}</b>, ${legs.length} kendaraan, ±${Math.round(t.o.min)} menit.</p>
- <p>${t.guess===null?'<span class="mute">Dijalankan tanpa tebakan karena ongkosnya sudah ditampilkan.</span>':t.guess===f.paid?`<b class="ok">🎯 Tebakanmu tepat (+${50+t.bonus})</b>`:`<b class="no">Tebakanmu ${rp(t.guess)}, seharusnya ${rp(f.paid)}</b>`}</p>
+ <p>${t.guess===null?'<span class="mute">Dijalankan tanpa tebakan karena ongkosnya sudah ditampilkan.</span>':t.guess===f.paid?`<b class="ok">Tebakanmu tepat (+${50+t.bonus})</b>`:`<b class="no">Tebakanmu ${rp(t.guess)}, seharusnya ${rp(f.paid)}</b>`}</p>
  ${t.kabar.length?`<ul class="kabar">${t.kabar.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
- <div class="aksi"><button class="pri" id="again">🎲 Main lagi</button><button id="lanjut">➡️ Lanjut dari sini</button><button id="beranda">🏠 Pilih sendiri</button><button id="bagi">📤 Bagikan</button></div>
- <details class="struk"><summary>🧾 Rincian perjalanan & biaya</summary><table><tr><th>Dari → ke</th><td>${name(t.a)} → ${name(t.b)}</td></tr>
+ <div class="aksi"><button class="pri" id="again">Main lagi</button><button id="lanjut">Lanjut dari sini</button><button id="beranda">Pilih sendiri</button><button id="bagi">Bagikan</button></div>
+ <details class="struk"><summary>Rincian perjalanan & biaya</summary><table><tr><th>Dari → ke</th><td>${name(t.a)} → ${name(t.b)}</td></tr>
  <tr><th>Transit di</th><td>${transit.join('<br>')||'Tanpa transit'}</td></tr>
  <tr><th>Jalan kaki</th><td>${walks(t.a,t.b,legs)||'Tidak perlu di awal/akhir'}</td></tr>
  <tr><th>Melewati daerah</th><td>${areas(legs).join(' → ')}</td></tr>
@@ -465,23 +502,23 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  ${f.luar?`<tr><th>✅ Integrasi</th><td>${rp(f.paid-f.luar)}</td></tr><tr><th>❌ Di luar integrasi</th><td>${rp(f.luar)} <span class="mute">(${[...new Set(legs.filter(l=>LUAR.includes(l.m)).map(l=>MODE[l.m][0]))].join(', ')}, dibayar terpisah)</span></td></tr>`:''}
  ${f.cashback?`<tr><th>Setelah cashback</th><td>${rp(f.net)}</td></tr>`:''}</table>
  <p class="mute">Pembanding tarif lama tanpa integrasi: ${rp(old.net)} → ${diff>0?'sekarang lebih mahal '+rp(diff):diff<0?'sekarang lebih murah '+rp(-diff):'sama'}.</p></details>
- ${f.cashback?`<div class="card promo">💰 Ada kelebihan bayar <b>${rp(f.cashback)}</b>. Di dunia nyata ini diklaim lewat aplikasi JakLingko (hubungkan kartu uang elektronikmu). <button id="cb" ${t.cb?'disabled':''}>${t.cb?'Sudah diklaim':'Klaim cashback'}</button></div>`:''}
+ ${f.cashback?`<div class="card promo">Ada kelebihan bayar <b>${rp(f.cashback)}</b>. Di dunia nyata ini diklaim lewat aplikasi JakLingko (hubungkan kartu uang elektronikmu). <button id="cb" ${t.cb?'disabled':''}>${t.cb?'Sudah diklaim':'Klaim cashback'}</button></div>`:''}
  ${f.windows>1?'<p class="no">Perjalanan melewati 3 jam: tarif dihitung ulang.</p>':''}
  </div>`;
- showAds(t);if(t.baru){t.baru=false;V.scrollIntoView({block:'start'})}
+ showAds(t);if(t.baru){t.baru=false;V.scrollTop=0;V.scrollIntoView({block:'start'})}
  if($('#cb'))$('#cb').onclick=()=>{t.cb=true;saldo+=f.cashback;skor+=25;t.poin+=25;simpanPG();receipt()};
- $('#again').onclick=()=>{misiAcak();scrollTo({top:0})};$('#beranda').onclick=()=>{home();scrollTo({top:0})};$('#lanjut').onclick=()=>{home();pasang('dari',labelOf.get(t.b));$('#kotak-cari').scrollIntoView();$('#cari-tempat').focus({preventScroll:true})};$('#bagi').onclick=()=>bagikan(t);
+ $('#again').onclick=()=>{misiAcak();keAtas()};$('#beranda').onclick=()=>{home();keAtas()};$('#lanjut').onclick=()=>{home();pasang('dari',labelOf.get(t.b));$('#kotak-cari').scrollIntoView();$('#cari-tempat').focus({preventScroll:true})};$('#bagi').onclick=()=>bagikan(t);
 }
 // ===== HALAMAN ATURAN & PROMO (di tengah, menggantikan peta) =====
 const DIBUAT='27 Desember 2026',DIPERBARUI='__TANGGAL__',REPO='https://github.com/andreassandhi/Intermoda-DKI-Jakarta-2027';
 const luarSitus=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 let bab='main';
-const BAB={main:['🎮 Cara bermain',()=>`<div class="kisi">
-<div><h3>Langkah bermain</h3><ol><li>Cari tempat, lalu pasang sebagai <b>Berangkat dari</b> dan <b>Tujuan</b>. Bisa juga tekan 🎲 Misi acak.</li><li>Pilih tanggal dan jam berangkat, lalu tekan <b>Cari rute</b>.</li><li>Pilih satu rute dari pilihan yang muncul.</li><li>Tebak total biaya perjalanan itu. Hanya ingin tahu biayanya? Tekan <b>💰 Tampilkan ongkos</b> di hasil pencarian.</li><li>Tap kartu di setiap kendaraan sampai tujuan.</li><li>Buka tempat menarik (🚩) di sepanjang rute untuk mendapat voucher.</li></ol></div>
+const BAB={main:['Cara bermain',()=>`<div class="kisi">
+<div><h3>Langkah bermain</h3><ol><li>Cari tempat, lalu pasang sebagai <b>Berangkat dari</b> dan <b>Tujuan</b>. Bisa juga tekan 🎲 Misi acak.</li><li>Pilih tanggal dan jam berangkat, lalu tekan <b>Cari rute</b>.</li><li>Pilih satu rute dari pilihan yang muncul.</li><li>Tebak total biaya perjalanan itu. Hanya ingin tahu biayanya? Tekan <b>Tampilkan ongkos</b> di hasil pencarian.</li><li>Tap kartu di setiap kendaraan sampai tujuan.</li><li>Buka tempat menarik (🚩) di sepanjang rute untuk mendapat voucher.</li></ol></div>
 <div><h3>Skor</h3><table><tr><th>Tebakan biaya tepat</th><td>+50</td></tr><tr><th>Sampai tujuan</th><td>+50</td></tr><tr><th>Tebakan tepat beruntun</th><td>bonus +10 sampai +50</td></tr><tr><th>Tantangan hari ini</th><td>+50 tiap tantangan, +100 bila ketiganya selesai</td></tr><tr><th>Klaim cashback (bila ada)</th><td>+25</td></tr></table><p>Ketuk baris saldo & poin untuk melihat level, koleksi angkutan, dan lencana. Progres hanya tersimpan di perangkat ini.</p><h3 style="margin-top:12px">Saldo</h3><p>Mulai dari Rp50.000. Bila kurang, terisi otomatis Rp50.000. Ini uang permainan, bukan uang asli.</p></div>
 <div><h3>Tempat menarik & voucher</h3><ul><li>Ada sampai 3 tempat menarik (🚩) dari pelaku UMKM di sepanjang rute setelah kamu sampai.</li><li>Tempat dibuka satu per satu.</li><li>Diskon paling besar 20%: tebakan tepat dan cashback sudah diklaim.</li><li>Voucher berlaku 24–72 jam, tersimpan di perangkat ini saja, dan disahkan oleh toko.</li></ul></div>
 <div><h3>Jam kendaraan</h3><p>Jam naik dan kendaraan berikutnya dihitung dari jadwal, <b>bukan GPS</b>. Angkutan yang sudah tutup tidak ditawarkan. Macet dan jam sibuk bus tidak dihitung.</p></div></div>`],
-tarif:['💳 Tarif & integrasi',()=>`<div class="kisi">
+tarif:['Tarif & integrasi',()=>`<div class="kisi">
 <div><h3>Mana yang ikut integrasi?</h3><div class="grup in">✅ Termasuk tarif integrasi</div><p>Mikrotrans, TransJakarta BRT & Non-BRT, Transjabodetabek, MRT Jakarta, LRT Jakarta.</p><div class="grup out">❌ Di luar integrasi, bayar terpisah</div><p>LRT Jabodebek, KRL Commuter Line, dan KA Bandara Soekarno-Hatta.</p><p class="mute">Status LRT Jabodebek adalah asumsi: tidak ditemukan sumber yang menyebutnya ikut integrasi DKI.</p></div>
 <div><h3>Tarif mulai 2 Januari 2027 (berlaku 3 jam)</h3><table>
 <tr><th>Hanya Mikrotrans</th><td>Rp2.000, bebas ganti armada</td></tr>
@@ -491,23 +528,23 @@ tarif:['💳 Tarif & integrasi',()=>`<div class="kisi">
 <tr><th>Sudah bayar lebih dulu</th><td>Hanya bayar selisih. Jika terlanjur lebih mahal (mis. MRT dulu), selisihnya lewat cashback</td></tr></table></div>
 <div><h3>Yang dibayar terpisah</h3><p><b>LRT Jabodebek:</b> Rp5.000 km pertama + Rp700 per km. Maksimal Rp20.000 pada jam sibuk hari kerja (06.00–08.59 dan 16.00–19.59), selain itu maksimal Rp10.000, termasuk akhir pekan dan libur nasional. Jam sibuk dihitung dari jam naik pertama. Rumus dan jarak dari ${luarSitus('https://www.kemenhub.go.id/index.php/post/read/pemerintah-beri-subsidi-tarif-lrt-jabodebek','Kementerian Perhubungan')}.</p><p><b>KRL:</b> Rp3.000 untuk 25 km pertama + Rp1.000 per 10 km berikutnya. Kementerian Perhubungan menyatakan tidak ada kenaikan (Juni 2026). Jarak dihitung dari peta, jadi bisa berbeda Rp1.000 di batas jarak.</p><p><b>KA Bandara</b> (dicek 27 Desember 2026 di ${luarSitus('https://airport-train.kci.id/','situs pemesanan resmi')}): ke/dari bandara Bogor & Depok Baru Rp85.000 (harga promo, bisa berakhir sewaktu-waktu), Manggarai & BNI City Rp85.000, Duri Rp70.000, Rawa Buaya Rp40.000, Batu Ceper Rp35.000. Hanya ditawarkan bila asal atau tujuan adalah bandara.</p></div>
 <div><h3>Tarif sebelumnya</h3><p>TransJakarta Rp3.500 (pindah antar-BRT tanpa keluar halte gratis), Mikrotrans gratis, LRT Jakarta Rp5.000, MRT Rp3.000–14.000.</p><h3>Asumsi hitungan</h3><p class="mute">MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek digenapkan ke Rp10.000; tarif khusus jam pagi dan golongan gratis belum dihitung.</p></div></div>`],
-iklan:['📣 Pasang iklan',()=>`<div class="kisi">
-<div><h3>Cara memasang</h3><ol><li>Buka tab <b>🏪 Iklan</b> dan isi formulir Pasang iklan.</li><li>Tandai lokasi toko pada peta kecil.</li><li>Baca dan setujui Syarat dan Ketentuan.</li><li>Kirim. Iklan langsung tayang untuk semua pemain.</li></ol><p>Pemasangan iklan <b>gratis</b>. Iklan tayang hingga <b>30 hari</b> sejak dikirim. Pengelola dapat menurunkan iklan yang melanggar ketentuan.</p><p class="row"><button class="pri" data-ke-iklan>📣 Pasang iklan</button><button data-bab="syarat">📄 Baca Syarat dan Ketentuan</button></p></div>
+iklan:['Pasang iklan',()=>`<div class="kisi">
+<div><h3>Cara memasang</h3><ol><li>Buka tab <b>Iklan</b> dan isi formulir Pasang iklan.</li><li>Tandai lokasi toko pada peta kecil.</li><li>Baca dan setujui Syarat dan Ketentuan.</li><li>Kirim. Iklan langsung tayang untuk semua pemain.</li></ol><p>Pemasangan iklan <b>gratis</b>. Iklan tayang hingga <b>30 hari</b> sejak dikirim. Pengelola dapat menurunkan iklan yang melanggar ketentuan.</p><p class="row"><button class="pri" data-ke-iklan>Pasang iklan</button><button data-bab="syarat">Baca Syarat dan Ketentuan</button></p></div>
 <div><h3>Gambar</h3><ul><li>JPG, PNG, atau WebP. Maksimal 15 MB, minimal 400×300 piksel.</li><li>Paling bagus mendatar 4:3. Ukuran lain otomatis disesuaikan menjadi 800×600.</li><li>Pakai foto milik sendiri atau yang Anda punya izinnya.</li></ul></div>
-<div><h3>Isi & tautan</h3><ul><li>Pilih satu kategori: ${KATEGORI.map(esc).join(', ')}.</li><li>Tautan belanja hanya dari Shopee (shopee.co.id, shope.ee, shp.ee).</li><li>Nama toko, alamat, dan kontak akan terlihat publik.</li><li>Jam buka, daftar produk atau menu beserta harga, dan informasi lain boleh diisi. Semuanya tampil di samping peta saat iklan diketuk.</li><li>Terima voucher pemain selama masih berlaku.</li></ul></div>
+<div><h3>Isi & tautan</h3><ul><li>Pilih satu kategori: ${KATEGORI.map(esc).join(', ')}.</li><li>Tautan belanja hanya dari Shopee (shopee.co.id, shope.ee, shp.ee).</li><li>Nama toko, alamat, nomor WhatsApp, dan kontak akan terlihat publik.</li><li>Jam buka, daftar produk atau menu beserta harga, dan informasi lain boleh diisi. Semuanya tampil di samping peta saat iklan diketuk.</li><li>Terima voucher pemain selama masih berlaku.</li></ul></div>
 <div><h3>Tidak boleh</h3><ul><li>Judi, konten dewasa, narkoba, dan pinjaman online.</li><li>Penipuan, atau mengaku sebagai pihak lain.</li><li>Data pribadi orang lain.</li></ul><p>Iklan yang melanggar akan diturunkan. Pemain dapat menekan <b>Laporkan</b> di setiap iklan.</p></div></div>`],
-syarat:['📄 Syarat & Ketentuan',()=>`<div class="kisi">
+syarat:['Syarat & Ketentuan',()=>`<div class="kisi">
 <div class="lebar"><h3>Syarat dan Ketentuan Pemasangan Iklan</h3><p>Berlaku sejak 27 Desember 2026. Dengan mengirimkan iklan, Pemasang Iklan menyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan berikut. "Pengelola" adalah pembuat permainan Integrasi Intermoda DKI Jakarta 2027.</p></div>
 <div><h3>1. Sifat layanan</h3><p>Pemasangan iklan disediakan secara gratis dan terbuka bagi umum. Iklan ditayangkan secara otomatis tanpa pemeriksaan terlebih dahulu oleh Pengelola, paling lama 30 hari sejak dikirimkan. Pengelola tidak menjamin ketersediaan layanan maupun hasil dari penayangan iklan.</p></div>
 <div><h3>2. Tanggung jawab Pemasang Iklan</h3><p>Pemasang Iklan bertanggung jawab penuh atas kebenaran, keabsahan, dan legalitas seluruh isi iklan, termasuk teks, gambar, harga, promo, voucher, kontak, lokasi, dan tautan. Pemasang Iklan menjamin bahwa dirinya berhak menggunakan seluruh materi tersebut.</p></div>
 <div><h3>3. Isi yang dilarang</h3><p>Iklan dilarang memuat perjudian, pornografi, narkotika, pinjaman ilegal, penipuan, ujaran kebencian, barang atau jasa yang melanggar hukum, pelanggaran hak kekayaan intelektual, penyamaran sebagai pihak lain, serta data pribadi orang lain tanpa izin.</p></div>
 <div><h3>4. Batasan tanggung jawab Pengelola</h3><p>Mengingat layanan ini bersifat gratis dan terbuka, <b>Pengelola tidak bertanggung jawab atas isi iklan yang dipasang oleh pengguna</b>, maupun atas kerugian, sengketa, atau transaksi yang timbul antara pemain dan Pemasang Iklan, sepanjang diperbolehkan oleh peraturan perundang-undangan. Penayangan iklan bukan merupakan rekomendasi atau jaminan dari Pengelola.</p></div>
-<div><h3>5. Peninjauan dan penurunan iklan</h3><p>Pengelola berhak meninjau, menolak, atau menurunkan iklan sewaktu-waktu tanpa pemberitahuan terlebih dahulu. Iklan yang belum ditinjau dapat diturunkan sementara secara otomatis setelah beberapa laporan. Ketentuan ini berlaku pula untuk info dan promo yang dikirimkan pengguna. Setiap orang dapat melaporkan iklan melalui tombol <b>Laporkan</b> pada iklan atau melalui tab <b>💬 Masukan</b>.</p></div>
+<div><h3>5. Peninjauan dan penurunan iklan</h3><p>Pengelola berhak meninjau, menolak, atau menurunkan iklan sewaktu-waktu tanpa pemberitahuan terlebih dahulu. Iklan yang belum ditinjau dapat diturunkan sementara secara otomatis setelah beberapa laporan. Ketentuan ini berlaku pula untuk info dan promo yang dikirimkan pengguna. Setiap orang dapat melaporkan iklan melalui tombol <b>Laporkan</b> pada iklan atau melalui tab <b>Masukan</b>.</p></div>
 <div><h3>6. Data yang ditampilkan</h3><p>Nama usaha, alamat, kontak, lokasi, dan gambar yang dikirimkan akan tampil secara publik dan disimpan pada Google Sheet milik Pengelola. Pemasang Iklan dapat menghapus iklannya melalui perangkat yang digunakan saat memasang.</p></div>
 <div><h3>7. Imbauan kepada pemain</h3><p>Pemain diimbau memeriksa kebenaran informasi secara mandiri sebelum bertransaksi, serta tidak memberikan kata sandi, kode OTP, atau data perbankan kepada siapa pun.</p></div>
 <div><h3>8. Tautan afiliasi</h3><p>Pengelola dapat menampilkan tautan afiliasi Shopee yang ditandai "Tautan afiliasi" dan dapat menerima komisi dari pembelian melalui tautan tersebut, tanpa biaya tambahan bagi pembeli. Transaksi sepenuhnya berlangsung antara pembeli, penjual, dan Shopee.</p></div>
 <div><h3>9. Perubahan ketentuan</h3><p>Pengelola dapat mengubah ketentuan ini sewaktu-waktu. Ketentuan yang berlaku adalah versi terakhir yang ditampilkan pada halaman ini.</p></div></div>`],
-data:['📚 Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana datanya</h3><div style="overflow-x:auto"><table>
+data:['Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana datanya</h3><div style="overflow-x:auto"><table>
 <tr><th>Halte, lintasan & jadwal bus</th><td>GTFS PT Transjakarta, feed 30 Oktober 2026 (CC BY 4.0), lewat olahan ${luarSitus('https://github.com/fikrizki/tije-live-tracker','tije-live-tracker')}</td></tr>
 <tr><th>Nomor & nama rute</th><td>${luarSitus('https://transjakarta.co.id/rute','transjakarta.co.id/rute')}, diambil 27 Desember 2026</td></tr>
 <tr><th>Stasiun LRT Jakarta</th><td>${luarSitus('https://www.lrtjakarta.co.id','lrtjakarta.co.id')}. Titik stasiun dan lintasan dari OpenStreetMap; waktu tempuh perkiraan</td></tr>
@@ -517,17 +554,17 @@ data:['📚 Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana
 <tr><th>Peta & batas wilayah</th><td>${luarSitus('https://www.openstreetmap.org/copyright','© kontributor OpenStreetMap')} (ODbL)</td></tr>
 <tr><th>Tarif & promo</th><td>transjakarta.co.id, infografik haijakarta.id, dan pemberitaan Desember 2026. Teks Pergub 31/2026 belum diperiksa</td></tr></table></div></div>
 <div><h3>Yang belum ada</h3><ul><li>Rute 10C dan JAK110B, Royaltrans, rusun, dan bus wisata belum bisa dipilih.</li><li>Jam sibuk bus, macet, libur nasional, dan perpanjangan jam malam Tahun Baru.</li></ul></div>
-<div><h3>Sebelum bepergian</h3><p>Data rute bus per 30 Oktober 2026${selang('2026-10-30',hariWIB())>120?' dan <b>sudah lebih dari 4 bulan</b>':''}. Data bisa berubah atau keliru. Periksa jadwal dan tarif di aplikasi resmi Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI.</p><p>Menemukan yang salah? Tulis di tab <b>💬 Masukan</b>.</p></div></div>`],
+<div><h3>Sebelum bepergian</h3><p>Data rute bus per 30 Oktober 2026${selang('2026-10-30',hariWIB())>120?' dan <b>sudah lebih dari 4 bulan</b>':''}. Data bisa berubah atau keliru. Periksa jadwal dan tarif di aplikasi resmi Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI.</p><p>Menemukan yang salah? Tulis di tab <b>Masukan</b>.</p></div></div>`],
 hak:['©️ Hak cipta',()=>`<div class="kisi">
 <div><h3>Tentang permainan ini</h3><table><tr><th>Nama</th><td>Integrasi Intermoda DKI Jakarta 2027</td></tr><tr><th>Pembuat</th><td>${luarSitus(REPO,'andreassandhi (GitHub)')}</td></tr><tr><th>Dibuat</th><td><b>${DIBUAT}</b></td></tr><tr><th>Terakhir diperbarui</th><td>${DIPERBARUI}</td></tr></table></div>
 <div><h3>Hak cipta permainan</h3><p><b>© 2026 andreassandhi.</b> Rancangan permainan, tulisan, kode, dan gambar kendaraan dibuat untuk permainan ini.</p><p>Gambar kendaraan adalah ilustrasi sendiri, bukan logo atau aset resmi operator.</p></div>
 <div><h3>Hak cipta data</h3><ul><li>Data bus: © PT Transjakarta, lisensi ${luarSitus('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}, telah diolah untuk permainan ini.</li><li>Peta, batas wilayah, dan lintasan kereta: © kontributor OpenStreetMap, lisensi ${luarSitus('https://opendatacommons.org/licenses/odbl/','ODbL')}. Data turunannya mengikuti lisensi yang sama.</li><li>Peta interaktif: Leaflet 1.9.4 (BSD-2-Clause).</li><li>Foto dan isi iklan milik masing-masing pemasang.</li></ul></div>
 <div><h3>Bukan aplikasi resmi</h3><p>Permainan edukasi ini tidak dibuat atau disahkan oleh Pemprov DKI Jakarta, Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI. Nama layanan dan merek milik pemiliknya masing-masing.</p></div></div>`]};
 function rules(){const box=$('#panel');
- box.innerHTML=`<div class="card lembar"><h2>📘 Aturan & informasi</h2><div class="bab" role="group" aria-label="Bagian aturan">${Object.entries(BAB).map(([k,v])=>`<button data-bab="${k}" class="${bab===k?'on':''}" aria-pressed="${bab===k}">${v[0]}</button>`).join('')}</div>${BAB[bab][1]()}</div>`;
+ box.innerHTML=`<div class="card lembar"><h2>Aturan & informasi</h2><div class="bab" role="group" aria-label="Bagian aturan">${Object.entries(BAB).map(([k,v])=>`<button data-bab="${k}" class="${bab===k?'on':''}" aria-pressed="${bab===k}">${v[0]}</button>`).join('')}</div>${BAB[bab][1]()}</div>`;
  box.onclick=e=>{const k=e.target.dataset.bab;if(k){bab=k;rules();$(`[data-bab="${k}"]`).focus({preventScroll:true})}else if('keIklan'in e.target.dataset)bukaPanel('iklan')}}
 // info intermoda + acara, belanja, dan jalan ditutup akhir tahun (src/info.json); iklan toko hanya ada di tab Iklan
-const JENIS={semua:'Semua',acara:'🎆 Acara',jalan:'🚧 Jalan',angkutan:'🚇 Angkutan',belanja:'🛍️ Sale di mal',wisata:'🎡 Wisata'};
+const JENIS={semua:'Semua',acara:'Acara',jalan:'Jalan',angkutan:'Angkutan',belanja:'Sale di mal',wisata:'Wisata'};
 let jenis='semua',berita=null,beritaJam='',beritaMuat=0;
 // berita terbaru dicari Google Apps Script tiap 6 jam (src/server.gs); isinya tidak dipercaya begitu saja: disaring & di-escape
 async function muatBerita(){if(!KONTAK.server||Date.now()-beritaMuat<6e5)return;beritaMuat=Date.now();
@@ -539,14 +576,14 @@ function promo(){const box=$('#panel'),kini=hariWIB(),nanti=PROMO.find(d=>d>kini
  const status=PROMO.includes(kini)?'✅ Berlaku hari ini':nanti?`⏳ Berikutnya: ${tglID(nanti)}`:'Promo ini sudah berakhir';
  const masih=INFO.butir.filter(x=>x.sampai>=kini),hit=masih.filter(x=>jenis==='semua'||x.k===jenis);
  const segar=(berita||[]).filter(x=>x.sampai>=kini&&!INFO.butir.some(y=>y.u.split('?')[0]===x.url)),baru=segar.filter(x=>jenis==='semua'||x.jenis===jenis);
- const kartu=x=>`<div class="info k-${x.k}"><div><small>${JENIS[x.k]}</small>${x.r?` <span class="cek">${x.r==='rencana'?'⚠️ Masih rencana':'📅 Data tahun lalu'}</span>`:''}</div><h3>${esc(x.n)}</h3><p><b>🗓️ ${esc(x.w)}</b></p><p>📍 ${esc(x.t)}</p>${x.h?`<p>🎟️ ${esc(x.h)}</p>`:''}<p class="mute">${esc(x.i)}</p><p class="row bawah">${x.halte&&byLabel.has(x.halte)?`<button data-ke="${INFO.butir.indexOf(x)}" title="Turun di ${esc(x.halte)}">🚏 Rute ke sini</button>`:''}<a href="${esc(x.u)}" target="_blank" rel="noopener">Baca di ${esc(x.s)} ↗</a></p></div>`;
- box.innerHTML=`<div class="card lembar"><div class="kepala" style="flex-wrap:wrap;margin-bottom:8px"><h2>🎁 Promo dan Info Jakarta</h2>${KONTAK.server?'<button class="pri" data-kirim>➕ Kirim info atau promo</button>':''}</div><div class="kisi" style="margin-bottom:12px">
-${kini>PROMO.at(-1)?'':`<div class="lebar rp1"><div class="angka">Rp1</div><div style="flex:1;min-width:220px"><h3>Tarif Rp1 Transjakarta, MRT, dan LRT Jakarta</h3><b>${status}</b><div class="tglp">${PROMO.map(d=>`<span class="${d===kini?'kini':d<kini?'lalu':''}">${pendek(d)}</span>`).join('')}</div><p class="mute">Tetap wajib tap in dan tap out. Tidak berlaku untuk LRT Jabodebek, KRL, dan KA Bandara. ${luarSitus('https://www.liputan6.com/news/read/8359255/mrt-hingga-transjakarta-cuma-rp-1-selama-nataru-ini-jadwal-dan-syaratnya','Baca di Liputan6 ↗')}</p></div><button class="pri" data-coba="2026-12-31">🎮 Coba main di tanggal promo</button></div>`}</div>
+ const kartu=x=>`<div class="info k-${x.k}"><div><small>${JENIS[x.k]}</small>${x.r?` <span class="cek">${x.r==='rencana'?'⚠️ Masih rencana':'Data tahun lalu'}</span>`:''}</div><h3>${esc(x.n)}</h3><p><b>${esc(x.w)}</b></p><p>${esc(x.t)}</p>${x.h?`<p>${esc(x.h)}</p>`:''}<p class="mute">${esc(x.i)}</p><p class="row bawah">${x.halte&&byLabel.has(x.halte)?`<button data-ke="${INFO.butir.indexOf(x)}" title="Turun di ${esc(x.halte)}">Rute ke sini</button>`:''}<a href="${esc(x.u)}" target="_blank" rel="noopener">Baca di ${esc(x.s)} ↗</a></p></div>`;
+ box.innerHTML=`<div class="card lembar"><div class="kepala" style="flex-wrap:wrap;margin-bottom:8px"><h2>Promo dan Info Jakarta</h2>${KONTAK.server?'<button class="pri" data-kirim>➕ Kirim info atau promo</button>':''}</div><div class="kisi" style="margin-bottom:12px">
+${kini>PROMO.at(-1)?'':`<div class="lebar rp1"><div class="angka">Rp1</div><div style="flex:1;min-width:220px"><h3>Tarif Rp1 Transjakarta, MRT, dan LRT Jakarta</h3><b>${status}</b><div class="tglp">${PROMO.map(d=>`<span class="${d===kini?'kini':d<kini?'lalu':''}">${pendek(d)}</span>`).join('')}</div><p class="mute">Tetap wajib tap in dan tap out. Tidak berlaku untuk LRT Jabodebek, KRL, dan KA Bandara. ${luarSitus('https://www.liputan6.com/news/read/8359255/mrt-hingga-transjakarta-cuma-rp-1-selama-nataru-ini-jadwal-dan-syaratnya','Baca di Liputan6 ↗')}</p></div><button class="pri" data-coba="2026-12-31">Coba main di tanggal promo</button></div>`}</div>
 <div class="bab" role="group" aria-label="Jenis info">${Object.entries(JENIS).map(([k,t])=>{const n=masih.filter(x=>k==='semua'||x.k===k).length+segar.filter(x=>k==='semua'||x.jenis===k).length;return n?`<button data-jenis="${k}" class="${jenis===k?'on':''}" aria-pressed="${jenis===k}">${t} (${n})</button>`:''}).join('')}</div>
 ${hit.length?`<div class="kisi rapat">${hit.map(kartu).join('')}</div>`:''}
-${KONTAK.server?`<h3 style="margin:16px 0 6px">📰 Berita & kiriman terbaru${beritaJam?` <span class="mute" style="font-weight:400">· diperbarui ${beritaJam}</span>`:''}</h3>${baru.length?`<div class="berita">${baru.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><small>${JENIS[x.jenis]}${x.kiriman?' · 🙋 kiriman warga':''}</small><b>${esc(x.judul)}</b><small>${esc(x.sumber)}${x.terbit?', '+pendek(x.terbit):''} ↗</small></a>`).join('')}</div>`:`<p class="mute">${berita?'Belum ada berita baru di bagian ini.':'Memuat berita…'}</p>`}`:''}
+${KONTAK.server?`<h3 style="margin:16px 0 6px">Berita & kiriman terbaru${beritaJam?` <span class="mute" style="font-weight:400">· diperbarui ${beritaJam}</span>`:''}</h3>${baru.length?`<div class="berita">${baru.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener"><small>${JENIS[x.jenis]}${x.kiriman?' · 🙋 kiriman warga':''}</small><b>${esc(x.judul)}</b><small>${esc(x.sumber)}${x.terbit?', '+pendek(x.terbit):''} ↗</small></a>`).join('')}</div>`:`<p class="mute">${berita?'Belum ada berita baru di bagian ini.':'Memuat berita…'}</p>`}`:''}
 <p class="mute">Kartu di atas dikumpulkan dari berita dan situs penyelenggara, diperiksa ${tglID(INFO.diperiksa)}. Berita terbaru dicari otomatis tiap 6 jam, dan warga bisa mengirim info sendiri; judul dan isinya milik media masing-masing. Jadwal, harga, dan penutupan jalan bisa berubah: buka tautannya sebelum berangkat. Info yang sudah lewat hilang sendiri.</p>
-<p class="mute"><b>${kini<NEWDATE?'Mulai':'Sejak'} 2 Januari 2027</b> berlaku tarif integrasi: Mikrotrans Rp2.000, TransJakarta Rp5.000, dan paling mahal Rp10.000 bila lanjut MRT/LRT Jakarta dalam 3 jam. <button data-coba="${awalTarif()}">🎮 Coba tarif integrasi</button></p></div>`;
+<p class="mute"><b>${kini<NEWDATE?'Mulai':'Sejak'} 2 Januari 2027</b> berlaku tarif integrasi: Mikrotrans Rp2.000, TransJakarta Rp5.000, dan paling mahal Rp10.000 bila lanjut MRT/LRT Jakarta dalam 3 jam. <button data-coba="${awalTarif()}">Coba tarif integrasi</button></p></div>`;
  const main=(d,ke)=>{const a=$('#dari')?.value||'',z=ke||$('#ke')?.value||'';date=d;tutupPanel();home();pasang('dari',a);pasang('ke',z);$('#kotak-cari').scrollIntoView()};
  box.onclick=e=>{const D=e.target.dataset;if('kirim'in D)kirimInfoForm();else if(D.jenis){jenis=D.jenis;promo();$(`[data-jenis="${jenis}"]`)?.focus({preventScroll:true})}else if(D.coba)main(D.coba);else if(D.ke){const x=INFO.butir[D.ke];main(x.tgl,x.halte)}};
  muatBerita()}
@@ -559,10 +596,10 @@ const stopList=[...stopInfo.values()].sort((a,b)=>a.n.localeCompare(b.n));
 let cari='',daerah='',lihat='semua',maks=100,dariHalte='';
 const kodeSama=s=>s.replace(/\./g,'');
 const itemRute=([k,l])=>`<div class="item" data-item="${esc(k)}"><button data-rute="${esc(k)}" aria-expanded="false">${chip(l)}<small>${esc(l.n)}</small></button></div>`;
-const itemHalte=x=>`<div class="item" data-item="h:${esc(x.k)}"><button data-halte="${esc(x.k)}" aria-expanded="false">🚏 <b>${esc(x.n)}</b> <span class="mute">· ${esc(x.reg)}</span>${arahRingkas([...x.i])}${[...x.r.values()].slice(0,8).map(chip).join('')}${x.r.size>8?` <span class="mute">+${x.r.size-8}</span>`:''}</button></div>`;
+const itemHalte=x=>`<div class="item" data-item="h:${esc(x.k)}"><button data-halte="${esc(x.k)}" aria-expanded="false"><b>${esc(x.n)}</b> <span class="mute">· ${esc(x.reg)}</span>${arahRingkas([...x.i])}${[...x.r.values()].slice(0,8).map(chip).join('')}${x.r.size>8?` <span class="mute">+${x.r.size-8}</span>`:''}</button></div>`;
 function jelajah(){
  const jml=m=>[...uniqRoutes.values()].filter(l=>l.m===m).length;
- V.innerHTML=`<div class="card"><h2>🔎 Rute & Halte</h2><label for="c">Cari nomor rute, tujuan, halte, atau stasiun</label><div class="field"><input id="c" placeholder="mis. 13, Ciledug, atau Manggarai" autocomplete="off"><button class="x" id="c-x" aria-label="Hapus kata kunci">✕</button></div>
+ V.innerHTML=`<div class="card"><h2>Rute & Halte</h2><label for="c">Cari nomor rute, tujuan, halte, atau stasiun</label><div class="field"><input id="c" placeholder="mis. 13, Ciledug, atau Manggarai" autocomplete="off"><button class="x" id="c-x" aria-label="Hapus kata kunci">✕</button></div>
  ${GRUP.map(([c,t,ks])=>`<div class="grup ${c}">${t}</div><div class="logos">${ks.map(k=>`<button data-moda="${k}" style="--w:${MODE[k][1]}">${veh(k)}<span>${MODE[k][0]} (${jml(k)})</span></button>`).join('')}</div>`).join('')}
  <label for="d">Daerah</label><div class="row"><select id="d" class="grow"><option value="">Semua daerah</option>${REG.map(([k])=>`<option>${k}</option>`).join('')}</select></div><p class="row" id="r-saring" hidden><span class="grow"></span><button id="r-hapus">↺ Tampilkan semua rute & halte</button></p>
  <div class="pilah" role="group" aria-label="Yang ditampilkan">${['semua','rute','halte'].map(k=>`<button data-lihat="${k}"></button>`).join('')}</div>
@@ -594,9 +631,9 @@ function isiJelajah(){const q=cari.trim().toLowerCase(),ada=Object.values(on).so
  // yang sedang dipilih di peta selalu ada di daftar, walau di luar saringan
  const pilih=sorot&&uniqRoutes.has(sorot)&&!R.some(([k])=>k===sorot)?itemRute([sorot,uniqRoutes.get(sorot)]):halte&&!H.some(x=>x.k===halte)?itemHalte(stopInfo.get(halte)):'';
  const kepala=(k,t,jml)=>semua&&jml?`<div class="bag"><b>${t} (${n(jml)})</b>${jml>6?`<button data-lihat="${k}">Lihat semua</button>`:''}</div>`:'';
- $('#t').innerHTML=(pilih?`<div class="bag"><b>Sedang di peta</b></div>${pilih}`:'')+kepala('rute','🔢 Rute',rute.length)+R.map(itemRute).join('')
+ $('#t').innerHTML=(pilih?`<div class="bag"><b>Sedang di peta</b></div>${pilih}`:'')+kepala('rute','Rute',rute.length)+R.map(itemRute).join('')
   +(lihat!=='halte'&&lain.length&&(!semua||q)?`<details class="rinci" style="padding-top:8px"><summary>Belum ada di peta (${lain.length})</summary>${lain.map(r=>`<p><b>${esc(r[1])}</b> ${esc(r[2])} <span class="mute">· ${esc(r[0])}</span></p>`).join('')}</details>`:'')
-  +kepala('halte','🚏 Halte & stasiun',stop.length)+H.map(itemHalte).join('')+(sisaLebih?'<p style="padding:0 12px"><button id="more">Tampilkan lebih banyak</button></p>':'')
+  +kepala('halte','Halte & stasiun',stop.length)+H.map(itemHalte).join('')+(sisaLebih?'<p style="padding:0 12px"><button id="more">Tampilkan lebih banyak</button></p>':'')
   +(R.length+H.length+(lihat==='halte'?0:lain.length)?'':'<p style="padding:0 12px">Tidak ada yang cocok. Coba kata lain, atau ketuk ↺ Tampilkan semua di atas.</p>');
  tandai()}
 // jam operasi ringkas satu rute (gabungan semua varian, dihitung dari halte awal)
@@ -607,20 +644,22 @@ function tandai(){const T=$('#t');if(tab!=='jelajah'||!T)return;
  T.querySelectorAll('.item').forEach(d=>{const ya=d.dataset.item===aktifK,b=d.firstElementChild;d.classList.toggle('on',ya);b.setAttribute('aria-expanded',ya);d.querySelector('.rinci')?.remove();if(!ya)return;
   const x=document.createElement('div');x.className='rinci';
   if(sorot){const[m,r]=sorot.split('|'),ls=DATA.lines.filter(l=>l.m===m&&l.r===r);
-   x.innerHTML=`${dariHalte?`<p><button data-balik="${esc(dariHalte)}">← Kembali ke ${esc(stopInfo.get(dariHalte).n)}</button></p>`:''}<p>🕗 ${jamRute(ls)}</p><p>📍 ${areas([{stops:ls[0].s}]).map(esc).join(' → ')}</p>${ls.map(l=>`<details><summary>Arah ${esc(l.h)} (${l.s.length} titik henti)</summary><ol>${l.s.map(i=>`<li>${name(i)}</li>`).join('')}</ol></details>`).join('')}`}
-  else x.innerHTML=`<p class="row"><button data-pasang="dari">🟢 Berangkat dari sini</button><button data-pasang="ke">🚩 Ke sini</button></p><p>Rute yang lewat, ketuk untuk melihat di peta:</p><div class="row lewat">${[...stopInfo.get(halte).r.values()].map(l=>`<button data-trayek="${l.m}|${esc(l.r)}">${chip(l)}</button>`).join('')}</div>`;
+   x.innerHTML=`${dariHalte?`<p><button data-balik="${esc(dariHalte)}">← Kembali ke ${esc(stopInfo.get(dariHalte).n)}</button></p>`:''}<p>${jamRute(ls)}</p><p>${areas([{stops:ls[0].s}]).map(esc).join(' → ')}</p>${ls.map(l=>`<details><summary>Arah ${esc(l.h)} (${l.s.length} titik henti)</summary><ol>${l.s.map(i=>`<li>${name(i)}</li>`).join('')}</ol></details>`).join('')}`}
+  else x.innerHTML=`<p class="row"><button data-pasang="dari">Berangkat dari sini</button><button data-pasang="ke">Ke sini</button></p><p>Rute yang lewat, ketuk untuk melihat di peta:</p><div class="row lewat">${[...stopInfo.get(halte).r.values()].map(l=>`<button data-trayek="${l.m}|${esc(l.r)}">${chip(l)}</button>`).join('')}</div>`;
   d.append(x);const y=d.offsetTop-T.offsetTop;if(y<T.scrollTop||y+80>T.scrollTop+T.clientHeight)T.scrollTop=y})}
 // ===== PETA =====
-const map=L.map('leaflet',{preferCanvas:true,zoomSnap:.1}).setView([-6.21,106.84],11);
+const map=L.map('leaflet',{preferCanvas:true,zoomSnap:.1,bounceAtZoomLimits:false}).setView([-6.21,106.84],11);
 const linePath=l=>l.g||l.s.map(i=>[P[i][1],P[i][2]]);
 // peta hanya untuk daerah yang punya jalur: tidak bisa digeser atau dijauhkan keluar, sisanya ditutup warna polos
 const WILAYAH=L.latLngBounds(DATA.lines.flatMap(linePath)).pad(0),TEPI=.045;
 WILAYAH.extend([WILAYAH.getSouth()-TEPI,WILAYAH.getWest()-TEPI]).extend([WILAYAH.getNorth()+TEPI,WILAYAH.getEast()+TEPI]);
 function batasiPeta(m){
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,bounds:WILAYAH,attribution:'© kontributor OpenStreetMap'}).addTo(m);
+ const ubin=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,bounds:WILAYAH,attribution:'© kontributor OpenStreetMap'}),kotak=m.getContainer();let tunda;
+ kotak.insertAdjacentHTML('beforeend','<div class="jalur muat-peta" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><u></u></div>');   // muncul hanya bila gambar peta lebih lama dari 0,4 detik
+ ubin.on('loading',()=>{clearTimeout(tunda);tunda=setTimeout(()=>kotak.classList.add('memuat'),400)}).on('load',()=>{clearTimeout(tunda);kotak.classList.remove('memuat')}).addTo(m);
  Object.assign(m.createPane('luar').style,{zIndex:450,pointerEvents:'none'});
- L.polygon([[[-20,90],[-20,125],[8,125],[8,90]],[WILAYAH.getSouthWest(),WILAYAH.getNorthWest(),WILAYAH.getNorthEast(),WILAYAH.getSouthEast()]],{pane:'luar',renderer:L.svg({pane:'luar',padding:.5}),stroke:false,fillColor:'#e7e0da',fillOpacity:1,interactive:false}).addTo(m);
- const batas=()=>{if(!m.getSize().x||!m.getSize().y)return;const o=m.options,snap=o.zoomSnap;o.minZoom=o.zoomSnap=0;const z=Math.floor(m.getBoundsZoom(WILAYAH)*10)/10;o.zoomSnap=snap;m.setMinZoom(z)};
+ L.polygon([[[-20,90],[-20,125],[8,125],[8,90]],[WILAYAH.getSouthWest(),WILAYAH.getNorthWest(),WILAYAH.getNorthEast(),WILAYAH.getSouthEast()]],{pane:'luar',renderer:L.svg({pane:'luar',padding:.5}),stroke:false,fillColor:'#dbe2e8',fillOpacity:1,interactive:false}).addTo(m);
+ const batas=()=>{if(!m.getSize().x||!m.getSize().y)return;const o=m.options,snap=o.zoomSnap;o.minZoom=o.zoomSnap=0;const z=Math.ceil(m.getBoundsZoom(WILAYAH,true)*10)/10;o.zoomSnap=snap;m.setMinZoom(z)};
  m.on('resize',batas);batas();m.setMaxBounds(WILAYAH);m.options.maxBoundsViscosity=1}
 batasiPeta(map);
 L.control.scale({imperial:false}).addTo(map);
@@ -637,8 +676,8 @@ function adSlots(legs){
  const sisaSlot=hit.slice(0,3-dekat.length);while(dekat.length+sisaSlot.length<3)sisaSlot.push(null); // slot kosong = bisa dipasang pengiklan
  return[...dekat.map(x=>({a:x.a,i:x.i,open:false})),...sisaSlot.map((a,n)=>({a,i:stops[Math.min(stops.length-1,Math.round((n+1)*(stops.length-1)/3))],open:false}))];
 }
-const logo=a=>a?`<span class="logo" style="background:${esc(a.warna)}">${esc(a.ikon)}</span>`:'<span class="logo" style="background:#e7e0da">➕</span>';
-const ringkas=a=>a?`<b>${esc(a.nama)}</b><small>${esc(a.kategori)} · ✅ sudah dibuka, ketuk untuk membaca lagi</small>${aktif(vouchers[kunciIklan(a)])?vBox(vouchers[kunciIklan(a)]):''}`:'<b>Slot iklan tersedia</b><small>📣 Ketuk untuk pasang iklan di sini, gratis</small>';
+const logo=a=>a?`<span class="logo" style="background:${esc(a.warna)}">${esc(a.ikon)}</span>`:'<span class="logo" style="background:#dbe2e8">➕</span>';
+const ringkas=a=>a?`<b>${esc(a.nama)}</b><small>${esc(a.kategori)} · ✅ sudah dibuka, ketuk untuk membaca lagi</small>${aktif(vouchers[kunciIklan(a)])?vBox(vouchers[kunciIklan(a)]):''}`:'<b>Slot iklan tersedia</b><small>Ketuk untuk pasang iklan di sini, gratis</small>';
 const infoDiskon=(a,d)=>a.ref?'':`${vouchers[kunciIklan(a)]&&(d||aktif(vouchers[kunciIklan(a)]))?vBox(vouchers[kunciIklan(a)])+infoVoucher(a,vouchers[kunciIklan(a)]):'<small>Tebak tarif dengan benar untuk membuka diskon</small>'}`;
 // voucher = status + masa berlaku, disimpan di HP pemain; ditunjukkan ke kasir, tanpa server
 let vouchers={};
@@ -650,7 +689,7 @@ const vText=v=>aktif(v)?`✅ AKTIF · diskon ${v.d}% · sisa <span data-sampai="
 const vBox=v=>`<span class="voucher ${aktif(v)?'':'habis'}">${vText(v)}</span>`;
 // catat di perjalanan mana voucher didapat, supaya pemain ingat tempat menukarnya
 const asalVoucher=(t,i)=>({dari:P[t.a][0],ke:P[t.b][0],rute:t.o.legs.map(l=>`${MODE[l.m][0]}${l.m==='mrt'||l.m==='lrt'?'':' '+l.r}`).join(' → '),halte:P[i][0],wil:WIL[P[i][4]]?.slice(1,3).reverse().join(', ')||P[i][3]});
-const infoVoucher=(a,v)=>`<small>${a.alamat?`🏪 <b>Tukar di:</b> ${esc(a.alamat)}`:'🏪 Alamat toko belum diisi pemasang iklan.'}</small>${v?.info?`<small>🚩 <b>Didapat di rute:</b> ${esc(v.info.dari)} → ${esc(v.info.ke)} (${esc(v.info.rute)})<br>📍 Dekat ${esc(v.info.halte)}, ${esc(v.info.wil)}</small>`:''}`;
+const infoVoucher=(a,v)=>`<small>${a.alamat?`<b>Tukar di:</b> ${esc(a.alamat)}`:'Alamat toko belum diisi pemasang iklan.'}</small>${v?.info?`<small><b>Didapat di rute:</b> ${esc(v.info.dari)} → ${esc(v.info.ke)} (${esc(v.info.rute)})<br>Dekat ${esc(v.info.halte)}, ${esc(v.info.wil)}</small>`:''}`;
 function terbitkan(a,d,info){if(!a||!d||a.ref)return;   // tautan afiliasi tidak memberi voucher
  const k=kunciIklan(a),v=vouchers[k];
  if(aktif(v)){v.d=Math.max(v.d,d);v.info??=info}else vouchers[k]={d,sampai:Date.now()+(a.jam||24)*36e5,info};
@@ -663,12 +702,12 @@ function lokasiVoucher(k){const a=[...ADS,...iklanPengguna()].find(x=>kunciIklan
  if(a.user){bukaToko(a);return kePeta()}
  const h=halteVoucher(vouchers[k]);if(!h)return;showHalte(h.k);
  const i=[...h.i][0];L.marker([P[i][1],P[i][2]],{icon:L.divIcon({className:'flag',html:logo(a),iconSize:[34,34],iconAnchor:[17,-14]}),title:a.nama,interactive:false}).addTo(adLayer);
- $('#ket').textContent=`🎟️ Voucher ${a.nama} didapat di dekat ${h.n}. Ketuk titik haltenya untuk berangkat dari atau menuju ke sana.`;kePeta()}
-document.addEventListener('click',e=>{const b=e.target.closest?.('.vsaya [data-voucher]');if(b)lokasiVoucher(b.dataset.voucher)});
+ $('#ket').textContent=`Voucher ${a.nama} didapat di dekat ${h.n}. Ketuk titik haltenya untuk berangkat dari atau menuju ke sana.`;kePeta()}
+document.addEventListener('click',e=>{const b=e.target.closest?.('.vsaya [data-voucher]');if(b&&!e.target.closest('a'))lokasiVoucher(b.dataset.voucher)});
 function myVouchers(){const list=[...ADS,...iklanPengguna()].filter(a=>aktif(vouchers[kunciIklan(a)]));
- return list.length?`<details class="card vsaya" ${muat('angkot-voucher-tutup')===1?'':'open'}><summary>🎟️ Voucher aktif saya (${list.length})</summary>${list.map(a=>{const v=vouchers[kunciIklan(a)],bisa=a.user||halteVoucher(v);return`<div class="ad" ${bisa?`data-voucher="${esc(kunciIklan(a))}"`:''}>${logo(a)}<span><b>${esc(a.nama)}</b> ${tandaIklan(a)}<br>${esc(a.promo)}<br>${vBox(vouchers[kunciIklan(a)])}${infoVoucher(a,v)}${bisa?`<button class="ke-lokasi">${a.user?'📍 Lihat lokasi toko di peta':'📍 Lihat halte ini di peta'}</button>`:''}</span></div>`}).join('')}</details>`:''}
+ return list.length?`<details class="card vsaya" ${(v=>v===0||v!==1&&innerWidth<960)(muat('angkot-voucher-tutup'))?'open':''}><summary>Voucher aktif saya (${list.length})</summary>${list.map(a=>{const v=vouchers[kunciIklan(a)],bisa=a.user||halteVoucher(v);return`<div class="ad" ${bisa?`data-voucher="${esc(kunciIklan(a))}"`:''}>${logo(a)}<span><b>${esc(a.nama)}</b> ${tandaIklan(a)}<br>${esc(a.promo)}<br>${vBox(vouchers[kunciIklan(a)])}${infoVoucher(a,v)}${a.user?tombolWA(a):''}${bisa?`<button class="ke-lokasi">${a.user?'Lihat lokasi toko di peta':'Lihat halte ini di peta'}</button>`:''}</span></div>`}).join('')}</details>`:''}
 // buka/tutup daftar voucher diingat di perangkat ini
-document.addEventListener('toggle',e=>{if(e.target.classList?.contains('vsaya'))try{e.target.open?localStorage.removeItem('angkot-voucher-tutup'):localStorage.setItem('angkot-voucher-tutup','1')}catch(x){}},true);
+document.addEventListener('toggle',e=>{if(e.target.classList?.contains('vsaya'))try{localStorage.setItem('angkot-voucher-tutup',e.target.open?'0':'1')}catch(x){}},true);
 function showAds(t){
  t.flags??=adSlots(t.o.legs);adLayer.clearLayers();
  const d=diskon(t),card=document.createElement('details');card.className='card lipat';card.id='tempat-menarik';card.open=setelan('tempat')!=='0';card.ontoggle=()=>setelan('tempat',card.open?'1':'0');V.appendChild(card);
@@ -677,7 +716,7 @@ function showAds(t){
   const m=L.marker([P[f.i][1],P[f.i][2]],{icon:icon(),zIndexOffset:2000,title:'Tempat menarik '+(n+1)}).addTo(adLayer);
   m.on('click',()=>{if($('#jendela').open)return;if(f.open&&!f.a)return pasangDi(f.i);f.open=true;terbitkan(f.a,d,asalVoucher(t,f.i));m.setIcon(icon());draw();bukaIklan(f.a,{d,i:f.i})});return m});
  function draw(){const got=t.flags.filter(f=>f.open).length;
-  card.innerHTML=`<summary><h3>🚩 Tempat menarik yang bisa kamu kunjungi</h3><b>${got}/${t.flags.length}</b></summary><div class="mute">Ketuk 🚩 di peta atau di bawah ini untuk melihat tempatnya dan mendapat voucher. Tutup dulu satu tempat sebelum membuka yang lain. Diskonmu: <b>${d}%</b> (20% = tebakan tepat & cashback diklaim).</div>`+
+  card.innerHTML=`<summary><h3>Tempat menarik yang bisa kamu kunjungi</h3><b>${got}/${t.flags.length}</b></summary><div class="mute">Ketuk 🚩 di peta atau di bawah ini untuk melihat tempatnya dan mendapat voucher. Tutup dulu satu tempat sebelum membuka yang lain. Diskonmu: <b>${d}%</b> (20% = tebakan tepat & cashback diklaim).</div>`+
    t.flags.map((f,n)=>`<button class="ad" data-n="${n}">${f.open?logo(f.a):'<span class="logo" style="background:#fff">🚩</span>'}<span>${f.open?ringkas(f.a):`<b>Tempat ${n+1}</b><small>Dekat ${name(f.i)} · ketuk untuk membuka</small>`}</span></button>`).join('')}
  card.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n,f=t.flags[n];if(f.open&&!f.a)return pasangDi(f.i);bukaPeta();map.panTo(markers[n].getLatLng());markers[n].fire('click')};
  draw();
@@ -688,10 +727,10 @@ const URUT=['brt','nonbrt','tjd','mikro','mrt','lrt','lrtj','krl','bandara'];
 const ORDER=['mikro','nonbrt','tjd','brt','krl','bandara','lrtj','lrt','mrt'];
 // potongan garis untuk satu perjalanan (dari halte naik sampai halte turun)
 const legPath=leg=>{const l=DATA.lines[leg.line];return l.g?l.g.slice(l.gi[leg.a],l.gi[leg.b]+1):leg.stops.map(i=>[P[i][1],P[i][2]])};
-const fit=pts=>{if(pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:16})};
+const fit=pts=>{if(pts.length)map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[30,innerWidth<960?30:120],paddingBottomRight:[30,30],maxZoom:16})};
 const stroke=(m,pts,w,o,warna)=>{if(w>3)L.polyline(pts,{color:'#fff',weight:w+4,opacity:.9,interactive:false}).addTo(overlay);return L.polyline(pts,{color:warna||MODE[m][1],weight:w,opacity:o}).addTo(overlay)};
 // ===== STASIUN REL: semua kereta yang berhenti di satu stasiun, seperti pada halte bus =====
-const LIN={'krl|B':['B','#d71920'],'krl|C':['C','#0072bc'],'krl|R':['R','#5f8f1a'],'krl|T':['T','#8b4a1e'],'krl|TP':['TP','#d6006e'],'bandara|A':['✈ KA Bandara','#1e3a8a'],'lrt|S':['LRT','#b91c1c'],'lrtj|CB':['LRT CB','#1d4ed8'],'lrtj|BK':['LRT BK','#15803d'],'mrt|M':['MRT','#166534']};
+const LIN={'krl|B':['B','#d71920'],'krl|C':['C','#0072bc'],'krl|R':['R','#5f8f1a'],'krl|T':['T','#8b4a1e'],'krl|TP':['TP','#d6006e'],'bandara|A':['KA Bandara','#1e3a8a'],'lrt|S':['LRT','#b91c1c'],'lrtj|CB':['LRT CB','#1d4ed8'],'lrtj|BK':['LRT BK','#15803d'],'mrt|M':['MRT','#166534']};
 const kunciLin=l=>l.m+'|'+l.r,warnaLin=l=>LIN[kunciLin(l)]?.[1],lencana=k=>`<i class="lin" style="background:${LIN[k][1]}">${LIN[k][0]}</i>`;
 const STN=new Map();   // titik stasiun -> Map(lin -> [[jalur, urutan]])
 DATA.lines.forEach(l=>{if(!LIN[kunciLin(l)])return;l.s.forEach((i,n)=>{if(!STN.has(i))STN.set(i,new Map());const m=STN.get(i),k=kunciLin(l);if(!m.has(k))m.set(k,[]);if(n<l.s.length-1)m.get(k).push([l,n])})});
@@ -744,9 +783,12 @@ function sedangBuka(t){const m=t.match(BUKA);if(!m)return null;const w=new Date(
  return a<z?H.includes(h)&&k>=a&&k<z:H.includes(h)&&k>=a||H.includes((h+6)%7)&&k<z}
 // daftar produk: satu baris satu produk, "Nama | harga"
 const daftarProduk=t=>t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,30).map(x=>{const[,n,h]=x.match(/^(.+?)\s*\|\s*(.*)$/)||[0,x,''],angka=/^(rp\.?\s*)?[\d.]+$/i.test(h)?+h.replace(/\D/g,''):0;return[n,angka?rp(angka):h]});
+// nomor WhatsApp dibaca dari kontak: 0812..., 62812..., atau +62 812-...; iklan lama yang berisi nomor HP ikut punya tombol
+const nomorWA=t=>{const m=String(t||'').match(/(?:\+?62|0)[\s.-]*8(?:[\s.-]*\d){7,11}(?!\d)/);return m?m[0].replace(/\D/g,'').replace(/^0/,'62'):''};
+const tombolWA=a=>{const n=nomorWA(a.kontak);return n?`<p><a class="wa" href="https://wa.me/${n}?text=${encodeURIComponent(`Halo ${a.nama}, saya melihat iklan Anda di permainan Integrasi Intermoda DKI Jakarta 2027.`)}" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a></p>`:''};
 function infoToko(a){const b=a.buka?sedangBuka(a.buka):null,m=daftarProduk(a.menu||'');
- return`${a.alamat?`<p>🏪 ${esc(a.alamat)}</p>`:''}${a.buka?`<p>🕘 ${esc(a.buka)} <b class="${b?'ok':'no'}">${b?'Buka sekarang':'Sedang tutup'}</b></p>`:''}${a.kontak?`<p>📞 ${esc(a.kontak)}</p>`:''}
- ${m.length?`<p><b>${a.kategori==='Makanan & Minuman'?'🍽️ Menu':'🛍️ Daftar produk'}</b></p><table class="menu">${m.map(([n,h])=>`<tr><td>${esc(n)}</td><td>${esc(h)}</td></tr>`).join('')}</table>`:''}${a.info?`<p style="white-space:pre-line">ℹ️ ${esc(a.info)}</p>`:''}`}
+ return`${a.alamat?`<p>${esc(a.alamat)}</p>`:''}${a.buka?`<p>${esc(a.buka)} <b class="${b?'ok':'no'}">${b?'Buka sekarang':'Sedang tutup'}</b></p>`:''}${a.kontak?`<p>${esc(a.kontak)}</p>${tombolWA(a)}`:''}
+ ${m.length?`<p><b>${a.kategori==='Makanan & Minuman'?'Menu':'Daftar produk'}</b></p><table class="menu">${m.map(([n,h])=>`<tr><td>${esc(n)}</td><td>${esc(h)}</td></tr>`).join('')}</table>`:''}${a.info?`<p style="white-space:pre-line">ℹ️ ${esc(a.info)}</p>`:''}`}
 // data dari server tidak dipercaya: saring angka, ikon, id
 function rapikan(a){const lat=+a.lat,lon=+a.lon;if(!(lat>-6.9&&lat<-5.8&&lon>106.2&&lon<107.4)||!a.nama)return null;
  const i=halteTerdekat(lat,lon);return{id:String(a.id).replace(/[^a-z0-9]/gi,''),nama:String(a.nama).slice(0,60),promo:String(a.promo).slice(0,100),alamat:String(a.alamat).slice(0,150),kontak:String(a.kontak).slice(0,60),
@@ -763,7 +805,9 @@ function iklanPengguna(){const ada=new Set();return[...[...iklanServer,...iklanS
 const kunciIklan=a=>a.user?'u:'+a.id:a.nama;
 const belumTayang=a=>KONTAK.server&&!iklanServer.some(x=>String(x.id)===a.id);
 const tandaIklan=a=>a.ref?'<span class="tag">TAUTAN AFILIASI</span>':a.user?`<span class="tag">${belumTayang(a)?'IKLAN ANDA · tidak tampil untuk publik':'IKLAN PENGGUNA'}</span>`:'<span class="tag">IKLAN CONTOH</span>';
-const kirimServer=data=>fetch(KONTAK.server,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json());
+// tanda "sedang menghubungi server" muncul bila lebih dari 0,4 detik; hitungan pengunjung berjalan diam-diam
+const kirimServer=data=>{const diam=data.jenis==='kunjungan';let tanda;const tunda=diam?0:setTimeout(()=>{tanda=document.createElement('div');tanda.className='tunggu';tanda.setAttribute('role','status');tanda.innerHTML='<div class="jalur"><i></i><i></i><i></i><u></u></div>Menghubungi server…';(document.querySelector('dialog[open]')||document.body).append(tanda)},400);
+ return fetch(KONTAK.server,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json()).finally(()=>{clearTimeout(tunda);tanda?.remove()})};
 let pinLayer;
 // ===== GAMBAR IKLAN: selalu 800x600 (4:3), diolah di perangkat pemasang; data lokasi foto ikut terhapus =====
 const LEBAR=800,TINGGI=600,MAKS_GAMBAR=135000;
@@ -818,9 +862,9 @@ const TRAYEK_TOKO=12;
 function pilihTrayekToko(a,k){const b=document.querySelector(`#toko [data-tr="${CSS.escape(k)}"]`),mati=b?.classList.contains('on');document.querySelectorAll('#toko [data-tr]').forEach(x=>x.classList.toggle('on',x===b&&!mati));petaToko(a,mati?'':k)}
 function bukaToko(a){if(trip||!$('#res'))home();petaToko(a);const h=akses(a),milik=iklanSaya.some(x=>x.id===a.id),R=$('#res');document.body.classList.add('ada-rute');
  R.innerHTML=`<div class="card" id="toko">${a.gambar?`<img class="foto" id="t-foto" alt="Gambar iklan ${esc(a.nama)}">`:''}<p class="row"><span class="kat">${esc(a.kategori)}</span> ${tandaIklan(a)}</p><h2>${esc(a.ikon)} ${esc(a.nama)}</h2><p>${esc(a.promo)}</p>${infoToko(a)}
- ${a.shopee?`<a class="shopee" href="${esc(a.shopee)}" target="_blank" rel="noopener noreferrer nofollow sponsored">🛒 Buka di Shopee</a>`:''}
- <p class="row actions"><button class="pri" data-aksi="rute">🧭 Cari rute ke sini</button><button data-aksi="tutup">${panel==='iklan'?'← Etalase':'Tutup'}</button></p>
- <h3>🚌 Trayek menuju lokasi (${h.trayek.length})</h3>${h.trayek.length?`<div class="trayek pendek">${h.trayek.slice(0,TRAYEK_TOKO).map(x=>`<div class="item"><button data-tr="${esc(x.k)}">${chip(x.l)} <small style="display:inline">${esc(x.l.n)}</small><small>Turun di ${name(x.i)}, jalan kaki ±${Math.round(x.d/10)*10} m</small></button></div>`).join('')}</div><p class="mute">Ketuk trayek untuk menyorotnya di peta.</p>`:`<p>Tidak ada trayek yang berhenti dalam ${JANGKAUAN} m.</p>`}
+ ${a.shopee?`<a class="shopee" href="${esc(a.shopee)}" target="_blank" rel="noopener noreferrer nofollow sponsored">Buka di Shopee</a>`:''}
+ <p class="row actions"><button class="pri" data-aksi="rute">Cari rute ke sini</button><button data-aksi="tutup">${panel==='iklan'?'← Etalase':'Tutup'}</button></p>
+ <h3>Trayek menuju lokasi (${h.trayek.length})</h3>${h.trayek.length?`<div class="trayek pendek">${h.trayek.slice(0,TRAYEK_TOKO).map(x=>`<div class="item"><button data-tr="${esc(x.k)}">${chip(x.l)} <small style="display:inline">${esc(x.l.n)}</small><small>Turun di ${name(x.i)}, jalan kaki ±${Math.round(x.d/10)*10} m</small></button></div>`).join('')}</div><p class="mute">Ketuk trayek untuk menyorotnya di peta.</p>`:`<p>Tidak ada trayek yang berhenti dalam ${JANGKAUAN} m.</p>`}
  <p class="mute">Isi iklan sepenuhnya merupakan tanggung jawab pemasang. Voucher didapat dengan membuka tempat menarik (🚩) di akhir perjalanan.</p>${milik?'<button data-aksi="hapus">Hapus iklan saya</button>':KONTAK.server?'<button data-aksi="lapor">Laporkan iklan</button>':''}</div>`;
  const tutup=()=>{R.innerHTML='';document.body.classList.remove('ada-rute');if(panel==='iklan')bukaPanel('iklan');else showNetwork()};
  $('#toko').onclick=e=>{const k=e.target.closest('[data-tr]')?.dataset.tr;if(k){pilihTrayekToko(a,k);if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'});return}
@@ -833,11 +877,11 @@ function bukaIklan(a,{d,i,tinjau}={}){
  const milik=a&&!tinjau&&iklanSaya.find(x=>x.id===a.id),dekat=i??a?.i;
  j.innerHTML=a?`<div class="gulir">${a.gambar?`<img class="foto" id="j-foto" alt="Gambar iklan ${esc(a.nama)}">`:`<div class="kosong" style="background:${esc(a.warna)}">${esc(a.ikon)}</div>`}
   <div class="isi"><span class="kat">${esc(a.kategori)}</span> ${tinjau?`<span class="tag">PRATINJAU PENGELOLA · status: ${esc(tinjau)}</span>`:tandaIklan(a)}<h2 id="j-nama">${esc(a.nama)}</h2><p>${esc(a.promo)}</p>
-  ${infoToko(a)}${a.ref?`${a.toko?`<p>🏪 ${esc(a.toko)}</p>`:''}<p class="mute">📍 ${esc(lokasiRef(a))}</p>`:dekat===undefined?'':`<p class="mute">📍 Dekat ${name(dekat)}</p>`}
+  ${infoToko(a)}${a.ref?`${a.toko?`<p>${esc(a.toko)}</p>`:''}<p class="mute">${esc(lokasiRef(a))}</p>`:dekat===undefined?'':`<p class="mute">Dekat ${name(dekat)}</p>`}
   ${!a.ref&&ak.trayek.length?`<p><b>Trayek menuju lokasi</b><br>${chipTrayek(ak.trayek,10)}</p>`:''}${d===undefined?'':infoDiskon(a,d)}
-  ${d===undefined&&!tinjau&&!a.ref&&(ak.tujuan!==undefined||ak.trayek.length)?`<p class="row actions"><button data-aksi="rute">${ak.tujuan!==undefined?`🧭 Rute ke sini (halte ${name(ak.tujuan)})`:'🗺️ Lihat trayeknya di peta'}</button></p>`:''}${a.shopee?`<a class="shopee" href="${esc(a.shopee)}" target="_blank" rel="noopener noreferrer nofollow sponsored">🛒 Buka di Shopee</a>`:''}${a.ref?'<p class="mute">Tautan afiliasi: pengelola permainan dapat menerima komisi dari pembelian melalui tautan ini, tanpa biaya tambahan bagi pembeli. Harga dan ketersediaan mengikuti Shopee.</p>':a.user?'<p class="mute">Isi iklan sepenuhnya merupakan tanggung jawab pemasang. Pengelola permainan tidak memeriksa atau menjamin kebenarannya.</p>':''}</div></div>
+  ${d===undefined&&!tinjau&&!a.ref&&(ak.tujuan!==undefined||ak.trayek.length)?`<p class="row actions"><button data-aksi="rute">${ak.tujuan!==undefined?`Rute ke sini (halte ${name(ak.tujuan)})`:'Lihat trayeknya di peta'}</button></p>`:''}${a.shopee?`<a class="shopee" href="${esc(a.shopee)}" target="_blank" rel="noopener noreferrer nofollow sponsored">Buka di Shopee</a>`:''}${a.ref?'<p class="mute">Tautan afiliasi: pengelola permainan dapat menerima komisi dari pembelian melalui tautan ini, tanpa biaya tambahan bagi pembeli. Harga dan ketersediaan mengikuti Shopee.</p>':a.user?'<p class="mute">Isi iklan sepenuhnya merupakan tanggung jawab pemasang. Pengelola permainan tidak memeriksa atau menjamin kebenarannya.</p>':''}</div></div>
   <div class="kaki">${milik?'<button data-aksi="hapus">Hapus iklan saya</button>':a.user&&!a.ref&&!tinjau&&KONTAK.server?'<button data-aksi="lapor">Laporkan</button>':''}<button class="pri" data-aksi="tutup" autofocus>Tutup iklan</button></div>`
-  :`<div class="isi"><h2 id="j-nama">Slot iklan tersedia</h2><p>Punya usaha di sekitar ${i===undefined?'rute ini':name(i)}? Pasang iklannya di sini, gratis.</p></div><div class="kaki"><button data-aksi="tutup">Tutup</button><button class="pri" data-aksi="pasang" autofocus>📣 Pasang iklan</button></div>`;
+  :`<div class="isi"><h2 id="j-nama">Slot iklan tersedia</h2><p>Punya usaha di sekitar ${i===undefined?'rute ini':name(i)}? Pasang iklannya di sini, gratis.</p></div><div class="kaki"><button data-aksi="tutup">Tutup</button><button class="pri" data-aksi="pasang" autofocus>Pasang iklan</button></div>`;
  j.onclick=e=>{if(e.target.dataset.aksi==='pasang'){j.close();return pasangDi(i)}aksiIklan(e,a,()=>j.close())};
  j.showModal();
  if(a?.gambar)pasangFoto($('#j-foto'),a);
@@ -850,7 +894,7 @@ async function tinjauIklan(){const m=location.hash.match(/^#tinjau=([a-z0-9]+)\.
 // tautan khusus pengelola dari email: lihat kiriman, biarkan tayang, atau turunkan
 async function kurasiEmail(){const m=location.hash.match(/^#kurasi=(iklan|info)\.([a-z0-9]+)\.([a-f0-9]{32})$/i);if(!m||!KONTAK.server)return;
  const D=$('#d-info'),minta=putusan=>kirimServer({jenis:'kurasi',apa:m[1],id:m[2],kunci:m[3],putusan}).catch(()=>({pesan:'Gagal menghubungi server. Coba lagi.'}));
- const isi=(r,kabar)=>{D.innerHTML=`<h2>🛡️ Kurasi ${m[1]}</h2><div class="gulir">${r.ok?`<p>Status: <b>${esc(r.status)}</b></p>${GAMBAR.test(r.gambar)?`<img class="foto" alt="Gambar iklan" src="${r.gambar}">`:''}<table>${r.isi.filter(x=>x[1]).map(x=>`<tr><th>${esc(x[0])}</th><td style="overflow-wrap:anywhere">${esc(x[1])}</td></tr>`).join('')}</table>`:`<p class="no">${esc(r.pesan||'Kiriman tidak bisa dibuka.')}</p>`}<p role="status"><b>${kabar||''}</b></p></div><p class="row actions">${r.ok?'<button class="pri" data-p="layak">✅ Tayangkan</button><button data-p="tolak">🚫 Turunkan</button>':''}<button data-p="tutup">Tutup</button></p>`;
+ const isi=(r,kabar)=>{D.innerHTML=`<h2>Kurasi ${m[1]}</h2><div class="gulir">${r.ok?`<p>Status: <b>${esc(r.status)}</b></p>${GAMBAR.test(r.gambar)?`<img class="foto" alt="Gambar iklan" src="${r.gambar}">`:''}<table>${r.isi.filter(x=>x[1]).map(x=>`<tr><th>${esc(x[0])}</th><td style="overflow-wrap:anywhere">${esc(x[1])}</td></tr>`).join('')}</table>`:`<p class="no">${esc(r.pesan||'Kiriman tidak bisa dibuka.')}</p>`}<p role="status"><b>${kabar||''}</b></p></div><p class="row actions">${r.ok?'<button class="pri" data-p="layak">✅ Tayangkan</button><button data-p="tolak">Turunkan</button>':''}<button data-p="tutup">Tutup</button></p>`;
   D.onclick=async e=>{const p=e.target.dataset.p;if(!p)return;if(p==='tutup'){history.replaceState(null,'',location.pathname);return D.close()}
    D.querySelectorAll('button').forEach(x=>x.disabled=true);const j=await minta(p);isi(j.ok?j:{...r,ok:r.ok},j.ok?(p==='layak'?'Tersimpan: tampil untuk semua pemain.':'Tersimpan: tidak tampil lagi.'):esc(j.pesan||'Gagal menyimpan.'))}};
  D.innerHTML='<p>Memuat kiriman…</p>';if(!D.open)D.showModal();isi(await minta())}
@@ -913,7 +957,7 @@ function isiDaftar(){const box=$('#d-iklan');if(!box)return;
  const punya=a=>aktif(vouchers[kunciIklan(a)])?0:1;
  hasil.sort((x,y)=>punya(x)-punya(y)||(urutTurun?-1:1)*x.nama.localeCompare(y.nama,'id',{sensitivity:'base'}));hasilIklan=hasil;
  // jumlah kotak per halaman mengikuti ruang yang ada supaya tidak perlu menggulir
- const lebar=innerWidth>=960,E=$('#etalase');E.style.height=lebar?Math.max(470,innerHeight-$('main').offsetTop-$('#nav').parentElement.offsetHeight-36)+'px':'';
+ const lebar=innerWidth>=960;
  const kol=lebar?Math.max(2,Math.floor(box.clientWidth/200)):2,brs=lebar?Math.max(1,Math.floor((box.clientHeight+10)/190)):3,per=kol*brs,jml=Math.max(1,Math.ceil(hasil.length/per));
  hal=Math.min(Math.max(hal,0),jml-1);box.style.gridTemplateColumns=`repeat(${kol},minmax(0,1fr))`;box.classList.toggle('padat',lebar&&(box.clientHeight+10)/brs<235);box.style.gridTemplateRows=lebar?`repeat(${brs},minmax(0,1fr))`:'';
  const tampil=hasil.slice(hal*per,(hal+1)*per);
@@ -922,9 +966,9 @@ function isiDaftar(){const box=$('#d-iklan');if(!box)return;
  $('#d-reset').hidden=!pakai.length;$('#d-reset').textContent=`↺ Tampilkan semua ${semua.length} iklan`;
  $('#d-hal').textContent=`Halaman ${hal+1} dari ${jml}`;$('#d-prev').disabled=!hal;$('#d-next').disabled=hal>=jml-1;
  box.innerHTML=tampil.map((a,n)=>{const v=vouchers[kunciIklan(a)],t=akses(a).trayek,x=ft&&t.find(y=>y.k===ft);
-  return`<button class="toko" data-n="${n}"><span class="muka" style="background:${esc(a.warna)}">${esc(a.ikon)}</span><span class="diskon ${aktif(v)?'aktif':''}">${aktif(v)?`✅ Diskon ${v.d}% aktif`:a.ref?'🛒 Afiliasi Shopee':'🎁 Diskon s.d. 20%'}</span>
-  <span class="ket"><b>${esc(a.nama)}</b><span>${esc(a.promo)}</span><span class="kat">${esc(a.kategori)}</span><small>📍 ${esc(a.ref?a.kota||'Toko daring':a.user?`${kecIklan(a)}, ${a.daerah[0]}`:a.daerah.join(', ')||'Sepanjang trayek')}${a.shopee&&!a.ref?' · 🛒 Shopee':''}</small>
-  <small>${a.ref?esc(a.toko)||'&nbsp;':x&&x.i!==undefined?`🚏 ${esc(x.l.r)}: turun di ${name(x.i)}`:t.length?`🚌 ${t.slice(0,3).map(y=>y.l.m==='mrt'||y.l.m==='lrt'?MODE[y.l.m][0]:esc(y.l.r)).join(', ')}${t.length>3?` +${t.length-3}`:''}`:a.user?'🚶 Tidak ada trayek dalam 800 m':'&nbsp;'}</small><small><b>${a.ref?'Tautan afiliasi':a.user?belumTayang(a)?'Iklan Anda · tidak tampil untuk publik':'Iklan pengguna':'Iklan contoh'}</b></small></span></button>`}).join('')||'<p>Belum ada iklan yang cocok. Ubah pilihan di atas, ketuk ↺ Tampilkan semua, atau pasang iklan pertama di sini.</p>';
+  return`<button class="toko" data-n="${n}"><span class="muka" style="background:${esc(a.warna)}">${esc(a.ikon)}</span><span class="diskon ${aktif(v)?'aktif':''}">${aktif(v)?`✅ Diskon ${v.d}% aktif`:a.ref?'Afiliasi Shopee':'Diskon s.d. 20%'}</span>
+  <span class="ket"><b>${esc(a.nama)}</b><span>${esc(a.promo)}</span><span class="kat">${esc(a.kategori)}</span><small>${esc(a.ref?a.kota||'Toko daring':a.user?`${kecIklan(a)}, ${a.daerah[0]}`:a.daerah.join(', ')||'Sepanjang trayek')}${a.shopee&&!a.ref?' · 🛒 Shopee':''}</small>
+  <small>${a.ref?esc(a.toko)||'&nbsp;':x&&x.i!==undefined?`${esc(x.l.r)}: turun di ${name(x.i)}`:t.length?`${t.slice(0,3).map(y=>y.l.m==='mrt'||y.l.m==='lrt'?MODE[y.l.m][0]:esc(y.l.r)).join(', ')}${t.length>3?` +${t.length-3}`:''}`:a.user?'Tidak ada trayek dalam 800 m':'&nbsp;'}</small><small><b>${a.ref?'Tautan afiliasi':a.user?belumTayang(a)?'Iklan Anda · tidak tampil untuk publik':'Iklan pengguna':'Iklan contoh'}</b></small></span></button>`}).join('')||'<p>Belum ada iklan yang cocok. Ubah pilihan di atas, ketuk ↺ Tampilkan semua, atau pasang iklan pertama di sini.</p>';
  box.onclick=e=>{const k=e.target.closest('[data-n]');if(k)pilihIklan(tampil[+k.dataset.n])};
  muatFoto(tampil,box)}
 // foto dimuat bergiliran (3 sekaligus), hanya untuk halaman yang sedang dilihat
@@ -935,8 +979,8 @@ async function muatFoto(daftar,box){const no=++giliranFoto,antre=daftar.map((a,n
  await Promise.all([kerja(),kerja(),kerja()])}
 let tundaUkur;addEventListener('resize',()=>{clearTimeout(tundaUkur);tundaUkur=setTimeout(()=>{if(panel==='iklan')isiDaftar()},150)});
 function halamanIklan(){
- $('#etalase').innerHTML=`<div class="row kepala"><h2>🏪 Etalase UMKM</h2><span class="row"><b id="d-jml" role="status"></b><button id="d-reset" hidden></button><button class="ke-form pri" id="d-form">📣 Pasang iklan</button></span></div>
- <div class="field cari-iklan"><input id="d-cari" type="search" aria-label="Cari iklan" placeholder="🔍 Cari judul iklan, nama toko, atau produk" autocomplete="off"><button class="x" id="d-cari-x" aria-label="Hapus kata kunci">✕</button></div>
+ $('#etalase').innerHTML=`<div class="row kepala"><h2>Etalase UMKM</h2><span class="row"><b id="d-jml" role="status"></b><button id="d-reset" hidden></button><button class="ke-form pri" id="d-form">Pasang iklan</button></span></div>
+ <div class="field cari-iklan"><input id="d-cari" type="search" aria-label="Cari iklan" placeholder="Cari judul iklan, nama toko, atau produk" autocomplete="off"><button class="x" id="d-cari-x" aria-label="Hapus kata kunci">✕</button></div>
  <div class="saringan"><div><label for="d-urut">Urutkan</label><select id="d-urut"><option value="">Nama A–Z</option><option value="1" ${urutTurun?'selected':''}>Nama Z–A</option></select></div><div><label for="d-kat">Kategori</label><select id="d-kat"></select></div><div><label for="d-tra">Trayek menuju lokasi</label><select id="d-tra"></select></div><div><label for="d-lok">Kota / kabupaten</label><select id="d-lok"></select></div><div><label for="d-kec">Kecamatan</label><select id="d-kec"></select></div></div>
  <div id="d-iklan"></div><div class="halaman"><button id="d-prev">‹ Sebelumnya</button><span id="d-hal" role="status"></span><button id="d-next">Berikutnya ›</button></div>`;
  const ubah=f=>e=>{f(e.target.value);hal=0;gambarIklan()},pindah=n=>()=>{hal+=n;isiDaftar();if(innerWidth<960)$('#etalase').scrollIntoView()};
@@ -950,7 +994,7 @@ function halamanIklan(){
  petaForm.invalidateSize();
 }
 // jumlah pengunjung: satu perangkat dihitung sekali per hari; hanya angka yang dikirim, tanpa data pribadi
-function tampilTamu(k){if(!k||!(k.kunjungan>0))return;const n=x=>(+x||0).toLocaleString('id-ID'),e=$('#tamu');e.hidden=false;e.textContent=`👥 ${n(k.pengunjung)} pengunjung · ${n(k.hariIni)} hari ini · ${n(k.kunjungan)} kunjungan`}
+function tampilTamu(k){if(!k||!(k.kunjungan>0))return;const n=x=>(+x||0).toLocaleString('id-ID'),e=$('#tamu');e.hidden=false;e.textContent=`${n(k.pengunjung)} pengunjung · ${n(k.hariIni)} hari ini · ${n(k.kunjungan)} kunjungan`}
 let tamuBaru=false;
 async function catatKunjungan(){if(!KONTAK.server||!(location.hostname.endsWith('.github.io')||location.search.includes('uji-kunjungan')))return;
  try{if(sessionStorage.getItem('intermoda-sesi'))return;const lama=localStorage.getItem('intermoda-kunjung'),kini=hariWIB();sessionStorage.setItem('intermoda-sesi','1');localStorage.setItem('intermoda-kunjung',kini);
@@ -962,10 +1006,10 @@ const isi=(id,label,maks)=>`<label for="${id}">${label}</label><input id="${id}"
 function setForm(rute,stops,kunci=''){const box=$('#isian');
  if(rute===isianRute)return;isianRute=rute;if(rute)ruteTerakhir=rute;
  if(!rute){box.innerHTML='';return}
- box.innerHTML='<p class="row actions"><button id="ke-iklan">📣 Lihat atau pasang iklan di rute ini</button></p>';
+ box.innerHTML='<p class="row actions"><button id="ke-iklan">Lihat atau pasang iklan di rute ini</button></p>';
  $('#ke-iklan').onclick=()=>{fq=fk=fl=fc='';ft=kunci;bukaPanel('iklan');gambarIklan();
   titikRute.clearLayers();const h=[...new Set(stops)];
-  h.forEach(i=>L.circleMarker([P[i][1],P[i][2]],{radius:6,color:'#9b1c1c',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(name(i)).on('click',e=>{L.DomEvent.stopPropagation(e);pilihTitik([P[i][1],P[i][2]],labelOf.get(i))}).addTo(titikRute));
+  h.forEach(i=>L.circleMarker([P[i][1],P[i][2]],{radius:6,color:'#0a4b8c',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(name(i)).on('click',e=>{L.DomEvent.stopPropagation(e);pilihTitik([P[i][1],P[i][2]],labelOf.get(i))}).addTo(titikRute));
   petaForm.fitBounds(L.latLngBounds(h.map(i=>[P[i][1],P[i][2]])),{padding:[20,20],maxZoom:16});formIklan.scrollIntoView({behavior:'smooth',block:'nearest'})}}
 // slot kosong diketuk = langsung ke formulir, lokasinya sudah terisi halte itu
 function pasangDi(i){bukaPanel('iklan',true);if(i!==undefined)pilihTitik([P[i][1],P[i][2]],labelOf.get(i));setTimeout(()=>formIklan.scrollIntoView(),60)}
@@ -974,8 +1018,8 @@ function pilihTitik(pos,halte=''){titik=pos;$('#i-halte').value=halte;info('i-ha
  petaForm.setView(pos,Math.max(petaForm.getZoom(),15));$('#i-pos').textContent=`✅ Titik ditandai, dekat ${P[halteTerdekat(...pos)][0]}`}
 function buatForm(){
  formIklan=document.createElement('div');formIklan.className='card isian';$('#panel').appendChild(formIklan);
- formIklan.innerHTML=`<h2>📣 Pasang iklan</h2><p class="mute">${KONTAK.server?'Pemasangan iklan gratis. Iklan langsung tayang untuk semua pemain hingga 30 hari sejak dikirim. Nama usaha, alamat, dan kontak Anda akan terlihat oleh publik.':'⚠️ Server iklan belum dipasang pemilik game: iklan langsung tayang, tetapi <b>hanya terlihat di perangkat ini</b>.'}</p>
-  ${isi('i-usaha','Nama usaha',60)}${isi('i-promo','Produk / promo',100)}${isi('i-alamat','Alamat toko (tempat tukar voucher)',150)}${isi('i-kontak','Kontak (tampil publik)',60)}
+ formIklan.innerHTML=`<h2>Pasang iklan</h2><p class="mute">${KONTAK.server?'Pemasangan iklan gratis. Iklan langsung tayang untuk semua pemain hingga 30 hari sejak dikirim. Nama usaha, alamat, dan nomor WhatsApp Anda akan terlihat oleh publik.':'⚠️ Server iklan belum dipasang pemilik game: iklan langsung tayang, tetapi <b>hanya terlihat di perangkat ini</b>.'}</p>
+  ${isi('i-usaha','Nama usaha',60)}${isi('i-promo','Produk / promo',100)}${isi('i-alamat','Alamat toko (tempat tukar voucher)',150)}<label for="i-wa">Nomor WhatsApp (tampil publik, pembeli bisa langsung chat)</label><input id="i-wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="mis. 0812 3456 7890">${isi('i-kontak','Kontak lain, mis. Instagram atau telepon (boleh kosong bila WhatsApp diisi)',35)}
   <label for="i-kat">Kategori</label><select id="i-kat"><option value="">Pilih kategori</option>${KATEGORI.map(k=>`<option>${esc(k)}</option>`).join('')}</select>
   <label for="i-hari">Hari & jam buka (boleh kosong)</label><select id="i-hari"><option value="">Tidak diisi</option>${Object.keys(HARI_BUKA).map(h=>`<option>${h}</option>`).join('')}</select>
   <div class="jamrow" id="i-jam-buka" hidden><input type="time" id="i-buka" value="08:00" aria-label="Jam buka"> sampai <input type="time" id="i-tutup" value="21:00" aria-label="Jam tutup"></div>
@@ -995,9 +1039,9 @@ function buatForm(){
   ${field('i-halte','Lokasi toko: ketik halte terdekat, atau ketuk titiknya di peta')}
   <div id="i-map"></div><p class="mute" id="i-pos"></p>
   <label class="setuju"><input type="checkbox" id="i-setuju"> <span>Saya telah membaca dan menyetujui Syarat dan Ketentuan, serta bertanggung jawab penuh atas isi iklan ini.</span></label>
-  <p class="row"><button type="button" id="i-syarat">📄 Baca Syarat dan Ketentuan</button></p><dialog id="d-syarat" class="lembar" aria-label="Syarat dan Ketentuan"><div class="gulir">${BAB.syarat[1]()}</div><p class="row"><button type="button" class="pri" id="i-tutup-syarat">Tutup</button></p></dialog>
+  <p class="row"><button type="button" id="i-syarat">Baca Syarat dan Ketentuan</button></p><dialog id="d-syarat" class="lembar" aria-label="Syarat dan Ketentuan"><div class="gulir">${BAB.syarat[1]()}</div><p class="row"><button type="button" class="pri" id="i-tutup-syarat">Tutup</button></p></dialog>
   <p class="row actions"><button class="pri" id="i-kirim">${KONTAK.server?'Kirim iklan':'Tayangkan iklan'}</button></p><div class="hasil" id="h-iklan" role="status"></div>`;
- petaForm=L.map('i-map',{scrollWheelZoom:false,zoomSnap:.1}).setView([-6.21,106.84],11);titikRute=L.layerGroup().addTo(petaForm);
+ petaForm=L.map('i-map',{scrollWheelZoom:false,zoomSnap:.1,bounceAtZoomLimits:false}).setView([-6.21,106.84],11);titikRute=L.layerGroup().addTo(petaForm);
  batasiPeta(petaForm);
  petaForm.on('click',e=>pilihTitik([e.latlng.lat,e.latlng.lng]));
  const lepas=()=>{titik=null;pinForm?.remove();$('#i-pos').textContent=''};
@@ -1018,7 +1062,9 @@ function buatForm(){
  $('#i-syarat').onclick=()=>$('#d-syarat').showModal();$('#i-tutup-syarat').onclick=()=>$('#d-syarat').close();
  $('#i-kirim').onclick=async e=>{const v=id=>$('#'+id).value.trim(),h=$('#h-iklan'),gagal=t=>h.innerHTML=`<p class="no">${esc(t)}</p>`,btn=e.target;
   const pos=titik;
-  if(!(v('i-usaha')&&v('i-promo')&&v('i-alamat')&&v('i-kontak')))return gagal('Lengkapi nama usaha, promo, alamat, dan kontak.');
+  if(!(v('i-usaha')&&v('i-promo')&&v('i-alamat')))return gagal('Lengkapi nama usaha, promo, dan alamat.');
+  const wa=nomorWA(v('i-wa'));if(v('i-wa')&&!wa)return gagal('Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.');
+  if(!wa&&!v('i-kontak'))return gagal('Isi nomor WhatsApp atau kontak lain.');
   if(!v('i-kat'))return gagal('Pilih kategori iklan.');
   const shopee=v('i-shopee')&&(/^https?:\/\//i.test(v('i-shopee'))?v('i-shopee').replace(/^http:/i,'https:'):'https://'+v('i-shopee'));
   if(shopee&&!SHOPEE.test(shopee))return gagal('Link harus dari Shopee, misalnya https://shopee.co.id/namatoko atau https://id.shp.ee/…');
@@ -1027,7 +1073,7 @@ function buatForm(){
   if(!pos)return gagal('Tentukan lokasi toko: pilih halte dari saran, atau ketuk titiknya di peta.');
   if(!$('#i-setuju').checked)return gagal('Mohon baca dan setujui Syarat dan Ketentuan terlebih dahulu.');
   const acak=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
-  const iklan={id:acak(),nama:v('i-usaha'),promo:v('i-promo'),alamat:v('i-alamat'),kontak:v('i-kontak'),jam:+v('i-jam'),lat:pos[0],lon:pos[1],ikon:v('i-ikon'),kategori:v('i-kat'),shopee,buka:v('i-hari')&&`${v('i-hari')} ${v('i-buka').replace(':','.')}–${v('i-tutup').replace(':','.')}`,menu:v('i-menu'),info:v('i-info'),gambar:gambarIsi},token=acak();
+  const iklan={id:acak(),nama:v('i-usaha'),promo:v('i-promo'),alamat:v('i-alamat'),kontak:[wa&&'WhatsApp +'+wa,v('i-kontak')].filter(Boolean).join(', '),jam:+v('i-jam'),lat:pos[0],lon:pos[1],ikon:v('i-ikon'),kategori:v('i-kat'),shopee,buka:v('i-hari')&&`${v('i-hari')} ${v('i-buka').replace(':','.')}–${v('i-tutup').replace(':','.')}`,menu:v('i-menu'),info:v('i-info'),gambar:gambarIsi},token=acak();
   if(!rapikan(iklan))return gagal('Titik di luar wilayah Jabodetabek.');
   btn.disabled=true;
   if(KONTAK.server){try{const j=await kirimServer({jenis:'iklan',iklan,token});if(!j.ok){btn.disabled=false;return gagal(j.pesan||'Iklan ditolak server.')}}
@@ -1037,11 +1083,11 @@ function buatForm(){
   simpan('angkot-iklan',iklanSaya);gambarIklan();
   h.innerHTML=`<p class="ok">✅ ${KONTAK.server?'Iklan berhasil dikirim dan telah tayang untuk semua pemain.':'Iklan tayang di perangkat ini.'}</p>`;
   bukaIklan(rapikan(iklan));
-  ['i-usaha','i-promo','i-alamat','i-kontak','i-kat','i-hari','i-menu','i-info','i-shopee','i-gambar','i-alamat-gambar','i-halte'].forEach(id=>$('#'+id).value='');$('#i-jam-buka').hidden=true;tempelan=null;olah();lepas();info('i-halte');$('#i-setuju').checked=false;btn.disabled=false};
+  ['i-usaha','i-promo','i-alamat','i-wa','i-kontak','i-kat','i-hari','i-menu','i-info','i-shopee','i-gambar','i-alamat-gambar','i-halte'].forEach(id=>$('#'+id).value='');$('#i-jam-buka').hidden=true;tempelan=null;olah();lepas();info('i-halte');$('#i-setuju').checked=false;btn.disabled=false};
 }
 function masukan(){
  const rute=[...uniqRoutes].map(([k,l])=>`${labelRute([l])} · ${l.n}`);
- $('#panel').innerHTML=`<div class="card isian"><h2>💬 Masukan & komentar</h2><p class="mute">Masukan hanya dibaca pengelola game, tidak ditampilkan ke pemain lain.</p>
+ $('#panel').innerHTML=`<div class="card isian"><h2>Masukan & komentar</h2><p class="mute">Masukan hanya dibaca pengelola game, tidak ditampilkan ke pemain lain.</p>
  <label for="f-nilai">Penilaian</label><select id="f-nilai"><option value="">Pilih</option>${['5 · Sangat membantu','4 · Membantu','3 · Cukup','2 · Membingungkan','1 · Datanya salah'].map(v=>`<option>${v}</option>`).join('')}</select>
  <label for="f-rute">Rute yang dikomentari (boleh kosong)</label><select id="f-rute"><option value="">Umum</option>${ruteTerakhir?`<option selected>${esc(ruteTerakhir)}</option>`:''}${rute.map(r=>`<option>${esc(r)}</option>`).join('')}</select>
  <label for="f-pesan">Masukan (halte salah, tarif beda, usulan)</label><textarea id="f-pesan" rows="5" maxlength="600"></textarea>
@@ -1085,7 +1131,7 @@ function showTrip(a,b,legs,step){
  const pin=(i,t)=>L.circleMarker([P[i][1],P[i][2]],{radius:4,color:'#111',fillColor:'#111',fillOpacity:1}).bindTooltip(t,{permanent:true,direction:'top'}).addTo(overlay);
  legs.forEach((l,n)=>{if(step===undefined||n===step){const g=legPath(l);L.marker(g[step===undefined?Math.floor(g.length/2):0],{icon:busIcon(l.m,g.at(-1)[1]<g[0][1]),interactive:false,opacity:step===undefined?1:0}).addTo(overlay)}});
  legs.forEach((l,n)=>{if(step===undefined||n===step){const g=legPath(l);for(const f of l.km>4?[.2,.8]:[.75])panahDi(g,f,MODE[l.m][1])}});
- pin(a,'Asal');pin(b,'🚩 Tujuan');areaLabels(legs.flatMap(l=>l.stops));
+ pin(a,'Asal');pin(b,'Tujuan');areaLabels(legs.flatMap(l=>l.stops));
  fit(step===undefined?[...legs.flatMap(legPath),[P[a][1],P[a][2]],[P[b][1],P[b][2]]]:legPath(legs[step]));
  $('#ket').textContent=legs.map(l=>`${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':l.r}`).join(' → ')+' · garis putus-putus = jalan kaki · melewati '+areas(legs).join(' → ');
 }
@@ -1108,4 +1154,5 @@ mapReady=true;
 $('#ke-etalase').onclick=()=>bukaPanel('iklan');
 pinLayer=L.layerGroup().addTo(map);gambarIklan();muatIklan();
 render();tinjauIklan();kurasiEmail();addEventListener('hashchange',kurasiEmail);catatKunjungan();
+$('#muat').classList.add('selesai');setTimeout(()=>$('#muat')?.remove(),350);
 </script></body></html>
