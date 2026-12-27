@@ -4,14 +4,17 @@ const S={};
 // tiruan aturan Sheet: awalan ' = teks; teks mirip angka/tanggal/rumus diubah
 const isi=v=>typeof v!=='string'?v:v[0]==="'"?v.slice(1):/^=/.test(v)?'#RUMUS':/^\d+-\d+$/.test(v)?new Date(0):v!==''&&!isNaN(v)?Number(v):v;
 const lembar=n=>S[n]&&{appendRow:r=>S[n].push(r.map(isi)),setFrozenRows(){},getDataRange:()=>({getValues:()=>S[n].map(r=>[...r])}),
-  getRange:(b,k)=>({setValue:v=>{S[n][b-1][k-1]=v},insertCheckboxes(){}})};
-const c=vm.createContext({SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:lembar,insertSheet:n=>(S[n]=[],lembar(n))})},
+  getRange:(b,k)=>({setValue:v=>{S[n][b-1][k-1]=v},setDataValidation(){}})};
+const c=vm.createContext({SpreadsheetApp:{newDataValidation:()=>{const v={requireValueInList:()=>v,setAllowInvalid:()=>v,build:()=>v};return v},getActiveSpreadsheet:()=>({getSheetByName:lembar,insertSheet:n=>(S[n]=[],lembar(n))})},
   ContentService:{MimeType:{},createTextOutput:t=>({setMimeType:()=>t})},LockService:{getScriptLock:()=>({waitLock(){},releaseLock(){}})}});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'server.gs'),'utf8'),c);
 const get=()=>JSON.parse(c.doGet()).ads,post=d=>JSON.parse(c.doPost({postData:{contents:JSON.stringify(d)}}));
 const iklan={id:'12345678',nama:'Uji',promo:'10-12',alamat:'=1+1',kontak:'081234567890',jam:48,lat:-6.2,lon:106.8,ikon:'☕'};
 assert.deepStrictEqual(get(),[]);
 assert(post({jenis:'iklan',iklan,token:'0099'}).ok);
+const status=v=>{S.iklan[1][11]=v};
+assert.equal(S.iklan[1][11],'Menunggu');assert.deepStrictEqual(get(),[]);            // belum dikurasi = tidak tampil
+status('Tidak layak');assert.deepStrictEqual(get(),[]);status('Layak tayang');
 assert.deepStrictEqual(get(),[iklan]);                                             // kembali utuh, nol depan tetap, tanpa '
 assert(!post({jenis:'iklan',iklan,token:'x'}).ok);                                 // id ganda
 assert(!post({jenis:'iklan',iklan:{...iklan,id:'b',nama:'Slot gacor'},token:'x'}).ok);

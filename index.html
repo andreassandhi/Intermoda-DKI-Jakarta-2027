@@ -1154,7 +1154,8 @@ function rapikan(a){const lat=+a.lat,lon=+a.lon;if(!(lat>-6.9&&lat<-5.8&&lon>106
   jam:[24,48,72].includes(+a.jam)?+a.jam:24,lat,lon,i,ikon:IKON.includes(a.ikon)?a.ikon:IKON[0],warna:WARNA,daerah:[P[i][3]],rute:[],user:true}}
 function iklanPengguna(){const ada=new Set();return[...iklanServer,...iklanSaya].map(rapikan).filter(a=>a&&!ada.has(a.id)&&ada.add(a.id))}
 const kunciIklan=a=>a.user?'u:'+a.id:a.nama;
-const tandaIklan=a=>a.user?'<span class="tag">IKLAN PENGGUNA · belum diverifikasi</span>':'<span class="tag">IKLAN CONTOH</span>';
+const belumTayang=a=>KONTAK.server&&!iklanServer.some(x=>String(x.id)===a.id);
+const tandaIklan=a=>a.user?`<span class="tag">${belumTayang(a)?'IKLAN ANDA · belum tayang, menunggu kurasi':'IKLAN PENGGUNA'}</span>`:'<span class="tag">IKLAN CONTOH</span>';
 const kirimServer=data=>fetch(KONTAK.server,{method:'POST',body:JSON.stringify(data)}).then(r=>r.json());
 let pinLayer;
 function gambarIklan(){if(!pinLayer)return;pinLayer.clearLayers();
@@ -1176,13 +1177,13 @@ function setForm(rute,stops){const box=$('#isian');
  if(!rute){box.innerHTML='';return}
  const halte=[...new Set(stops)];
  box.innerHTML=`<p class="mute">Rute dipilih: <b>${esc(rute)}</b></p>
- <details><summary>📣 Pasang iklan di rute ini</summary><p class="mute">${KONTAK.server?'Iklan langsung tayang untuk semua pemain selama 30 hari, tanpa persetujuan admin. Nama, alamat, dan kontak Anda akan terlihat publik.':'⚠️ Server iklan belum dipasang pemilik game: iklan langsung tayang, tetapi <b>hanya terlihat di perangkat ini</b>.'}</p>
+ <details><summary>📣 Pasang iklan di rute ini</summary><p class="mute">${KONTAK.server?'Iklan diperiksa admin dulu. Bila layak, iklan tayang untuk semua pemain sampai 30 hari sejak dikirim. Nama, alamat, dan kontak Anda akan terlihat publik.':'⚠️ Server iklan belum dipasang pemilik game: iklan langsung tayang, tetapi <b>hanya terlihat di perangkat ini</b>.'}</p>
   ${isi('i-usaha','Nama usaha',60)}${isi('i-promo','Produk / promo',100)}${isi('i-alamat','Alamat toko (tempat tukar voucher)',150)}${isi('i-kontak','Kontak (tampil publik)',60)}
   <label for="i-ikon">Logo</label><select id="i-ikon">${IKON.map(x=>`<option>${x}</option>`).join('')}</select>
   <label for="i-jam">Lama voucher berlaku</label><select id="i-jam"><option value="24">24 jam</option><option value="48">48 jam</option><option value="72">72 jam</option></select>
   <label for="i-titik">Titik iklan (halte di rute ini)</label><select id="i-titik"><option value="">Pilih halte</option>${halte.map(i=>`<option value="${i}">${name(i)} · ${esc(P[i][3])}</option>`).join('')}</select>
   <p class="row"><button type="button" id="i-peta">📌 Atau tandai sendiri di peta</button> <span class="mute" id="i-pos"></span></p>
-  <p class="row actions"><button class="pri" id="i-kirim">Tayangkan iklan</button></p><div class="hasil" id="h-iklan"></div></details>`;
+  <p class="row actions"><button class="pri" id="i-kirim">${KONTAK.server?'Kirim iklan':'Tayangkan iklan'}</button></p><div class="hasil" id="h-iklan"></div></details>`;
  $('#i-titik').onchange=()=>{titik=null;$('#i-pos').textContent=''};
  $('#i-peta').onclick=()=>{$('#i-pos').textContent='Ketuk lokasi toko di peta…';$('#leaflet').scrollIntoView({behavior:'smooth',block:'nearest'});
   map.once('click',e=>{titik=[e.latlng.lat,e.latlng.lng];$('#i-titik').value='';$('#i-pos').textContent='✅ Titik ditandai';$('#i-pos').scrollIntoView({block:'center',behavior:'smooth'})})};
@@ -1197,7 +1198,7 @@ function setForm(rute,stops){const box=$('#isian');
   if(KONTAK.server){try{const j=await kirimServer({jenis:'iklan',iklan,token});if(!j.ok){btn.disabled=false;return gagal(j.pesan||'Iklan ditolak server.')}}
    catch(x){btn.disabled=false;return gagal('Gagal menghubungi server, coba lagi.')}}
   iklanSaya.push({...iklan,token});simpan('angkot-iklan',iklanSaya);gambarIklan();
-  h.innerHTML=`<p class="ok">✅ Iklan tayang ${KONTAK.server?'untuk semua pemain':'di perangkat ini'}.</p>`;
+  h.innerHTML=`<p class="ok">✅ ${KONTAK.server?'Iklan terkirim dan menunggu kurasi admin. Sementara ini hanya terlihat di perangkat Anda.':'Iklan tayang di perangkat ini.'}</p>`;
   map.setView(pos,16);pinLayer.eachLayer(m=>{if(m.iklanId===iklan.id)m.openPopup()});$('#leaflet').scrollIntoView({behavior:'smooth',block:'nearest'});
   ['i-usaha','i-promo','i-alamat','i-kontak'].forEach(id=>$('#'+id).value='');btn.disabled=false};
 }
