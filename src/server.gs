@@ -13,8 +13,8 @@ function sheet(n){var ss=SpreadsheetApp.getActiveSpreadsheet(),s=ss.getSheetByNa
 function baris(n){return sheet(n).getDataRange().getValues().slice(1).map(function(r){
   var o={};KOLOM[n].forEach(function(k,i){o[k]=r[i]});return o})}
 function json(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
-// potong panjang & cegah isian dibaca sebagai rumus spreadsheet
-function teks(v,n){v=String(v==null?'':v).trim().slice(0,n);return /^[=+\-@]/.test(v)?"'"+v:v}
+// potong panjang & simpan sebagai teks murni: tanda ' mencegah rumus, nol depan nomor HP hilang, dan "10-12" jadi tanggal
+function teks(v,n){v=String(v==null?'':v).trim().slice(0,n);return v?"'"+v:v}
 
 // Jalankan SEKALI dari editor Apps Script: buat semua lembar + email ringkasan harian ke akun Anda
 function siapkan(){
