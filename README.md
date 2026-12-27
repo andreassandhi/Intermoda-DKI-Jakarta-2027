@@ -17,6 +17,11 @@ Buka `index.html` di browser. Daftar rute, nomor rute, dan titik henti per daera
 ## Peta
 Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT/LRT hanya menghubungkan titik stasiun (perkiraan).
 
+## Slot iklan UMKM
+Di akhir perjalanan ada 3 bendera sepanjang rute. Isinya diatur di `src/iklan.json` (`daerah` dan `rute` menentukan kapan muncul), lalu `python3 src/assemble.py`. Semua data saat ini **contoh fiktif**.
+
+Voucher hanya berupa status "aktif" dengan hitung mundur (`jam` di `iklan.json`, bawaan 24), disimpan di HP pemain, ditunjukkan ke kasir, dan divalidasi oleh pemasang iklan (tanpa server).
+
 ## Asumsi simulasi
 MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek menjadi Rp10.000; tarif jam pagi dan golongan gratis belum dihitung.
 

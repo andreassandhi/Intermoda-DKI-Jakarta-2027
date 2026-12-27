@@ -1,0 +1,9 @@
+[
+ {"nama":"Warung Nasi Uduk Bu Contoh","ikon":"🍛","warna":"#b45309","promo":"Paket nasi uduk + teh","daerah":["Jakarta Selatan"],"rute":[],"jam":24},
+ {"nama":"Kopi Halte Contoh","ikon":"☕","warna":"#6b4f3a","promo":"Es kopi susu","daerah":["Jakarta Pusat"],"rute":["1","M"],"jam":24},
+ {"nama":"Kue Cubit Contoh","ikon":"🧁","warna":"#be185d","promo":"Kue cubit isi 10","daerah":["Jakarta Barat"],"rute":["8"],"jam":24},
+ {"nama":"Batik Betawi Contoh","ikon":"👕","warna":"#7c3aed","promo":"Kemeja batik Betawi","daerah":["Jakarta Timur"],"rute":[],"jam":24},
+ {"nama":"Dodol Pesisir Contoh","ikon":"🍬","warna":"#0f766e","promo":"Dodol Betawi 250 g","daerah":["Jakarta Utara"],"rute":[],"jam":24},
+ {"nama":"Keripik Kereta Contoh","ikon":"🥨","warna":"#a16207","promo":"Keripik singkong","daerah":[],"rute":["M","S","13"],"jam":24},
+ {"nama":"Laundry Komuter Contoh","ikon":"🧺","warna":"#0369a1","promo":"Cuci setrika per kg","daerah":["Kota Tangerang","Tangerang Selatan","Kota Bekasi","Kota Depok"],"rute":[],"jam":24}
+]

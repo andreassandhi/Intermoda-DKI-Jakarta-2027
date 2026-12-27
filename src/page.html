@@ -20,6 +20,12 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .hero .veh{width:min(100%,300px);height:auto;margin:4px auto}
 .bus-icon{background:none;border:0;filter:drop-shadow(0 2px 3px #0007)}
 .filter .veh{width:34px;height:auto}
+.flag{background:none;border:0;font-size:30px;line-height:34px;cursor:pointer;filter:drop-shadow(0 2px 2px #0006)}
+.logo{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-size:20px;border:3px solid #fff;box-shadow:0 1px 4px #0006;flex:none}
+.ad{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:6px}.ad small{display:block;color:var(--mute)}
+.voucher{display:inline-block;margin-top:4px;border:2px dashed #127a3e;border-radius:8px;padding:4px 8px;background:#eefaf1;font-weight:700;color:#127a3e}
+.voucher.habis{border-color:#999;background:#f1f1f1;color:#777}
+.tag{font-size:10px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;color:var(--mute)}
 .area{background:#1f1b1a;color:#fff;border:0;font-size:11px;font-weight:600}.area:before{display:none}
 @media(min-width:960px){
  main{max-width:none;display:grid;grid-template-columns:minmax(380px,480px) 1fr;gap:12px;align-items:start}
@@ -68,6 +74,7 @@ ol{margin:6px 0;padding-left:20px}
 __ENGINE__
 prepare(__DATA__);
 const ROUTES=__ROUTES__;
+const ADS=__ADS__;
 const $=s=>document.querySelector(s),V=$('#view');
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -103,7 +110,7 @@ function home(){trip=null;if(mapReady)showNetwork();
  ${field('dari','Berangkat dari')}
  ${field('ke','Tujuan')}
  <p class="row"><button id="swap">⇅ Tukar asal & tujuan</button></p>
- <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no"></div></div>${banner()}<div id="res"></div>`;
+ <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no"></div></div>${banner()}<div id="res"></div>${myVouchers()}`;
  V.querySelector('.dates').onclick=e=>{const d=e.target.closest('button')?.dataset.d;if(!d)return;const a=$('#dari').value,b=$('#ke').value;date=d;home();$('#dari').value=a;$('#ke').value=b};
  suggest('dari');suggest('ke');
  $('#swap').onclick=()=>{const a=$('#dari').value;$('#dari').value=$('#ke').value;$('#ke').value=a};
@@ -178,6 +185,7 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  ${f.windows>1?'<p class="no">Perjalanan melewati 3 jam: tarif dihitung ulang.</p>':''}
  <p class="mute">Pembanding tarif lama tanpa integrasi: ${rp(old.net)} → ${diff>0?'sekarang lebih mahal '+rp(diff):diff<0?'sekarang lebih murah '+rp(-diff):'sama'}.</p>
  <button class="pri" id="again">Main lagi</button></div>`;
+ showAds(t);
  if($('#cb'))$('#cb').onclick=()=>{t.cb=true;saldo+=f.cashback;skor+=25;receipt()};
  $('#again').onclick=home;
 }
@@ -222,6 +230,46 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribu
 L.control.scale({imperial:false}).addTo(map);
 DATA.batas.forEach(w=>L.polyline(w,{color:'#8a817c',weight:1,dashArray:'4 4',interactive:false}).addTo(map));
 const overlay=L.layerGroup().addTo(map);
+const adLayer=L.layerGroup().addTo(map);
+// ===== SLOT IKLAN UMKM (capture the flag), hanya muncul di akhir perjalanan =====
+// Nilai terbaik: tebakan tarif benar DAN cashback (bila ada) sudah diklaim
+const diskon=t=>{const tepat=t.guess===t.o.fare.net,cb=!t.o.fare.cashback||t.cb;return tepat&&cb?20:tepat||(t.o.fare.cashback&&t.cb)?10:0};
+function adSlots(legs){
+ const codes=new Set(legs.map(l=>l.r)),stops=legs.flatMap(l=>l.stops),passed=areas(legs);
+ const hit=ADS.map(a=>({a,s:(a.rute.some(r=>codes.has(r))?2:0)+(a.daerah.some(d=>passed.includes(d))?1:0)})).filter(x=>x.s).sort((x,y)=>y.s-x.s).slice(0,3).map(x=>x.a);
+ while(hit.length<3)hit.push(null); // slot kosong = bisa dipasang pengiklan
+ return hit.map((a,n)=>({a,i:stops[Math.min(stops.length-1,Math.round((n+1)*(stops.length-1)/3))],open:false}));
+}
+const logo=a=>a?`<span class="logo" style="background:${esc(a.warna)}">${esc(a.ikon)}</span>`:'<span class="logo" style="background:#e7e0da">➕</span>';
+const adText=(a,d)=>a?`<b>${esc(a.nama)}</b> <span class="tag">IKLAN CONTOH</span><br>${esc(a.promo)}<br>${vouchers[a.nama]&&(d||aktif(vouchers[a.nama]))?vBox(vouchers[a.nama]):'<small>Tebak tarif dengan benar untuk membuka diskon</small>'}`:'<b>Slot iklan tersedia</b><br><small>Ruang untuk UMKM di rute ini</small>';
+// voucher = status + masa berlaku, disimpan di HP pemain; ditunjukkan ke kasir, tanpa server
+let vouchers={};
+try{vouchers=JSON.parse(localStorage.getItem('angkot-voucher'))||{}}catch(e){}
+const aktif=v=>v&&v.sampai>Date.now();
+const sisa=v=>{const s=Math.max(0,Math.ceil((v.sampai-Date.now())/1000));return[s/3600,s/60%60,s%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')};
+const jamID=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const vText=v=>aktif(v)?`✅ AKTIF · diskon ${v.d}% · sisa <span data-sampai="${v.sampai}">${sisa(v)}</span><br><small>Berlaku sampai ${jamID(v.sampai)}. Tunjukkan layar ini ke kasir; divalidasi oleh pemasang iklan.</small>`:'⌛ KEDALUWARSA';
+const vBox=v=>`<span class="voucher ${aktif(v)?'':'habis'}">${vText(v)}</span>`;
+function terbitkan(a,d){if(!a||!d)return;const v=vouchers[a.nama];
+ if(aktif(v))v.d=Math.max(v.d,d);else vouchers[a.nama]={d,sampai:Date.now()+(a.jam||24)*36e5};
+ try{localStorage.setItem('angkot-voucher',JSON.stringify(vouchers))}catch(e){}}
+setInterval(()=>document.querySelectorAll('[data-sampai]').forEach(el=>{const v={sampai:+el.dataset.sampai};
+ if(aktif(v))el.textContent=sisa(v);else{const box=el.closest('.voucher');box.classList.add('habis');box.textContent='⌛ KEDALUWARSA'}}),1000);
+function myVouchers(){const list=ADS.filter(a=>aktif(vouchers[a.nama]));
+ return list.length?`<div class="card"><h3>🎟️ Voucher aktif saya</h3>${list.map(a=>`<div class="ad">${logo(a)}<span><b>${esc(a.nama)}</b> <span class="tag">IKLAN CONTOH</span><br>${esc(a.promo)}<br>${vBox(vouchers[a.nama])}</span></div>`).join('')}</div>`:''}
+function showAds(t){
+ t.flags??=adSlots(t.o.legs);adLayer.clearLayers();
+ const d=diskon(t),card=document.createElement('div');card.className='card';V.appendChild(card);
+ const markers=t.flags.map((f,n)=>{
+  const icon=()=>L.divIcon({className:'flag',html:f.open?logo(f.a):'🚩',iconSize:[34,34],iconAnchor:f.open?[17,40]:[6,34],popupAnchor:[8,-34]});
+  const m=L.marker([P[f.i][1],P[f.i][2]],{icon:icon(),zIndexOffset:2000,title:'Bendera UMKM '+(n+1)}).addTo(adLayer).bindPopup(()=>adText(f.a,d)+`<br><small>Dekat ${name(f.i)}</small>`);
+  m.on('click',()=>{f.open=true;terbitkan(f.a,d);m.setIcon(icon());draw()});return m});
+ function draw(){const got=t.flags.filter(f=>f.open).length;
+  card.innerHTML=`<h3>🚩 Tangkap bendera UMKM (${got}/${t.flags.length})</h3><div class="mute">Ketuk bendera di peta atau di bawah ini. Diskonmu: <b>${d}%</b> (20% = tebakan tepat & cashback diklaim).</div>`+
+   t.flags.map((f,n)=>`<button class="ad" data-n="${n}">${f.open?logo(f.a):'<span class="logo" style="background:#fff">🚩</span>'}<span>${f.open?adText(f.a,d):`<b>Bendera ${n+1}</b><small>Dekat ${name(f.i)} · ketuk untuk membuka</small>`}</span></button>`).join('')}
+ card.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;markers[n].fire('click');map.panTo(markers[n].getLatLng());markers[n].openPopup()};
+ draw();
+}
 let mapReady=false;
 const on={brt:true,mrt:true,lrt:true,nonbrt:false,mikro:false,tjd:false};
 const ORDER=['mikro','nonbrt','tjd','brt','lrt','mrt'];
@@ -238,13 +286,13 @@ function stopMarker(i,m,r){
  c.bindPopup(box).bindTooltip(name(i));
 }
 function showNetwork(){
- document.body.classList.remove('trip');overlay.clearLayers();$('#rute').value='';
+ document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();$('#rute').value='';
  ORDER.filter(m=>on[m]).forEach(m=>DATA.lines.forEach((l,n)=>{if(l.m!==m)return;
   stroke(m,linePath(l),m==='mrt'||m==='lrt'?6:m==='brt'?3.5:2,m==='mikro'?.7:.85).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
  $('#ket').textContent='Ketuk garis untuk menyorot satu rute. Cubit atau pakai tombol +/− untuk zoom.';
 }
 function showRoute(key){
- document.body.classList.remove('trip');
+ document.body.classList.remove('trip');adLayer.clearLayers();
  const[m,r]=key.split('|'),ls=DATA.lines.filter(l=>l.m===m&&l.r===r);overlay.clearLayers();$('#rute').value=key;
  ls.forEach(l=>stroke(m,linePath(l),5,.95));
  areaLabels(ls[0].s);
@@ -257,7 +305,7 @@ function showRoute(key){
 function areaLabels(stops){for(const r of areas([{stops}])){const s=stops.filter(i=>P[i][3]===r),m=s[s.length>>1];
  L.tooltip({permanent:true,direction:'right',offset:[8,0],className:'area'}).setLatLng([P[m][1],P[m][2]]).setContent(r).addTo(overlay)}}
 function showTrip(a,b,legs,step){
- document.body.classList.add('trip');overlay.clearLayers();$('#rute').value='';
+ document.body.classList.add('trip');adLayer.clearLayers();overlay.clearLayers();$('#rute').value='';
  const walk=(x,y)=>{if(x!==y)L.polyline([[P[x][1],P[x][2]],[P[y][1],P[y][2]]],{color:'#333',weight:3,dashArray:'2 7'}).addTo(overlay)};
  walk(a,legs[0].stops[0]);walk(legs.at(-1).stops.at(-1),b);
  legs.forEach((l,n)=>{if(n)walk(legs[n-1].stops.at(-1),l.stops[0]);stroke(l.m,legPath(l),6,step===undefined||n===step?1:.35).bindTooltip(`${MODE[l.m][0]} ${esc(l.r)}`,{sticky:true})});
