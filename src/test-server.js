@@ -38,14 +38,19 @@ assert(!post({jenis:'hapus',id:iklan.id,token:'99'}).ok);assert.equal(get().leng
 assert(post({jenis:'hapus',id:iklan.id,token:'0099'}).ok);assert.equal(get().length,0);
 const msk=()=>JSON.parse(c.doGet({parameter:{masukan:'1'}})).masukan;
 S.masukan||=[['waktu','rute','nilai','pesan','nama','status','id','balas','suka','tidak']];S.masukan.push([new Date(),'UJI','5','lama']);assert.deepEqual(msk(),[]);   // masukan lama tetap privat
-{const j=post({jenis:'masukan',rute:'1',nilai:'5 · Sangat membantu',pesan:'=bagus, hubungi 0812-3456-7890 atau a@b.co',nama:'Budi'});assert(j.ok);const[m]=msk();assert.deepEqual(j.masukan,[m]);assert.equal(m.nilai,5);assert.equal(m.nama,'Budi');assert.equal(m.pesan,'=bagus, hubungi [nomor disamarkan] atau [email disamarkan]');
- const b=x=>post({jenis:'masukan',pesan:'setuju',nama:'Ani',nilai:'5 · x',balas:x});assert(b(m.id).ok);let t=msk();assert.equal(t.length,1);assert.deepEqual(t[0].balasan.map(x=>[x.nama,x.pesan,x.nilai]),[['Ani','setuju',0]]);
- assert(!b('tidakada').ok);assert(!b(t[0].balasan[0].id).ok);assert(!post({jenis:'masukan',balas:m.id}).ok);          // balasan hanya satu tingkat dan wajib berisi
+const K=x=>x.repeat(32),daftar=(nama,kunci)=>post({jenis:'nama',nama,kunci});
+assert(daftar(' Budi ',K('a')).ok);assert.equal(S.nama[1][1],'Budi');assert.notEqual(S.nama[1][2],K('a'));assert(daftar('Ani',K('b')).ok);                      // kunci asli tidak disimpan
+for(const n of['Budi','budi','B u-d i','ＢＵＤＩ'])assert(daftar(n,K('c')).pesan.includes('sudah dipakai'),n);                                                        // satu nama satu pemain
+assert.equal(daftar('Lain',K('a')).nama,'Budi');for(const n of['x','Admin','a@b.co','081234567890','slot gacor','👍👍'])assert(!daftar(n,K('c')).ok,n);assert(!daftar('Cici','pendek').ok);assert.equal(S.nama.length,3);
+assert(post({jenis:'masukan',pesan:'halo',nama:'Budi'}).masuk);assert(post({jenis:'masukan',pesan:'halo',nama:'Budi',kunci:K('c')}).masuk);                    // tanpa masuk tidak bisa mengirim atau menyamar
+{const j=post({jenis:'masukan',kunci:K('a'),rute:'1',nilai:'5 · Sangat membantu',pesan:'=bagus, hubungi 0812-3456-7890 atau a@b.co',nama:'Palsu'});assert(j.ok);const[m]=msk();assert(post({jenis:'masukan',kunci:K('a'),pesan:'x',balas:m.id}).pesan.includes('sendiri'));assert.deepEqual(j.masukan,[m]);assert.equal(m.nilai,5);assert.equal(m.nama,'Budi');assert.equal(m.pesan,'=bagus, hubungi [nomor disamarkan] atau [email disamarkan]');
+ const b=x=>post({jenis:'masukan',kunci:K('b'),pesan:'setuju',nama:'Ani',nilai:'5 · x',balas:x});assert(b(m.id).ok);let t=msk();assert.equal(t.length,1);assert.deepEqual(t[0].balasan.map(x=>[x.nama,x.pesan,x.nilai]),[['Ani','setuju',0]]);
+ assert(!b('tidakada').ok);assert(!b(t[0].balasan[0].id).ok);assert(post({jenis:'masukan',kunci:K('b'),balas:m.id}).pesan.includes('Tulis'));          // balasan hanya satu tingkat dan wajib berisi
  const J=(nilai,lama)=>{const j=post({jenis:'jempol',id:m.id,nilai,lama});return[j.suka,j.tidak]};assert.deepEqual(J(1,0),[1,0]);assert.deepEqual(J(1,0),[2,0]);assert.deepEqual(J(-1,1),[1,1]);assert.deepEqual(J(0,-1),[1,0]);assert.deepEqual(J(0,-1),[1,0]);assert.equal(msk()[0].suka,1);
  assert(!post({jenis:'jempol',id:m.id,nilai:9}).ok);assert(!post({jenis:'jempol',id:'',nilai:1}).ok);
  const L=()=>post({jenis:'lapor',id:t[0].balasan[0].id});L();L();assert.equal(msk()[0].balasan.length,1);L();assert.equal(msk()[0].balasan.length,0);surat.push(surat.find(x=>x.j.includes('masukan baru')));
  const k=surat.at(-1).i.match(/#kurasi=(\w+)\.(\w+)\.(\w+)/).slice(1);assert.equal(k[0],'masukan');assert(!post({jenis:'kurasi',apa:k[0],id:k[1],kunci:'0'.repeat(32),putusan:'tolak'}).ok);
- assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'layak'}).status,'Layak tayang');assert.equal(msk().length,1);assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'tolak'}).status,'Sembunyi');assert.deepEqual(msk(),[]);assert(!post({jenis:'masukan',pesan:'slot gacor'}).ok)}
+ assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'layak'}).status,'Layak tayang');assert.equal(msk().length,1);assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'tolak'}).status,'Sembunyi');assert.deepEqual(msk(),[]);assert(post({jenis:'masukan',kunci:K('a'),pesan:'slot gacor'}).pesan.includes('terlarang'))}
 assert(!post({jenis:'masukan'}).ok);
 assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);
 // tautan afiliasi pengelola

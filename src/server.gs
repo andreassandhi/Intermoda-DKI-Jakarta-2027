@@ -7,6 +7,7 @@ var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam',
              masukan:['waktu','rute','nilai','pesan','nama','status','id','balas','suka','tidak'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
              referal:['link','produk','harga','toko','kategori','kota','gambar','status'],   // tautan afiliasi pengelola, diisi sendiri
              info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal'],
+             nama:['waktu','nama','kunci'],   // satu nama untuk satu pemain; kunci = sidik acak dari browser pemain. Hapus barisnya untuk melepas nama
              kunjungan:['tanggal','kunjungan','pengunjung','pengunjung_baru']};   // hanya jumlah, tanpa data pribadi
 var KOL_STATUS = KOLOM.iklan.indexOf('status')+1;
 var GAME = 'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/';
@@ -187,14 +188,29 @@ function publik(a,gambar,depan){
     return {id:String(a.id),nama:String(a.nama),promo:String(a.promo),alamat:String(a.alamat),kontak:String(a.kontak),jam:+a.jam,lat:+a.lat,lon:+a.lon,ikon:String(a.ikon),
       kategori:String(a.kategori||'Lainnya'),shopee:String(a.shopee||''),buka:String(a.buka||''),menu:String(a.menu||''),info:String(a.info||''),gambar:gambar,depan:depan};
 }
+// nama dianggap sama bila huruf dan angkanya sama: "Joni", "joni", dan "Jo-ni" satu nama
+function intiNama(v){return String(v).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
+var NAMA_KHUSUS=['admin','administrator','pengelola','moderator','pemain'];
+function namaDari(kunci){if(!/^[0-9a-f]{32}$/.test(String(kunci)))return '';var k=tandaKurasi('nama',String(kunci)),x=baris('nama').filter(function(x){return String(x.kunci)===k})[0];return x?String(x.nama):''}
 function doPost(e){
   var kunci=LockService.getScriptLock();kunci.waitLock(10000);
   try{
     var d=JSON.parse(e.postData.contents),now=new Date();
+    if(d.jenis==='nama'){   // masuk dengan nama, tanpa kata sandi
+      var nb=String(d.nama||'').trim().replace(/\s+/g,' ').slice(0,30),inti=intiNama(nb),punya=namaDari(d.kunci),semuaNama=baris('nama');
+      if(!/^[0-9a-f]{32}$/.test(String(d.kunci)))return json({ok:false,pesan:'Kunci tidak sah.'});
+      if(punya)return json({ok:true,nama:punya});
+      if(inti.length<2||/\d{8,}|@/.test(nb))return json({ok:false,pesan:'Nama tidak bisa dipakai. Isi minimal 2 huruf, tanpa nomor telepon atau email.'});
+      if(TERLARANG.test(nb)||NAMA_KHUSUS.indexOf(inti)>=0)return json({ok:false,pesan:'Nama ini tidak boleh dipakai. Coba nama lain.'});
+      if(semuaNama.some(function(x){return intiNama(x.nama)===inti}))return json({ok:false,pesan:'Nama ini sudah dipakai pemain lain. Coba nama lain.'});
+      if(semuaNama.filter(function(x){return now-new Date(x.waktu)<36e5}).length>=MAKS_PER_JAM*2)return json({ok:false,pesan:'Terlalu banyak pemain baru. Coba lagi nanti.'});
+      sheet('nama').appendRow([now,teks(nb,30),teks(tandaKurasi('nama',d.kunci),32)]);return json({ok:true,nama:nb})}
     if(d.jenis==='masukan'){
-      var ps=teks(d.pesan,600),nl=NILAI.test(d.nilai)?teks(d.nilai,40):'',nm=teks(d.nama,40),rt=teks(d.rute,200),mid=Utilities.getUuid().replace(/-/g,'').slice(0,12),induk=String(d.balas||''),ada=baris('masukan');
+      var pengirim=namaDari(d.kunci);if(!pengirim)return json({ok:false,masuk:true,pesan:'Masuk dengan nama dulu. Bila formulirnya belum muncul, muat ulang halaman ini.'});
+      var ps=teks(d.pesan,600),nl=NILAI.test(d.nilai)?teks(d.nilai,40):'',nm=teks(pengirim,40),rt=teks(d.rute,200),mid=Utilities.getUuid().replace(/-/g,'').slice(0,12),induk=String(d.balas||''),ada=baris('masukan');
       if(induk){nl=rt='';if(!ps)return json({ok:false,pesan:'Tulis balasannya dulu.'});
-        if(!ada.some(function(x){return String(x.id)===induk&&!x.balas&&masukanTampil(x)}))return json({ok:false,pesan:'Masukan yang dibalas sudah tidak ada.'})}
+        if(!ada.some(function(x){return String(x.id)===induk&&!x.balas&&masukanTampil(x)}))return json({ok:false,pesan:'Masukan yang dibalas sudah tidak ada.'});
+        if(ada.some(function(x){return String(x.id)===induk&&intiNama(x.nama)===intiNama(pengirim)}))return json({ok:false,pesan:'Masukan sendiri tidak bisa dibalas.'})}
       if(!ps&&!nl)return json({ok:false,pesan:'Masukan kosong.'});
       if(TERLARANG.test(ps+' '+nm))return json({ok:false,pesan:'Masukan mengandung kata terlarang.'});
       if(ada.filter(function(x){return now-new Date(x.waktu)<36e5}).length>=MAKS_PER_JAM*2)return json({ok:false,pesan:'Terlalu banyak masukan baru. Coba lagi nanti.'});
