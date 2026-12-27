@@ -1,7 +1,8 @@
 // Server gratis untuk iklan self-service & masukan: Google Apps Script yang menempel pada Google Sheet.
 // Pasang: Google Sheet baru > Ekstensi > Apps Script > tempel file ini > Deploy > New deployment > Web app
 //   Execute as: Me · Who has access: Anyone. Salin URL /exec ke "server" di src/kontak.json.
-// Iklan tayang tanpa persetujuan. Untuk menurunkan iklan: isi kolom "sembunyi" (apa saja) atau hapus barisnya.
+// Setelah ditempel, pilih fungsi "siapkan" lalu klik Run sekali.
+// Iklan tayang tanpa persetujuan. Untuk menurunkan iklan: centang kolom "sembunyi".
 var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','sembunyi'],
              masukan:['waktu','rute','nilai','pesan'], lapor:['waktu','id','nama']};
 var TAYANG_HARI = 30, MAKS_PER_JAM = 30;
@@ -14,6 +15,21 @@ function baris(n){return sheet(n).getDataRange().getValues().slice(1).map(functi
 function json(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON)}
 // potong panjang & cegah isian dibaca sebagai rumus spreadsheet
 function teks(v,n){v=String(v==null?'':v).trim().slice(0,n);return /^[=+\-@]/.test(v)?"'"+v:v}
+
+// Jalankan SEKALI dari editor Apps Script: buat semua lembar + email ringkasan harian ke akun Anda
+function siapkan(){
+  Object.keys(KOLOM).forEach(function(n){sheet(n).setFrozenRows(1)});
+  ScriptApp.getProjectTriggers().forEach(function(t){if(t.getHandlerFunction()==='ringkasanHarian')ScriptApp.deleteTrigger(t)});
+  ScriptApp.newTrigger('ringkasanHarian').timeBased().everyDays(1).atHour(7).create();
+}
+// email hanya dikirim bila ada iklan, laporan, atau masukan baru dalam 24 jam terakhir
+function ringkasanHarian(){
+  var batas=Date.now()-864e5,baru=function(n){return baris(n).filter(function(x){return new Date(x.waktu).getTime()>batas})};
+  var iklan=baru('iklan'),lapor=baru('lapor'),masukan=baru('masukan');
+  if(!(iklan.length+lapor.length+masukan.length))return;
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),'Kurasi game Intermoda: '+iklan.length+' iklan, '+lapor.length+' laporan, '+masukan.length+' masukan baru',
+    iklan.map(function(a){return '- '+a.nama+' | '+a.promo+' | '+a.alamat+' | '+a.kontak}).join('\n')+'\n\nBuka sheet: '+SpreadsheetApp.getActiveSpreadsheet().getUrl()+'\nUntuk menurunkan iklan, centang kolom "sembunyi".');
+}
 
 function doGet(){
   var batas=Date.now()-TAYANG_HARI*864e5;
@@ -30,7 +46,7 @@ function doPost(e){
     if(d.jenis==='lapor'){sheet('lapor').appendRow([now,teks(d.id,40),teks(d.nama,80)]);return json({ok:true})}
     if(d.jenis==='hapus'){
       var rows=baris('iklan');for(var i=0;i<rows.length;i++)if(String(rows[i].id)===String(d.id)&&String(rows[i].token)===String(d.token)){
-        sheet('iklan').getRange(i+2,KOLOM.iklan.length).setValue('dihapus pemasang');return json({ok:true})}
+        sheet('iklan').getRange(i+2,KOLOM.iklan.length).setValue(true);return json({ok:true})}
       return json({ok:false,pesan:'Iklan tidak ditemukan.'})}
     if(d.jenis==='iklan'){
       var a=d.iklan||{},nama=teks(a.nama,60),promo=teks(a.promo,100),alamat=teks(a.alamat,150),kontak=teks(a.kontak,60),lat=+a.lat,lon=+a.lon;
@@ -40,7 +56,8 @@ function doPost(e){
       var semua=baris('iklan');
       if(semua.filter(function(x){return now-new Date(x.waktu)<36e5}).length>=MAKS_PER_JAM)return json({ok:false,pesan:'Terlalu banyak iklan baru. Coba lagi nanti.'});
       if(semua.some(function(x){return String(x.id)===String(a.id)}))return json({ok:false,pesan:'Iklan ini sudah terkirim.'});
-      sheet('iklan').appendRow([now,teks(a.id,40),teks(d.token,40),nama,promo,alamat,kontak,[24,48,72].indexOf(+a.jam)>=0?+a.jam:24,lat,lon,teks(a.ikon,4),'']);
+      sheet('iklan').appendRow([now,teks(a.id,40),teks(d.token,40),nama,promo,alamat,kontak,[24,48,72].indexOf(+a.jam)>=0?+a.jam:24,lat,lon,teks(a.ikon,4),false]);
+      var kotak=sheet('iklan').getRange(semua.length+2,KOLOM.iklan.length);if(kotak.insertCheckboxes)kotak.insertCheckboxes();   // centang = turunkan iklan
       return json({ok:true})}
     return json({ok:false,pesan:'Permintaan tidak dikenal.'});
   }finally{kunci.releaseLock()}
