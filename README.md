@@ -1,1 +1,23 @@
-# naik-angkot-jakarta
+# Naik Angkot Jakarta 2027
+
+Game edukasi tarif integrasi angkutan umum Jakarta yang berlaku 2 Januari 2027. **Bukan aplikasi resmi Pemprov DKI.**
+
+Buka `index.html` di browser. Daftar rute, nomor rute, dan titik henti per daerah: `daftar-halte-transum-jakarta.xlsx`.
+
+## Data dan status verifikasi (27 Desember 2026)
+| Data | Sumber | Status |
+|---|---|---|
+| Halte dan jadwal bus | GTFS PT Transjakarta (CC BY 4.0), feed 30 Okt 2026, lewat olahan [fikrizki/tije-live-tracker](https://github.com/fikrizki/tije-live-tracker) | Kode rute dicocokkan ke situs resmi; 10C dan JAK110B belum ada. Urutan halte belum diverifikasi |
+| Nomor dan nama rute | [transjakarta.co.id/rute](https://transjakarta.co.id/rute) | Sesuai situs |
+| Stasiun LRT Jakarta | [lrtjakarta.co.id](https://www.lrtjakarta.co.id) | Nama dan urutan sesuai; koordinat, jarak, waktu perkiraan |
+| Stasiun MRT Jakarta | Disusun manual | **Belum diverifikasi** |
+| Daerah halte | Batas wilayah © kontributor OpenStreetMap (ODbL) | Dihitung dari koordinat |
+| Tarif baru | Infografik haijakarta.id dan pemberitaan | Teks Pergub 31/2026 belum diperiksa |
+
+## Asumsi simulasi
+MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek menjadi Rp10.000; tarif jam pagi dan golongan gratis belum dihitung.
+
+## Pengembangan
+- Ubah tampilan (`src/page.html`) atau aturan tarif (`src/engine.js`), lalu `python3 src/assemble.py`.
+- Tes tarif dan rute: `node src/test.js`.
+- `extract.py`, `build.py`, `region.py`, `official.py` mencatat cara data dibuat. Skrip ini butuh unduhan mentah yang tidak disertakan dan path-nya perlu disesuaikan.
