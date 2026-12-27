@@ -1,17 +1,18 @@
 // Uji server.gs dengan tiruan Google Sheet (tanpa jaringan): node src/test-server.js
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
-const S={},prop={},rss={};
+const S={},prop={},rss={},surat=[];
 // tiruan aturan Sheet: awalan ' = teks; teks mirip angka/tanggal/rumus diubah
 const isi=v=>typeof v!=='string'?v:v[0]==="'"?v.slice(1):/^=HYPERLINK\("[^"]+"\)$/.test(v)?v.slice(12,-2):/^=/.test(v)?'#RUMUS':/^\d+-\d+$/.test(v)?new Date(0):v!==''&&!isNaN(v)?Number(v):v;
 const lembar=n=>S[n]&&{deleteRow:i=>S[n].splice(i-1,1),appendRow:r=>S[n].push(r.map(isi)),setFrozenRows(){},getDataRange:()=>({getValues:()=>S[n].map(r=>[...r])}),
-  getRange:(b,k,t,l)=>({setValue:v=>{S[n][b-1][k-1]=v},setDataValidation(){},getValues:()=>S[n].slice(b-1,b-1+(t||1)).map(r=>Array.from({length:l||1},(_,i)=>r[k-1+i]??''))}),getLastRow:()=>S[n].length};
-const c=vm.createContext({SpreadsheetApp:{newDataValidation:()=>{const v={requireValueInList:()=>v,setAllowInvalid:()=>v,build:()=>v};return v},getActiveSpreadsheet:()=>({getSheetByName:lembar,insertSheet:n=>(S[n]=[],lembar(n))})},
+  getRange:(b,k,t,l)=>({setValue:v=>{S[n][b-1][k-1]=v},setValues:v=>v.forEach((r,i)=>r.forEach((x,j)=>{S[n][b-1+i][k-1+j]=isi(x)})),setDataValidation(){},getValues:()=>S[n].slice(b-1,b-1+(t||1)).map(r=>Array.from({length:l||1},(_,i)=>r[k-1+i]??''))}),getLastRow:()=>S[n].length};
+const c=vm.createContext({SpreadsheetApp:{newDataValidation:()=>{const v={requireValueInList:()=>v,setAllowInvalid:()=>v,build:()=>v};return v},getActiveSpreadsheet:()=>({getUrl:()=>'SHEET',getSheetByName:lembar,insertSheet:n=>(S[n]=[],lembar(n))})},
   ContentService:{MimeType:{},createTextOutput:t=>({setMimeType:()=>t})},LockService:{getScriptLock:()=>({waitLock(){},tryLock:()=>true,releaseLock(){}})},
-  Utilities:{getUuid:()=>'uuid'+Math.random().toString(36).slice(2,8)},PropertiesService:{getScriptProperties:()=>({getProperty:k=>prop[k],setProperty:(k,v)=>{prop[k]=v}})},
+  MailApp:{sendEmail:(k,j,i)=>surat.push({k,j,i})},Session:{getEffectiveUser:()=>({getEmail:()=>'pengelola'})},
+  Utilities:{computeHmacSha256Signature:(t,k)=>[...new Int8Array(require('crypto').createHmac('sha256',k).update(t).digest())],getUuid:()=>'uuid'+Math.random().toString(36).slice(2,8)},PropertiesService:{getScriptProperties:()=>({getProperty:k=>prop[k],setProperty:(k,v)=>{prop[k]=v}})},
   UrlFetchApp:{fetch:u=>{if(!(u in rss))throw Error('mati');return{getResponseCode:()=>200,getContentText:()=>rss[u]}}}});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'server.gs'),'utf8'),c);
 const get=()=>JSON.parse(c.doGet()).ads,gbr=id=>JSON.parse(c.doGet({parameter:{gambar:id}})).gambar,post=d=>JSON.parse(c.doPost({postData:{contents:JSON.stringify(d)}}));
-const iklan={id:'12345678',nama:'Uji',promo:'10-12',alamat:'=1+1',kontak:'081234567890',jam:48,lat:-6.2,lon:106.8,ikon:'☕',kategori:'Jasa',shopee:'https://shopee.co.id/toko?a=1'};
+const iklan={id:'12345678',nama:'Uji',promo:'10-12',alamat:'=1+1',kontak:'081234567890',jam:48,lat:-6.2,lon:106.8,ikon:'☕',kategori:'Jasa',shopee:'https://shopee.co.id/toko?a=1',buka:'Setiap hari 08.00–21.00',menu:'=Nasi uduk | 15000\nEs teh | 5000',info:'0812'};
 const foto='data:image/jpeg;base64,/9j/'+'A'.repeat(44973)+'+=/1'.replace('=','B')+'C'.repeat(60000);   // potongan sel ke-2 dimulai di tengah
 assert.deepStrictEqual(get(),[]);
 assert(post({jenis:'iklan',iklan:{...iklan,gambar:foto},token:'0099'}).ok);
@@ -30,7 +31,8 @@ assert(!post({jenis:'iklan',iklan:{...iklan,id:'dddddd',kontak:' '},token:'xxxx'
 const tolak=(ubah,pesan,token='xxxx')=>{const j=post({jenis:'iklan',iklan:{...iklan,id:'eeeeee',...ubah},token});assert(!j.ok&&j.pesan.includes(pesan),pesan)};
 tolak({shopee:'https://shopee.co.id.jahat.com/x'},'Shopee');tolak({shopee:'https://shopee.co.id@jahat.com'},'Shopee');tolak({shopee:'javascript:alert(1)'},'Shopee');
 tolak({gambar:'data:image/svg+xml;base64,AAAA'},'Gambar');tolak({gambar:'data:image/jpeg;base64,/9j/'+'A'.repeat(140000)},'Gambar');
-tolak({id:'a")&IMPORTXML("'},'Kode');tolak({},'Kode','x")');
+tolak({id:'a")&IMPORTXML("'},'Kode');tolak({},'Kode','x")');tolak({buka:'kapan saja'},'Jam buka');tolak({menu:'Chip poker'},'terlarang');
+{const k=f=>fs.readFileSync(path.join(__dirname,f),'utf8').match(/BUKA ?= ?(\/\^.+?\$\/);/)[1].replace(/[()]/g,'');assert.equal(k('page.html'),k('server.gs'))}   // pola jam buka sama
 {const h=fs.readFileSync(path.join(__dirname,'page.html'),'utf8'),k=t=>t.match(/KATEGORI ?= ?(\[[^\]]+\])/)[1];assert.equal(k(h),k(fs.readFileSync(path.join(__dirname,'server.gs'),'utf8')))}   // daftar kategori sama
 assert(!post({jenis:'hapus',id:iklan.id,token:'99'}).ok);assert.equal(get().length,1); // token salah
 assert(post({jenis:'hapus',id:iklan.id,token:'0099'}).ok);assert.equal(get().length,0);
@@ -56,5 +58,21 @@ assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);
  rss[D+'rss']='<rss></rss>';c.perbaruiInfo();assert.deepEqual(S.info.slice(1).map(x=>x[4]),[D+'d-1','https://contoh.id/a']);   // yang lewat dihapus dari Sheet
  const T=(s,t)=>c.sampaiTanggal(s,new Date(t),'acara');
  assert.equal(T('Kamis (31/12/2026)','2026-12-24T05:00:00Z'),'2026-12-31');assert.equal(T('acara 2 Januari','2026-12-24T05:00:00Z'),'2027-01-02');assert.equal(T('Minggu (27/12)','2026-12-27T05:00:00Z'),'2027-01-03');}
+// kiriman warga, email kurasi, laporan, dan penghitung
+{const wib=n=>new Date(Date.now()+n*864e5+7*36e5).toISOString().slice(0,10),info=()=>JSON.parse(c.doGet({parameter:{info:'1'}})).berita.filter(x=>x.kiriman),kode=s=>s.i.match(/#kurasi=(\w+)\.(\w+)\.([0-9a-f]{32})/).slice(1);
+ const x={jenis:'acara',judul:'Festival Buku Jakarta di Lapangan Banteng',sampai:wib(5),url:'https://news.detik.com/kiriman/1'},kirim=u=>post({jenis:'info',info:{...x,...u}});
+ let n=surat.length;assert.deepEqual(kirim({}),{ok:true,tayang:true});assert.equal(info().length,1);assert.equal(surat.length,n+1);
+ assert(!kirim({}).ok);assert(!kirim({url:'http://a.id/x'}).ok);assert(!kirim({url:'javascript:alert(1)'}).ok);assert(!kirim({url:'https://a.id/2',sampai:wib(-1)}).ok);assert(!kirim({url:'https://a.id/2',sampai:wib(200)}).ok);assert(!kirim({url:'https://a.id/2',jenis:'x'}).ok);assert(!kirim({url:'https://a.id/2',judul:'Slot gacor malam ini'}).ok);
+ assert.deepEqual(kirim({url:'https://detik.com.jahat.id/1'}),{ok:true,tayang:false});assert.deepEqual(kirim({url:'https://jahatdetik.com/1',judul:'=1+1 judul panjang'}),{ok:true,tayang:false});assert.equal(info().length,1);   // tidak dikenal: menunggu
+ const [apa,id,kunci]=kode(surat.at(-1));assert(!post({jenis:'kurasi',apa,id,kunci:'0'.repeat(32),putusan:'layak'}).ok);assert(!post({jenis:'kurasi',apa:'iklan',id,kunci}).ok);assert.equal(info().length,1);
+ assert.equal(post({jenis:'kurasi',apa,id,kunci}).status,'Menunggu');assert.equal(post({jenis:'kurasi',apa,id,kunci,putusan:'layak'}).status,'Tayang');assert.equal(info().length,2);assert.equal(post({jenis:'kurasi',apa,id,kunci,putusan:'tolak'}).status,'Sembunyi');assert.equal(info().length,1);
+ S.info.find(r=>r[8]==='kiriman')[3]=wib(-1);assert.equal(info().length,0);                       // lewat tanggal: hilang sendiri
+ n=surat.length;assert(post({jenis:'iklan',iklan:{...iklan,id:'surat1'},token:'abcd'}).ok);assert.equal(surat.length,n+1);assert(!surat.at(-1).i.includes("'"));const q=kode(surat.at(-1));assert.deepEqual(q.slice(0,2),['iklan','surat1']);
+ const L=()=>post({jenis:'lapor',id:'surat1',nama:'x'}),ada=()=>get().some(a=>a.id==='surat1');L();L();assert(ada());L();assert(!ada());                        // 3 laporan: turun sementara
+ assert.equal(post({jenis:'kurasi',apa:q[0],id:q[1],kunci:q[2],putusan:'layak'}).status,'Layak tayang');L();L();L();assert(ada());                 // sudah diperiksa: laporan tidak menurunkan
+ n=surat.length;c.ringkasanHarian();assert.equal(surat.length,n+1);
+ for(let i=0;i<60;i++)c.kabari('a','b','info','c');assert(surat.length<=40);
+ assert.deepEqual(JSON.parse(c.doGet()).kunjung,{kunjungan:0,pengunjung:0,hariIni:0});post({jenis:'kunjungan',baru:true,harian:true});post({jenis:'kunjungan'});S.kunjungan.splice(1,0,['2026-01-01',7,5,4]);
+ assert.deepEqual(post({jenis:'kunjungan',harian:true}).kunjung,{kunjungan:10,pengunjung:5,hariIni:2});assert.equal(S.kunjungan.length,3)}
 if(require.main===module)console.log('server OK');
-module.exports={S,get:p=>c.doGet({parameter:p}),post:t=>c.doPost({postData:{contents:t}})};   // untuk uji halaman secara lokal
+module.exports={S,surat,prop,get:p=>c.doGet({parameter:p}),post:t=>c.doPost({postData:{contents:t}})};   // untuk uji halaman secara lokal

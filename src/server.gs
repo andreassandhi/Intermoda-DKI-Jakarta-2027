@@ -3,16 +3,18 @@
 //   Execute as: Me · Who has access: Anyone. Salin URL /exec ke "server" di src/kontak.json.
 // Setelah ditempel, pilih fungsi "siapkan" lalu klik Run sekali.
 // Iklan baru langsung tampil dengan status "Tayang otomatis". Pilih "Tidak layak" di kolom "status" untuk menurunkannya.
-var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','status','kategori','shopee','pratinjau'],
+var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','status','kategori','shopee','pratinjau','buka','menu','info'],
              masukan:['waktu','rute','nilai','pesan'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
              referal:['link','produk','harga','toko','kategori','kota','gambar','status'],   // tautan afiliasi pengelola, diisi sendiri
-             info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal']};
+             info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal'],
+             kunjungan:['tanggal','kunjungan','pengunjung','pengunjung_baru']};   // hanya jumlah, tanpa data pribadi
 var KOL_STATUS = KOLOM.iklan.indexOf('status')+1;
 var GAME = 'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/';
 var KATEGORI = ['Makanan & Minuman','Fashion','Kecantikan & Kesehatan','Elektronik & Servis','Jasa','Oleh-oleh & Kerajinan','Rumah Tangga','Lainnya'];   // samakan dengan src/page.html
 var SHOPEE = /^https:\/\/([a-z0-9-]+\.)*(shopee\.co\.id|shope\.ee|shp\.ee)(\/[^\s"'<>\\]*)?$/i;
 var GAMBAR_SHOPEE = /^https:\/\/([a-z0-9-]+\.)*(susercontent\.com|shopee\.co\.id)\/file\/[\w.@-]+$/i;   // samakan dengan src/page.html
 var GAMBAR = /^data:image\/(jpeg;base64,\/9j\/|webp;base64,UklGR)[A-Za-z0-9+\/]+=*$/, SEL = 45000;   // satu sel Sheet maksimal 50.000 huruf, jadi gambar dibagi 3 sel
+var BUKA = /^(Setiap hari|Senin–Jumat|Senin–Sabtu|Sabtu–Minggu) ([01]\d|2[0-3])\.[0-5]\d–([01]\d|2[0-3])\.[0-5]\d$/;   // samakan dengan src/page.html
 var OTOMATIS='Tayang otomatis', MENUNGGU='Menunggu', LAYAK='Layak tayang', TOLAK='Tidak layak', DIHAPUS='Dihapus pemilik';
 var TAYANG_HARI = 30, MAKS_PER_JAM = 30;
 var TERLARANG = /(slot|gacor|judi|togel|casino|kasino|poker|maxwin|bokep|porn|pinjol|open\s*bo|narkoba)/i;
@@ -26,6 +28,48 @@ function json(o){return ContentService.createTextOutput(JSON.stringify(o)).setMi
 function teks(v,n){v=String(v==null?'':v).trim().slice(0,n);return v?"'"+v:v}
 
 // Jalankan SEKALI dari editor Apps Script: buat semua lembar + email ringkasan harian + pencarian berita tiap 6 jam
+// ===== EMAIL KURASI: dikirim saat ada kiriman baru, berisi tautan untuk membiarkan tayang atau menurunkan =====
+var MAKS_EMAIL = 30, LAPOR_TURUN = 3;   // email langsung per hari; sisanya masuk ringkasan pagi
+function rahasia(){var p=PropertiesService.getScriptProperties(),r=p.getProperty('rahasia');if(!r){r=Utilities.getUuid()+Utilities.getUuid();p.setProperty('rahasia',r)}return r}
+function tandaKurasi(jenis,id){return Utilities.computeHmacSha256Signature(jenis+'|'+id,rahasia()).map(function(x){return ('0'+(x&255).toString(16)).slice(-2)}).join('').slice(0,32)}
+function linkKurasi(jenis,id){return GAME+'#kurasi='+jenis+'.'+id+'.'+tandaKurasi(jenis,id)}
+function kabari(judul,isi,jenis,id){   // gagal kirim email tidak boleh menggagalkan kiriman pemain
+  try{var p=PropertiesService.getScriptProperties(),k='email-'+tgl(new Date()),d=String(p.getProperty('email')||'').split('|'),n=d[0]===k?+d[1]:0;if(n>=MAKS_EMAIL)return;
+    MailApp.sendEmail(Session.getEffectiveUser().getEmail(),'Game Intermoda: '+judul,isi+'\n\nPeriksa, biarkan tayang, atau turunkan:\n'+linkKurasi(jenis,id)+'\n\nTautan ini khusus pengelola. Jangan diteruskan.\nSheet: '+SpreadsheetApp.getActiveSpreadsheet().getUrl());
+    p.setProperty('email',k+'|'+(n+1))}catch(e){}}
+function kurasi(d){
+  var jenis=String(d.apa),id=String(d.id);if(['iklan','info'].indexOf(jenis)<0||String(d.kunci)!==tandaKurasi(jenis,id))return {ok:false,pesan:'Tautan kurasi tidak sah.'};
+  var r=baris(jenis),i=r.map(function(x){return String(x.id)}).indexOf(id);if(i<0)return {ok:false,pesan:'Kiriman ini sudah tidak ada (mungkin sudah lewat tanggalnya).'};
+  if(d.putusan){if(String(r[i].status)===DIHAPUS)return {ok:false,pesan:'Iklan ini sudah dihapus pemiliknya.'};
+    r[i].status=d.putusan==='layak'?(jenis==='iklan'?LAYAK:TAYANG):(jenis==='iklan'?TOLAK:SEMBUNYI);sheet(jenis).getRange(i+2,KOLOM[jenis].indexOf('status')+1).setValue(r[i].status)}
+  var x=r[i],baca=jenis==='iklan'?[['Nama',x.nama],['Promo',x.promo],['Kategori',x.kategori],['Alamat',x.alamat],['Kontak',x.kontak],['Shopee',x.shopee],['Jam buka',x.buka],['Produk',x.menu],['Info lain',x.info]]:[['Judul',x.judul],['Jenis',x.jenis],['Berlaku sampai',tglSel(x.sampai)],['Tautan',x.url]];
+  return {ok:true,status:String(x.status),isi:baca.map(function(y){return [y[0],String(y[1])]}),gambar:jenis==='iklan'?bacaGambar(id):''}}
+
+// ===== INFO & PROMO KIRIMAN WARGA =====
+// Tautan ke media dan situs resmi langsung tampil; tautan lain menunggu persetujuan lewat email.
+var TEPERCAYA = /(^|\.)(go\.id|detik\.com|cnnindonesia\.com|cnbcindonesia\.com|antaranews\.com|kompas\.com|kompas\.tv|tempo\.co|liputan6\.com|mediaindonesia\.com|medcom\.id|metrotvnews\.com|republika\.co\.id|beritasatu\.com|okezone\.com|sindonews\.com|tribunnews\.com|kumparan\.com|idntimes\.com|thejakartapost\.com|transjakarta\.co\.id|jakartamrt\.co\.id|lrtjakarta\.co\.id|kai\.id|ancol\.com|tamanmini\.com)$/i;
+var JENIS_KIRIM = ['acara','jalan','angkutan','belanja','wisata'], MAKS_INFO_JAM = 15, MAKS_INFO_HARI = 90;
+function kirimInfo(d){
+  var x=d.info||{},judul=String(x.judul||'').replace(/\s+/g,' ').trim(),url=String(x.url||'').trim(),m=url.match(/^https:\/\/([a-z0-9.-]+\.[a-z]{2,})(\/[^\s"'<>\\]*)?$/i),kini=tgl(new Date()),sampai=String(x.sampai||'');
+  if(JENIS_KIRIM.indexOf(x.jenis)<0)return {ok:false,pesan:'Pilih jenis info.'};
+  if(judul.length<10||judul.length>140)return {ok:false,pesan:'Judul 10 sampai 140 huruf.'};
+  if(!m||url.length>400)return {ok:false,pesan:'Tautan sumber harus diawali https:// dan tanpa spasi.'};
+  if(!/^20\d\d-\d\d-\d\d$/.test(sampai)||isNaN(new Date(sampai))||sampai<kini||sampai>tgl(new Date(Date.now()+MAKS_INFO_HARI*864e5)))return {ok:false,pesan:'Tanggal berakhir harus antara hari ini dan '+MAKS_INFO_HARI+' hari ke depan.'};
+  if(TERLARANG.test(judul+' '+url))return {ok:false,pesan:'Isi mengandung kata terlarang.'};
+  var ada=baris('info');
+  if(ada.some(function(y){return String(y.url).split('?')[0]===url.split('?')[0]}))return {ok:false,pesan:'Info dengan tautan ini sudah pernah dikirim.'};
+  if(ada.filter(function(y){return y.asal==='kiriman'&&Date.now()-new Date(y.terbit).getTime()<36e5}).length>=MAKS_INFO_JAM)return {ok:false,pesan:'Terlalu banyak kiriman. Coba lagi nanti.'};
+  var id=Utilities.getUuid().replace(/-/g,'').slice(0,12),aman=TEPERCAYA.test(m[1]);
+  sheet('info').appendRow([teks(id,12),x.jenis,teks(judul,140),teks(sampai,10),teks(url,400),teks(m[1].replace(/^www\./i,''),60),new Date(),aman?TAYANG:MENUNGGU,'kiriman']);
+  kabari((aman?'info baru sudah tampil':'info baru MENUNGGU persetujuan')+': '+judul,'Jenis: '+x.jenis+'\nJudul: '+judul+'\nSampai: '+sampai+'\nTautan: '+url+(aman?'':'\n\nBelum tampil karena tautannya bukan media atau situs resmi yang dikenal.'),'info',id);
+  return {ok:true,tayang:aman}}
+
+// ===== PENGHITUNG PENGUNJUNG: satu baris per hari =====
+function catatKunjungan(d){var s=sheet('kunjungan'),n=s.getLastRow(),kini=tgl(new Date()),x=n>1?s.getRange(n,1,1,4).getValues()[0]:[];
+  if(tglSel(x[0])!==kini){s.appendRow([teks(kini,10),0,0,0]);n=s.getLastRow();x=[kini,0,0,0]}
+  s.getRange(n,1,1,4).setValues([[teks(kini,10),(+x[1]||0)+1,(+x[2]||0)+(d.harian?1:0),(+x[3]||0)+(d.baru?1:0)]])}
+function jumlahKunjungan(){var kini=tgl(new Date()),o={kunjungan:0,pengunjung:0,hariIni:0};baris('kunjungan').forEach(function(x){o.kunjungan+=+x.kunjungan||0;o.pengunjung+=+x.pengunjung_baru||0;if(tglSel(x.tanggal)===kini)o.hariIni+=+x.pengunjung||0});return o}
+
 function siapkan(){
   Object.keys(KOLOM).forEach(function(n){var s=sheet(n);s.getRange(1,1,1,KOLOM[n].length).setValues([KOLOM[n]]);s.setFrozenRows(1)});
   ScriptApp.getProjectTriggers().forEach(function(t){if(['ringkasanHarian','perbaruiInfo'].indexOf(t.getHandlerFunction())>=0)ScriptApp.deleteTrigger(t)});
@@ -33,13 +77,17 @@ function siapkan(){
   ScriptApp.newTrigger('perbaruiInfo').timeBased().everyHours(6).create();
   perbaruiInfo();
 }
-// email hanya dikirim bila ada iklan yang belum diperiksa, atau laporan/masukan baru dalam 24 jam terakhir
+// ringkasan pagi: hanya bila ada kiriman, laporan, atau masukan dalam 24 jam terakhir, atau info yang masih menunggu
 function ringkasanHarian(){
   var batas=Date.now()-864e5,baru=function(n){return baris(n).filter(function(x){return new Date(x.waktu).getTime()>batas})};
-  var iklan=baris('iklan').filter(function(x){return x.status===MENUNGGU||x.status===OTOMATIS}),lapor=baru('lapor'),masukan=baru('masukan');
-  if(!(iklan.length+lapor.length+masukan.length))return;
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),'Kurasi game Intermoda: '+iklan.length+' iklan belum diperiksa, '+lapor.length+' laporan, '+masukan.length+' masukan baru',
-    iklan.map(function(a){return '- ['+a.kategori+'] '+a.nama+' | '+a.promo+' | '+a.alamat+' | '+a.kontak+'\n  Lihat: '+a.pratinjau}).join('\n')+'\n\nBuka sheet: '+SpreadsheetApp.getActiveSpreadsheet().getUrl()+'\nKolom "status": pilih "Layak tayang" atau "Tidak layak".');
+  var iklan=baru('iklan').filter(function(x){return x.status===MENUNGGU||x.status===OTOMATIS}),info=baris('info').filter(function(x){return x.status===MENUNGGU}),lapor=baru('lapor'),masukan=baru('masukan');
+  if(!(iklan.length+info.length+lapor.length+masukan.length))return;
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),'Game Intermoda, ringkasan: '+iklan.length+' iklan baru, '+info.length+' info menunggu, '+lapor.length+' laporan, '+masukan.length+' masukan',
+    [['IKLAN BARU',iklan.map(function(a){return '- ['+a.kategori+'] '+a.nama+' | '+a.promo+' | '+a.alamat+' | '+a.kontak+'\n  '+linkKurasi('iklan',a.id)})],
+     ['INFO MENUNGGU',info.map(function(a){return '- '+a.judul+' | '+a.url+'\n  '+linkKurasi('info',a.id)})],
+     ['LAPORAN',lapor.map(function(a){return '- '+a.nama})],
+     ['MASUKAN',masukan.map(function(a){return '- '+[a.rute,a.nilai,a.pesan].filter(String).join(' | ')})]]
+     .filter(function(x){return x[1].length}).map(function(x){return x[0]+'\n'+x[1].join('\n')}).join('\n\n')+'\n\nBuka sheet: '+SpreadsheetApp.getActiveSpreadsheet().getUrl());
 }
 
 // ===== BERITA OTOMATIS (tab Promo) =====
@@ -104,7 +152,7 @@ function perbaruiInfo(){
   }finally{kunci.releaseLock()}
 }
 function infoTayang(){var kini=tgl(new Date());return baris('info').filter(function(x){return x.status===TAYANG&&tglSel(x.sampai)>=kini&&/^https:\/\//.test(x.url)&&x.judul}).map(function(x){
-  var t=new Date(x.terbit);return {jenis:String(x.jenis),judul:String(x.judul),sampai:tglSel(x.sampai),url:String(x.url),sumber:String(x.sumber),terbit:isNaN(t)||!x.terbit?'':tgl(t)}})
+  var t=new Date(x.terbit);return {jenis:String(x.jenis),judul:String(x.judul),sampai:tglSel(x.sampai),url:String(x.url),sumber:String(x.sumber),terbit:isNaN(t)||!x.terbit?'':tgl(t),kiriman:x.asal==='kiriman'}})
   .sort(function(a,b){return a.terbit<b.terbit?1:-1})}
 
 // gambar disimpan terpisah supaya daftar iklan tetap ringan; hanya dibaca saat iklannya dibuka
@@ -116,7 +164,7 @@ function doGet(e){
   if(p.info)return json({berita:infoTayang(),diperbarui:PropertiesService.getScriptProperties().getProperty('info')||''});
   if(p.gambar)return json({gambar:tayang.some(function(a){return String(a.id)===p.gambar})?bacaGambar(p.gambar):''});
   var ada=tayang.length?idGambar():[];
-  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0)}),ref:refTayang()});
+  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0)}),ref:refTayang(),kunjung:jumlahKunjungan()});
 }
 // sheet "referal": cukup isi link + produk; status "Sembunyi" = tidak tampil
 function refTayang(){return baris('referal').filter(function(x){return SHOPEE.test(String(x.link).trim())&&String(x.produk).trim()&&x.status!=='Sembunyi'}).slice(0,200).map(function(x){
@@ -124,7 +172,7 @@ function refTayang(){return baris('referal').filter(function(x){return SHOPEE.te
   return {shopee:String(x.link).trim(),nama:String(x.produk).trim().slice(0,150),promo:h.slice(0,60),toko:String(x.toko).slice(0,60),kategori:String(x.kategori),kota:String(x.kota).trim().slice(0,40),gambar:GAMBAR_SHOPEE.test(g)?g:''}})}
 function publik(a,gambar){
     return {id:String(a.id),nama:String(a.nama),promo:String(a.promo),alamat:String(a.alamat),kontak:String(a.kontak),jam:+a.jam,lat:+a.lat,lon:+a.lon,ikon:String(a.ikon),
-      kategori:String(a.kategori||'Lainnya'),shopee:String(a.shopee||''),gambar:gambar};
+      kategori:String(a.kategori||'Lainnya'),shopee:String(a.shopee||''),buka:String(a.buka||''),menu:String(a.menu||''),info:String(a.info||''),gambar:gambar};
 }
 function doPost(e){
   var kunci=LockService.getScriptLock();kunci.waitLock(10000);
@@ -133,7 +181,15 @@ function doPost(e){
     if(d.jenis==='masukan'){
       if(!teks(d.pesan,600)&&!teks(d.nilai,40))return json({ok:false,pesan:'Masukan kosong.'});
       sheet('masukan').appendRow([now,teks(d.rute,200),teks(d.nilai,40),teks(d.pesan,600)]);return json({ok:true})}
-    if(d.jenis==='lapor'){sheet('lapor').appendRow([now,teks(d.id,40),teks(d.nama,80)]);return json({ok:true})}
+    if(d.jenis==='kunjungan'){catatKunjungan(d);return json({ok:true,kunjung:jumlahKunjungan()})}
+    if(d.jenis==='info')return json(kirimInfo(d));
+    if(d.jenis==='kurasi')return json(kurasi(d));
+    if(d.jenis==='lapor'){sheet('lapor').appendRow([now,teks(d.id,40),teks(d.nama,80)]);
+      // pengelola tidak selalu berjaga: iklan yang belum diperiksa diturunkan sementara setelah beberapa laporan; yang sudah "Layak tayang" tidak
+      var kena=baris('iklan'),k=kena.map(function(x){return String(x.id)}).indexOf(String(d.id)),jml=baris('lapor').filter(function(x){return String(x.id)===String(d.id)}).length;
+      if(k>=0&&kena[k].status===OTOMATIS){var turun=jml>=LAPOR_TURUN;if(turun)sheet('iklan').getRange(k+2,KOL_STATUS).setValue(MENUNGGU);
+        if(jml===1||turun)kabari((turun?'iklan diturunkan sementara':'iklan dilaporkan')+': '+kena[k].nama,'Jumlah laporan: '+jml+'\n'+kena[k].nama+' | '+kena[k].promo+' | '+kena[k].kontak,'iklan',String(d.id))}
+      return json({ok:true})}
     if(d.jenis==='tinjau'){   // pratinjau untuk kurasi: butuh kode rahasia iklan, dari kolom "pratinjau"
       var t=baris('iklan').filter(function(x){return String(x.id)===String(d.id)&&String(x.token)===String(d.token)})[0];
       if(!t)return json({ok:false,pesan:'Iklan tidak ditemukan.'});
@@ -143,20 +199,23 @@ function doPost(e){
         sheet('iklan').getRange(i+2,KOL_STATUS).setValue(DIHAPUS);return json({ok:true})}
       return json({ok:false,pesan:'Iklan tidak ditemukan.'})}
     if(d.jenis==='iklan'){
-      var a=d.iklan||{},nama=teks(a.nama,60),promo=teks(a.promo,100),alamat=teks(a.alamat,150),kontak=teks(a.kontak,60),lat=+a.lat,lon=+a.lon,shopee=String(a.shopee||'').trim(),gambar=String(a.gambar||'');
+      var a=d.iklan||{},nama=teks(a.nama,60),promo=teks(a.promo,100),alamat=teks(a.alamat,150),kontak=teks(a.kontak,60),lat=+a.lat,lon=+a.lon,shopee=String(a.shopee||'').trim(),gambar=String(a.gambar||''),jamBuka=String(a.buka||''),menu=teks(a.menu,1200),info=teks(a.info,400);
       if(!/^[a-z0-9]{6,40}$/i.test(a.id)||!/^[a-z0-9]{4,40}$/i.test(d.token))return json({ok:false,pesan:'Kode iklan tidak sah.'});
       if(shopee&&(shopee.length>500||!SHOPEE.test(shopee)))return json({ok:false,pesan:'Link harus dari Shopee (shopee.co.id atau shp.ee).'});
       if(gambar&&(gambar.length>SEL*3||!GAMBAR.test(gambar)))return json({ok:false,pesan:'Gambar tidak sah atau terlalu besar.'});
+      if(jamBuka&&!BUKA.test(jamBuka))return json({ok:false,pesan:'Jam buka tidak sah.'});
       if(!(nama&&promo&&alamat&&kontak))return json({ok:false,pesan:'Data belum lengkap.'});
       if(!(lat>-6.9&&lat<-5.8&&lon>106.2&&lon<107.4))return json({ok:false,pesan:'Titik di luar wilayah Jabodetabek.'});
-      if(TERLARANG.test([nama,promo,alamat,kontak,shopee].join(' ')))return json({ok:false,pesan:'Isi iklan mengandung kata terlarang.'});
+      if(TERLARANG.test([nama,promo,alamat,kontak,shopee,menu,info].join(' ')))return json({ok:false,pesan:'Isi iklan mengandung kata terlarang.'});
       var semua=baris('iklan');
       if(semua.filter(function(x){return now-new Date(x.waktu)<36e5}).length>=MAKS_PER_JAM)return json({ok:false,pesan:'Terlalu banyak iklan baru. Coba lagi nanti.'});
       if(semua.some(function(x){return String(x.id)===String(a.id)}))return json({ok:false,pesan:'Iklan ini sudah terkirim.'});
       if(gambar)sheet('gambar').appendRow([teks(a.id,40)].concat([0,1,2].map(function(i){return teks(gambar.slice(i*SEL,(i+1)*SEL),SEL)})));
       sheet('iklan').appendRow([now,teks(a.id,40),teks(d.token,40),nama,promo,alamat,kontak,[24,48,72].indexOf(+a.jam)>=0?+a.jam:24,lat,lon,teks(a.ikon,4),OTOMATIS,
-        KATEGORI.indexOf(a.kategori)>=0?a.kategori:'Lainnya',teks(shopee,500),'=HYPERLINK("'+GAME+'#tinjau='+a.id+'.'+d.token+'")']);
+        KATEGORI.indexOf(a.kategori)>=0?a.kategori:'Lainnya',teks(shopee,500),'=HYPERLINK("'+GAME+'#tinjau='+a.id+'.'+d.token+'")',jamBuka,menu,info]);
       sheet('iklan').getRange(semua.length+2,KOL_STATUS).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([OTOMATIS,MENUNGGU,LAYAK,TOLAK,DIHAPUS],true).setAllowInvalid(false).build());
+      var bersih=function(v){return String(v).replace(/^'/,'')};
+      kabari('iklan baru sudah tayang: '+bersih(nama),[['Nama',nama],['Promo',promo],['Alamat',alamat],['Kontak',kontak],['Shopee',shopee],['Jam buka',jamBuka],['Produk',menu],['Info lain',info]].filter(function(x){return x[1]}).map(function(x){return x[0]+': '+bersih(x[1])}).join('\n')+(gambar?'\nAda gambar.':''),'iklan',String(a.id));
       return json({ok:true})}
     return json({ok:false,pesan:'Permintaan tidak dikenal.'});
   }finally{kunci.releaseLock()}

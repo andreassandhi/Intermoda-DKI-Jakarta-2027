@@ -41,8 +41,14 @@ Halaman **Iklan**: etalase kotak berhalaman menggantikan peta (jumlah kotak meng
 
 Pengaman: kolom `status` (`Tayang otomatis` dan `Layak tayang` tampil, lainnya tidak), batas panjang, daftar kata terlarang, maksimal 30 iklan baru per jam, tayang 30 hari, tombol Laporkan. Daftar kata mudah diakali, jadi baca iklan baru secara berkala, dan periksa sheet `lapor` secara berkala; ubah status ke `Tidak layak` untuk menurunkan iklan.
 
-## Aturan, Promo, Halte, Nomor Rute
-Aturan (cara bermain, tarif, pasang iklan, sumber data, hak cipta & tanggal pembuatan) dan Promo (tarif Rp1 serta acara, sale mal, jalan ditutup, dan jam angkutan akhir tahun dari `src/info.json`; tiap butir punya tautan sumber dan hilang sendiri setelah tanggal `sampai`; `r` = rencana / tahun lalu; tanpa iklan toko) tampil di tengah menggantikan peta; di bawahnya ada berita terbaru yang dicari `perbaruiInfo` di `src/server.gs` tiap 6 jam (hanya judul, sumber, tanggal, dan tautan; isi berita tidak disalin); isinya di `BAB` dan `promo()` dalam `src/page.html`. Tanggal "Terakhir diperbarui" diisi `assemble.py`. Daftar Halte dan Nomor Rute ada di samping: ketuk halte untuk melihat lokasinya, ketuk rute untuk melihat lintasannya. Logo kendaraan di Nomor Rute menyaring daftar sekaligus jaringan di peta; tidak ada saringan di atas peta.
+## Aturan, Promo, Rute & Halte
+Aturan (cara bermain, tarif, pasang iklan, sumber data, hak cipta & tanggal pembuatan) dan Promo (tarif Rp1 serta acara, sale mal, jalan ditutup, dan jam angkutan akhir tahun dari `src/info.json`; tiap butir punya tautan sumber dan hilang sendiri setelah tanggal `sampai`; `r` = rencana / tahun lalu; tanpa iklan toko) tampil di tengah menggantikan peta; di bawahnya ada berita terbaru yang dicari `perbaruiInfo` di `src/server.gs` tiap 6 jam (hanya judul, sumber, tanggal, dan tautan; isi berita tidak disalin); isinya di `BAB` dan `promo()` dalam `src/page.html`. Tanggal "Terakhir diperbarui" diisi `assemble.py`. Tab Rute & Halte (`jelajah()`) ada di samping: satu kotak cari untuk rute dan halte; ketuk halte untuk melihat lokasinya, ketuk rute untuk melihat lintasannya. Logo kendaraan menyaring daftar sekaligus jaringan di peta; tidak ada saringan di atas peta.
+
+## Progres pemain
+Level, hari main (libur sehari tidak memutus), tantangan harian (sama untuk semua pemain, dari tanggal WIB), koleksi rute, dan lencana: `PG`, `LEVEL`, `LENCANA`, `MISI` di `src/page.html`. Hanya di localStorage `intermoda-progres`.
+
+## Berjalan tanpa dijaga
+Iklan tayang otomatis dan hilang setelah 30 hari. Info/promo bisa dikirim warga (`kirimInfo` di `src/server.gs`): tautan media/situs resmi (`TEPERCAYA`) langsung tampil, lainnya menunggu; hilang setelah tanggal berakhir. Tiap kiriman memicu email dengan tautan `#kurasi=` untuk menayangkan atau menurunkan. Tiga laporan menurunkan sementara iklan yang belum diperiksa. Pilihan tanggal mengikuti hari ini. Pengunjung dihitung di sheet `kunjungan` (hanya jumlah). Rute, jadwal, dan tarif TIDAK memperbarui diri: perlu data baru dan rilis ulang.
 
 ## Peta
 Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT hanya menghubungkan titik stasiun (perkiraan).
