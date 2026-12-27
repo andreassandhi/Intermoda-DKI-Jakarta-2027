@@ -132,7 +132,7 @@ function veh(m){
 const vehicleRow=legs=>`<div class="kendaraan">${legs.map((l,n)=>`${n?'<span class="arrow">›</span>':''}<figure>${veh(l.m)}${MODE[l.m][0]}${l.m==='mrt'||l.m==='lrt'?'':' '+esc(l.r)}</figure>`).join('')}</div>`;
 const busIcon=(m,west)=>L.divIcon({className:'bus-icon',iconSize:[72,31],iconAnchor:[36,22],html:veh(m).replace('width="120" height="52"',`width="72" height="31"${west?' style="transform:scaleX(-1)"':''}`)});
 // daerah yang dilewati, berurutan sesuai halte
-const areas=legs=>legs.flatMap(l=>l.stops.map(i=>P[i][3])).filter((r,n,x)=>r&&r!==x[n-1]);
+const areas=legs=>legs.flatMap(l=>l.stops.map(i=>P[i][3])).filter((r,n,x)=>r&&x.indexOf(r)===n);
 const areaText=legs=>`<p>📍 <b>Melewati:</b> ${areas(legs).join(' → ')}</p>`;
 function find(a,b){const o=options(a,b,date),R=$('#res');$('#err').textContent='';
  if(!o.length){R.innerHTML='<div class="card">Tidak ditemukan rute naik kendaraan (mungkin cukup jalan kaki).</div>';return}
@@ -254,8 +254,8 @@ function showRoute(key){
  $('#ket').textContent=`${MODE[m][0]} ${r} · ${ls[0].n} (dua arah). Melewati ${areas([{stops:ls[0].s}]).join(' → ')}. Ketuk titik untuk nama halte.`;
 }
 // label nama daerah di titik tengah tiap daerah yang dilewati
-function areaLabels(stops){let from=0;stops.forEach((i,n)=>{if(n===stops.length-1||P[stops[n+1]][3]!==P[i][3]){
- const m=stops[Math.floor((from+n)/2)];L.tooltip({permanent:true,direction:'right',offset:[8,0],className:'area'}).setLatLng([P[m][1],P[m][2]]).setContent(P[i][3]).addTo(overlay);from=n+1}})}
+function areaLabels(stops){for(const r of areas([{stops}])){const s=stops.filter(i=>P[i][3]===r),m=s[s.length>>1];
+ L.tooltip({permanent:true,direction:'right',offset:[8,0],className:'area'}).setLatLng([P[m][1],P[m][2]]).setContent(r).addTo(overlay)}}
 function showTrip(a,b,legs,step){
  document.body.classList.add('trip');overlay.clearLayers();$('#rute').value='';
  const walk=(x,y)=>{if(x!==y)L.polyline([[P[x][1],P[x][2]],[P[y][1],P[y][2]]],{color:'#333',weight:3,dashArray:'2 7'}).addTo(overlay)};
