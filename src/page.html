@@ -34,7 +34,9 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .cap{font-size:10px;font-weight:700;border-radius:4px;padding:0 4px;margin-top:2px;display:block}.cap.in{background:#e7f6ec;color:#127a3e}.cap.out{background:#fdecec;color:#9b1c1c}
 .isian details{border:1px solid #cfc4bd;border-radius:10px;padding:8px 10px;margin-top:8px}.isian summary{cursor:pointer;font-weight:600;font-size:14px}
 .isian input,.isian select,.isian textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid #cfc4bd;border-radius:10px;background:#fff}.isian .hasil{margin-top:8px}
-.tanpapeta .peta{display:none}main{overflow-anchor:none}main>div{display:flex;flex-direction:column;min-width:0}.ada-rute #kiri-iklan{order:1}#res{scroll-margin-top:10px}.slots{display:grid;grid-template-columns:1fr auto 1fr;gap:0 6px;margin-top:6px}.slots>button{align-self:start;margin-top:22px;height:44px;padding:0 10px}.slot{min-width:0}.slot .field input{padding:10px 34px 10px 10px;font-size:14px;font-weight:600;text-overflow:ellipsis;cursor:pointer}.slot .field input::placeholder{font-weight:400}.slot .x{padding:7px 9px;font-size:15px}.slot .mute{font-size:11px}
+.tanpapeta .peta{display:none}main{overflow-anchor:none}main>div{display:flex;flex-direction:column;min-width:0}.ada-rute #kiri-iklan{order:1}#res{scroll-margin-top:10px}.apung{position:sticky;top:0;z-index:5;background:var(--card);margin:0 -14px;padding:4px 14px 8px;border-radius:0 0 14px 14px;box-shadow:0 8px 10px -8px #0004}.apung p{margin:6px 0}
+.slot .mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cari-tempat{scroll-margin-top:220px}
+.slots{display:grid;grid-template-columns:1fr auto 1fr;gap:0 6px;margin-top:6px}.slots>button{align-self:start;margin-top:22px;height:44px;padding:0 10px}.slot{min-width:0}.slot .field input{padding:10px 34px 10px 10px;font-size:14px;font-weight:600;text-overflow:ellipsis;cursor:pointer}.slot .field input::placeholder{font-weight:400}.slot .x{padding:7px 9px;font-size:15px}.slot .mute{font-size:11px}
 .tempat{max-height:380px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #cfc4bd;border-radius:10px}.tempat>div{padding:10px 12px;border-bottom:1px solid #eee}.tempat>div:last-child{border:0}.tempat small{display:block;color:var(--mute)}.tempat .row{margin:6px 0 0;gap:6px}.tempat .row button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
 #panel{min-width:0}#panel>.card{margin:0 0 10px}
 .foto{aspect-ratio:4/3;width:100%;display:block;object-fit:cover;background:#e7e0da;border-radius:10px}
@@ -196,9 +198,9 @@ const slot=(id,t)=>`<div class="slot"><label for="${id}">${t}</label><div class=
 function home(){trip=null;document.body.classList.remove('ada-rute');if(mapReady)showNetwork();
  V.innerHTML=`<div id="res"></div><div class="card" id="cari-rute"><h2>Mau pergi ke mana?</h2>
  <label>Tanggal perjalanan: <b>${tglID(date)}</b></label><div class="dates">${[['2026-12-27','27 Des<br>tarif lama'],['2026-12-31','31 Des<br>promo Rp1'],['2027-01-02','2 Jan 2027<br>tarif baru']].map(([v,t])=>`<button data-d="${v}" class="${date===v?'on':''}">${t}</button>`).join('')}</div>
- <div class="slots">${slot('dari','🟢 Berangkat dari')}<button id="swap" aria-label="Tukar asal dan tujuan" title="Tukar asal dan tujuan">⇅</button>${slot('ke','🚩 Tujuan')}</div>
+ <div class="apung"><div class="slots">${slot('dari','🟢 Berangkat dari')}<button id="swap" aria-label="Tukar asal dan tujuan" title="Tukar asal dan tujuan">⇅</button>${slot('ke','🚩 Tujuan')}</div>
  <p class="mute" id="petunjuk" role="status"></p>
- <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no" role="alert"></div>
+ <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no" role="alert"></div></div>
  <div class="asal"><label for="cari-tempat">Cari tempat: halte, stasiun, jalan, atau kecamatan</label><div class="field"><input id="cari-tempat" autocomplete="off" placeholder="ketik min. 2 huruf"><button class="x" id="hapus-kata" aria-label="Hapus kata kunci">✕</button></div>
  <details class="wil" id="wil" ${wBuka?'open':''}><summary>📍 Saring per wilayah<span id="wnama"></span></summary><div class="grid">${LVL.map((t,n)=>`<div><label for="w${n}">${t}</label><select id="w${n}" data-n="${n}"></select></div>`).join('')}</div></details>
  <div id="hasil"></div><div id="wres"></div></div></div>${banner()}${myVouchers()}`;
