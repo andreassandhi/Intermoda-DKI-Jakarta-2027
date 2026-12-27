@@ -140,4 +140,18 @@ function options(from,to,date,mulai=600){
     r.tag=tag;r.mulai=mulai;r.fare=fare(r.legs,date);out.push(r);}
   return out;
 }
-if(typeof module!=='undefined')module.exports={berikut,susul,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
+// perjalanan dengan urutan rute yang sudah ditentukan. langkah: [[nomor rute, mode, titik naik, titik turun], ...]
+function rangkai(langkah,date,mulai=600){
+  const dow=hariKe(date),legs=[];let clock=0,walkMin=0,di=null;
+  for(const[r,m,dari,ke]of langkah){
+    if(di!==null&&di!==dari){const w=dist(DATA.places[di],DATA.places[dari])/70+2;clock+=w;walkMin+=w}
+    let best=null;
+    DATA.lines.forEach((l,i)=>{if(l.r!==r||l.m!==m)return;
+      l.s.forEach((p,a)=>{if(p!==dari)return;const b=l.s.indexOf(ke,a+1);if(b<0)return;
+        const x=berikut(l,a,mulai+clock,dow);if(!x)return;const min=(l.t[b]-l.t[a])/60,tiba=clock+x.wait+min;
+        if(!best||tiba<best.tiba)best={tiba,leg:{line:i,a,b,m,r,h:l.h,wait:x.wait,start:clock+x.wait,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,a,x.hari,dow),nanti:susul(l,a,x.naik,dow),min,km:Math.max(0,l.d[b]-l.d[a])/1000,stops:l.s.slice(a,b+1)}}})});
+    if(!best)return null;legs.push(best.leg);clock=best.tiba;di=ke;
+  }
+  return{legs,min:clock,walkMin,mulai,fare:fare(legs,date)};
+}
+if(typeof module!=='undefined')module.exports={rangkai,berikut,susul,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};

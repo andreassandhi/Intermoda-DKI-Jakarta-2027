@@ -37,6 +37,11 @@ assert.equal(naik(malam,1,5),15);assert.equal(E.terakhir(malam,1,0,0),null); // 
 const lewat={t:[0,5400],j:[[16,82800,82800,0]]};                         // Jumat 23.00, tiba di halte ini Sabtu 00.30
 assert.equal(naik(lewat,1,10,5),30);assert.equal(naik(lewat,1,10,4),undefined);assert.equal(naik(lewat,1,1450,4),1470);
 assert.equal(E.hariKe('2027-01-02'),5);assert.equal(E.hariKe('2027-01-04'),0);
+// jalur rahasia Ampera: urutan rute tetap ada di data, dan Ampera 1/2 tidak tertukar
+E.prepare(JSON.parse(require('fs').readFileSync(__dirname+'/data.json')));
+const satu=[['13','brt',3655,7441],['8','brt',2602,2930],['6H','nonbrt',2930,41]],dua=[['13','brt',3655,7229],['6V','brt',7229,7470],['6H','nonbrt',7470,42]];
+for(const x of[satu,dua]){const o=E.rangkai(x,'2027-01-04',480);assert.equal(o.legs.length,3);assert(o.min>30&&o.min<240,o.min);assert.equal(o.fare.paid,5000)}
+assert.equal(E.rangkai([['6H','nonbrt',2930,42]],'2027-01-04',480),null);assert(E.rangkai([['6H','nonbrt',7470,41]],'2027-01-04',480).legs[0].stops.includes(2930)); // Ampera 1 baru dilewati setelah berputar di Lebak Bulus
 console.log('tarif OK');
 // info akhir tahun: isian lengkap, tautan https, dan halte benar-benar dilayani
 {const I=require('./info.json').butir,D=require('./data.json'),ada=new Set(D.lines.flatMap(l=>l.s).map(i=>D.places[i][0]));
