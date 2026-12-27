@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a4b8c">
 <meta http-equiv="Content-Security-Policy" content="__CSP__"><meta name="referrer" content="strict-origin-when-cross-origin">
 <style>__LEAFLET_CSS__</style>
 <title>Integrasi Intermoda DKI Jakarta 2027</title>
 <meta name="claude:search" content="Game edukasi tarif integrasi angkutan umum Jakarta 2027. Pemain memilih asal dan tujuan, menebak tarif, lalu menempuh rute di peta dengan Mikrotrans, TransJakarta, MRT dan LRT. Bukan aplikasi resmi.">
 <style>
-:root{--r:#0a4b8c;--bahaya:#b3261e;--marka:#ffc72c;--garis:#d3dae0;--bg:#e8ecef;--ink:#13202e;--card:#fff;--mute:#54606b;--papan:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif-condensed,system-ui,sans-serif}
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--r:#0a4b8c;--bahaya:#b3261e;--marka:#ffc72c;--garis:#d3dae0;--bg:#e8ecef;--ink:#13202e;--card:#fff;--mute:#54606b;--papan:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif-condensed,system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--r);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}.tagline{display:block;color:var(--marka);font-weight:600;font-size:14px}.card.tahap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.card.tahap>div:first-child{flex:1 1 180px}.card.tahap small{display:block;color:var(--mute)}.card.tahap .row{margin:0;flex:none}.daftar-tahap{list-style:none;margin:0;padding:0}.daftar-tahap li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #d3dae0}.daftar-tahap li>div{flex:1;min-width:0}.daftar-tahap small{display:block;color:var(--mute)}.daftar-tahap .kunci{color:var(--mute)}.no-th{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--r);color:#fff;font-weight:700}.kunci .no-th{background:#64717d}.bintang{color:#a16207;letter-spacing:1px}.bintang i{color:#c3ccd4;font-style:normal}.macet{color:#9a3412;background:#fff1e6;border-left:4px solid #ea580c;border-radius:4px;padding:6px 10px;margin:6px 0}header small{opacity:.85}
 main{max-width:680px;margin:0 auto;padding:12px}
 .peta{margin-bottom:10px}
 #leaflet{height:65vh;border-radius:12px;background:#eef0ea;z-index:0}
 .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.logos button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px 6px;font-size:12px;line-height:1.2;text-align:center;border-bottom:4px solid var(--w)}.logos .veh{width:68px}.logos button.on{background:#fff;color:var(--ink);border-color:var(--w);box-shadow:0 0 0 2px var(--w);font-weight:700}
-.trayek{max-height:max(300px,calc(100vh - 500px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px;margin-top:8px}.trayek .item{border-bottom:1px solid #eee}.trayek .item>button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 12px;background:none;color:var(--ink)}.trayek .item>button:hover{background:#f2f5f7}.trayek .item.on{background:#fff4d6}.trayek .item small{display:block;color:var(--mute)}
+.trayek{max-height:max(300px,calc(100dvh - 500px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px;margin-top:8px}.trayek .item{border-bottom:1px solid #eee}.trayek .item>button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:10px 12px;background:none;color:var(--ink)}.trayek .item.on{background:#fff4d6}.trayek .item small{display:block;color:var(--mute)}
 #s .item.on>button .chip{display:none}.lewat{gap:4px}.lewat button{border:0;padding:3px 1px;background:none}.rinci{padding:0 12px 10px;font-size:13px}.rinci p{margin:4px 0}.rinci summary{cursor:pointer;font-weight:600;padding:3px 0}.rinci ol{max-height:220px;overflow-y:auto}
 .lembar{font-size:15px;line-height:1.5}.lembar>h2{margin:0 0 8px;font-size:20px}.lembar .bab{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.kisi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.kisi>div{border:1px solid #d3dae0;border-radius:12px;padding:12px 14px;min-width:0}.kisi>.lebar{grid-column:1/-1}.lembar h3{margin:0 0 6px;font-size:16px}.lembar p{margin:6px 0}.lembar ul,.lembar ol{margin:6px 0;padding-left:20px}.lembar table{font-size:14px}.lembar a{color:var(--r)}
 .kisi.rapat{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}.info{display:flex;flex-direction:column;border-top:4px solid var(--w,#9b1c1c)!important}.info small{color:var(--mute);font-weight:600}.info p{margin:3px 0}.info .bawah{margin-top:auto;padding-top:8px;gap:6px 12px}.info .bawah button{padding:7px 10px;font-size:13px}.k-acara{--w:#9b1c1c}.k-jalan{--w:#c2410c}.k-angkutan{--w:#0b2e6f}.k-belanja{--w:#0f766e}.k-wisata{--w:#127a3e}.cek{background:#fff4d6;color:#5c3d00;border:1px solid #f0c75a;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;white-space:nowrap}
-.berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}.lembar .berita a{display:flex;flex-direction:column;gap:2px;border:1px solid #d3dae0;border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);line-height:1.35}.berita a:hover,.berita a:focus-visible{border-color:var(--r)}.berita small{color:var(--mute)}
-.setuju{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0 4px}#i-setuju{width:22px;height:22px;min-height:0;flex:none;margin:0}#d-syarat{width:min(94vw,820px);max-height:88vh;border:0;border-radius:14px;padding:18px}#d-syarat .gulir{max-height:68vh;overflow:auto}#d-syarat::backdrop{background:#0008}
+.berita{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:8px}.lembar .berita a{display:flex;flex-direction:column;gap:2px;border:1px solid #d3dae0;border-radius:10px;padding:8px 12px;text-decoration:none;color:var(--ink);line-height:1.35}.berita a:focus-visible{border-color:var(--r)}.berita small{color:var(--mute)}
+.setuju{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0 4px}#i-setuju{width:22px;height:22px;min-height:0;flex:none;margin:0}#d-syarat{width:min(94vw,820px);max-height:88dvh;border:0;border-radius:14px;padding:18px}#d-syarat .gulir{max-height:68dvh;overflow:auto}#d-syarat::backdrop{background:#0008}
 .vsaya [data-voucher]{cursor:pointer}.vsaya .ke-lokasi{margin-top:6px;min-height:40px}.vsaya>summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px;align-content:center}.vsaya>summary{list-style:none}.vsaya>summary::-webkit-details-marker{display:none}.vsaya>summary::after{content:'Buka ▾';float:right;font-size:13px;font-weight:600;color:var(--r)}.vsaya[open]>summary::after{content:'Tutup ▴'}
 .rp1{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;background:#fff4d6;border-color:#f0c75a!important}.rp1 .angka{font-size:56px;font-weight:800;line-height:1;color:var(--r)}.tglp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.tglp span{background:#fff;border:1px solid #f0c75a;border-radius:8px;padding:4px 10px;font-weight:600}.tglp .lalu{opacity:.5;text-decoration:line-through}.tglp .kini{background:#127a3e;color:#fff;border-color:#127a3e}
 @media(max-width:959px){main{display:flex;flex-direction:column}body.trip .peta,body:has(#toko) .peta{order:-1}#leaflet{height:55vh}}
@@ -40,7 +40,7 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .tanpapeta .peta{display:none}main{overflow-anchor:none}main>div{display:flex;flex-direction:column;min-width:0}#res{scroll-margin-top:10px}#view:has(#hasil:not(:empty)) #cari-rute{position:sticky;bottom:0;z-index:5;box-shadow:0 -6px 14px -6px #0004,0 1px 4px #0001}#cari-rute p{margin:6px 0}#kotak-cari{scroll-margin-top:8px}.ada-rute #view #cari-rute{position:static!important}@media(max-width:959px){#view:has(#hasil:not(:empty)) #cari-rute{bottom:-84px}}
 .slot .mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slots{display:grid;grid-template-columns:1fr auto 1fr;gap:0 6px;margin-top:6px}.slots>button{align-self:start;margin-top:22px;height:44px;padding:0 10px}.slot{min-width:0}.slot .field input{padding:10px 34px 10px 10px;font-size:14px;font-weight:600;text-overflow:ellipsis;cursor:pointer}.slot .field input::placeholder{font-weight:400}.slot .x{padding:7px 9px;font-size:15px}.slot .mute{font-size:11px}
-.tempat{max-height:max(200px,calc(100vh - 480px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px}.tempat>div{padding:10px 12px;border-bottom:1px solid #eee}.tempat>div:last-child{border:0}.tempat small{display:block;color:var(--mute)}.tempat .row{margin:6px 0 0;gap:6px}.tempat .row button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
+.tempat{max-height:max(200px,calc(100dvh - 480px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px}.tempat>div{padding:10px 12px;border-bottom:1px solid #eee}.tempat>div:last-child{border:0}.tempat small{display:block;color:var(--mute)}.tempat .row{margin:6px 0 0;gap:6px}.tempat .row button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
 #panel{min-width:0}#panel>.card{margin:0 0 10px}
 .m-daftar{margin-top:18px;padding-top:14px;border-top:1px solid var(--garis)}.m-kepala{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin-bottom:6px}#m-list{list-style:none;margin:0;padding:0}#m-list li{padding:12px 0;border-bottom:1px solid var(--garis)}#m-list p,.m-balas{max-width:80ch}#m-list li:last-child{border:0}#m-list p{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}#m-list small{display:block}#m-list time{color:#5b6770;font-size:13px;margin-left:8px}.m-aksi{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-top:4px}.m-aksi button{border:0;background:none;padding:4px 0;min-height:32px;font-size:14px;color:var(--r);text-decoration:underline;text-underline-offset:3px}.m-aksi .jempol{border:1px solid var(--garis);border-radius:6px;padding:2px 10px;text-decoration:none;color:inherit}.m-aksi .jempol[aria-pressed=true]{background:#e3eef8;border-color:var(--r);font-weight:700}.m-aksi .lapor{color:#5b6770}#m-list ul{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:3px solid var(--garis)}#m-list ul li{padding:8px 0}.m-balas{margin-top:8px}
 .bintang{color:#a16207;letter-spacing:1px}.bintang i{color:#c3ccd3;font-style:normal}
@@ -58,7 +58,7 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .saringan{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:0 8px}.saringan select{padding:7px 8px;font-size:14px;text-overflow:ellipsis}
 #etalase{min-width:0}#etalase:not([hidden]){display:flex;flex-direction:column}#etalase h2{margin:0}#etalase .kepala{justify-content:space-between;margin:0}
 #d-iklan{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:10px}#d-iklan>p{grid-column:1/-1}
-.toko{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;text-align:left;border-radius:12px;position:relative}.toko:hover,.toko:focus-visible{border-color:var(--r)}
+.toko{display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;text-align:left;border-radius:12px;position:relative}.toko:focus-visible{border-color:var(--r)}
 .toko .muka{aspect-ratio:4/3;width:100%;display:flex;align-items:center;justify-content:center;font-size:52px;overflow:hidden;min-height:0}.toko .muka img{width:100%;height:100%;object-fit:cover;display:block}
 .toko .ket{padding:8px 10px 10px;min-width:0;width:100%}.toko .ket>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.toko .ket .kat{display:inline-block;max-width:100%;font-size:11px}.toko small{color:var(--mute)}
 .padat .kat,.padat .ket small:last-child{display:none!important}.toko .diskon{position:absolute;left:8px;top:8px;background:#fff4d6;color:#5c3d00;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;box-shadow:0 1px 3px #0004}.toko .diskon.aktif{background:#127a3e;color:#fff}
@@ -85,18 +85,18 @@ label{display:block;font-size:12px;color:var(--mute);margin:6px 0 2px}input[list
 .chip{display:inline-block;color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;margin:1px}
 .big{font-size:24px;font-weight:800}.mute{color:var(--mute);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
-.saldo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700;text-align:left}.lv{flex:1 0 100%;display:block}.lv small{font-weight:500;opacity:.85}.lv>i{display:block;height:6px;border-radius:3px;background:#ffffff33;overflow:hidden;margin-top:3px}.lv>i>i{display:block;height:100%;background:#f0c75a;border-radius:3px;transition:width .6s}
+.saldo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700;text-align:left}.lv{flex:1 0 100%;display:block}.lv small{font-weight:500;opacity:.85}.lv>i{display:block;height:6px;border-radius:3px;background:#ffffff33;overflow:hidden;margin-top:3px}.lv>i>i{display:block;height:100%;background:#f0c75a;border-radius:3px;transform-origin:left;transition:transform .6s var(--ease-in-out)}
 #petunjuk:empty{display:none}.menu td:last-child{text-align:right;white-space:nowrap;font-weight:600}.menu td{overflow-wrap:anywhere}.trayek.pendek{max-height:260px}.trayek button.on{background:#fff4d6}.jamrow[hidden]{display:none}#toko h2{margin:4px 0}#toko p{margin:6px 0}.toko-label{font-weight:700}.arah{display:block;font-size:13px;line-height:1.35;margin:4px 0}.arah>span{display:flex;gap:7px;align-items:flex-start;margin:4px 0}.arah small{display:inline!important;color:var(--mute)}.panah{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--r);flex:none;vertical-align:middle}.arah.penuh{margin:8px 0}.arah.penuh>div{display:flex;gap:7px;padding:5px 0;border-top:1px solid #eee}.panah-peta{background:none;border:0}.cari-iklan{margin:6px 0 2px}.cari-iklan input{padding:10px 44px 10px 12px}.cari-iklan input::-webkit-search-cancel-button{display:none}.cari-iklan .x{top:1px}@media(max-width:959px){.leaflet-container:has(.leaflet-popup) .leaflet-control-zoom{display:none}}.kepala{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.misi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee;min-height:40px}.misi small{color:var(--mute);white-space:nowrap}.misi button{padding:7px 14px;white-space:nowrap}.misi.beres span{color:var(--mute)}#harian p{margin:4px 0 0}.ada-rute #harian,#view:has(#hasil:not(:empty)) #harian{display:none}
 .pilah{display:flex;gap:4px;background:#e1e7ec;border-radius:10px;padding:4px;margin-top:10px}.pilah button{flex:1;border:0;background:none;padding:8px 4px;font-size:14px}.pilah button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0003}.bag{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f2f5f7;padding:6px 12px;border-bottom:1px solid #eee;font-size:13px}.bag button{padding:5px 10px;font-size:13px}
 .tebak{display:grid;grid-template-columns:1fr 1fr}.tebak button{min-height:52px;font-size:17px;font-weight:700}.tebak button:disabled{cursor:default;opacity:.55;color:var(--ink)}.tebak button.betul{opacity:1;background:#e7f6ec;border-color:#127a3e;color:#127a3e}.tebak button.salah{opacity:1;background:#fdecec;border-color:var(--bahaya);color:var(--bahaya)}.lebar1{width:100%;min-height:48px}
 .dapat{color:#127a3e;font-size:20px;white-space:nowrap}.kabar{list-style:none;margin:8px 0;padding:8px 12px;background:#fff4d6;border-radius:10px;font-weight:600}.kabar li{margin:3px 0}.aksi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.aksi button{min-height:46px;padding:9px 6px}.struk{border-top:1px solid #eee;padding-top:8px}.struk summary{cursor:pointer;font-weight:600;min-height:32px}
-#d-kartu .gulir{max-height:66vh;overflow:auto}.kt-kartu{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:8px;padding:14px 16px;margin-bottom:10px}.kt-kartu small{display:block;opacity:.85}.kt-kartu .st{background:#fff;color:var(--ink);border-radius:4px;padding:3px 9px;font-weight:700;white-space:nowrap}.kt-kartu .st.aktif{background:#127a3e;color:#fff}.kt{margin:0;padding-left:24px}.kt li{padding:4px 0}.kt li.sudah{color:#5b6472}.kt li[aria-current]{font-weight:700}
+#d-kartu .gulir{max-height:66dvh;overflow:auto}.kt-kartu{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:8px;padding:14px 16px;margin-bottom:10px}.kt-kartu small{display:block;opacity:.85}.kt-kartu .st{background:#fff;color:var(--ink);border-radius:4px;padding:3px 9px;font-weight:700;white-space:nowrap}.kt-kartu .st.aktif{background:#127a3e;color:#fff}.kt{margin:0;padding-left:24px}.kt li{padding:4px 0}.kt li.sudah{color:#5b6472}.kt li[aria-current]{font-weight:700}
 .kt-main{display:grid;grid-template-columns:230px 1fr;gap:18px;margin:10px 0}.kt-main p{margin:4px 0 10px}.hp{position:relative;display:flex;flex-direction:column;gap:12px;height:330px;padding:16px 12px 12px;overflow:hidden;background:#0b57a4;color:#fff;border:7px solid var(--ink);border-radius:24px;font-size:13px}.hp button,.hp-dua span{min-height:40px;padding:6px 10px;border:0;border-radius:20px;background:#fff;color:#0b57a4;font-weight:700;font-size:13px}.hp-dua span{display:grid;place-items:center;opacity:.55}.hp button[data-maju]{box-shadow:0 0 0 3px #ffc400}.hp button.hijau{margin-top:auto;border-radius:8px;background:#b0e22e;color:#0b3d6e}.hp button.biru{border-radius:8px;background:#0b57a4;color:#fff}.hp-judul{text-align:center}
 .hp-kosong{display:grid;place-items:center;height:110px;border:1.5px dashed #fff;border-radius:10px}.hp-kartu{display:flex;flex-direction:column;gap:3px;height:120px;padding:12px;background:#3d3d3d;border-radius:10px}.hp-kartu i{align-self:start;margin-bottom:8px;padding:2px 9px;border-radius:12px;background:#6b6b6b;font-style:normal}.hp-kartu i.aktif{background:#127a3e}.hp-kartu>b{font-size:19px}.hp-dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hp-lembar{position:absolute;inset:auto 0 0;display:grid;gap:10px;padding:16px 14px;background:#fff;color:var(--ink);border-radius:16px 16px 0 0}.hp-lembar button:not(.biru){border:1px solid #c9d2dc;border-radius:8px}.hp-lembar.pesan{inset:auto 10px 60px;border-radius:12px;text-align:center}.hp-peta{flex:1;padding:12px;background:#dcefe3;color:var(--ink);border-radius:10px}.hp-nav{display:flex;justify-content:space-between;align-items:center;margin:0 -12px -12px;padding:8px 5px;background:#fff;color:#555;font-size:10.5px}.hp-nav button{padding:4px 9px}
 .hp.loket{background:#e8ecf0;color:var(--ink);border-color:#8a96a3;border-radius:10px}.bct{display:grid;gap:10px;padding:12px;background:var(--ink);color:#fff;border-radius:10px;text-align:center}.bct-layar{display:grid;place-items:center;min-height:62px;padding:6px;background:#cfe8d4;color:#12331d;border-radius:4px;font-weight:700}.bct-tap{padding:20px 6px;border:2px dashed #ffc400;border-radius:8px}
 @media(max-width:560px){.kt-main{grid-template-columns:1fr;gap:10px}.kt-main>div:last-child{order:-1}.kt-main .kt{display:none}.hp{width:230px;height:290px;justify-self:center}}
-#d-progres,#d-info,#d-kartu,#d-tahap{width:min(94vw,640px);max-height:88vh;border:0;border-radius:14px;padding:18px;color:var(--ink)}#d-progres::backdrop,#d-info::backdrop,#d-kartu::backdrop,#d-tahap::backdrop{background:#0008}#d-progres h2,#d-info h2,#d-kartu h2,#d-tahap h2{margin:0 0 10px}#d-progres h3{margin:14px 0 6px;font-size:16px}#d-progres .gulir,#d-info .gulir,#d-tahap .gulir{max-height:66vh;overflow:auto}.angka4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.angka4>div{background:#f2f5f7;border-radius:10px;padding:8px 10px}.angka4 b,.angka4 small{display:block}.angka4 b{font-size:18px}.koleksi{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.koleksi>div{border:1px solid #d3dae0;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}.koleksi .veh{width:72px;margin:0 auto 4px}.koleksi b,.koleksi small{display:block}.koleksi small{color:var(--mute)}.koleksi .ikon{font-size:26px;line-height:34px}.belum .veh,.belum .ikon{filter:grayscale(1);opacity:.4}
+#d-progres,#d-info,#d-kartu,#d-tahap{width:min(94vw,640px);max-height:88dvh;border:0;border-radius:14px;padding:18px;color:var(--ink)}#d-progres::backdrop,#d-info::backdrop,#d-kartu::backdrop,#d-tahap::backdrop{background:#0008}#d-progres h2,#d-info h2,#d-kartu h2,#d-tahap h2{margin:0 0 10px}#d-progres h3{margin:14px 0 6px;font-size:16px}#d-progres .gulir,#d-info .gulir,#d-tahap .gulir{max-height:66dvh;overflow:auto}.angka4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.angka4>div{background:#f2f5f7;border-radius:10px;padding:8px 10px}.angka4 b,.angka4 small{display:block}.angka4 b{font-size:18px}.koleksi{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.koleksi>div{border:1px solid #d3dae0;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}.koleksi .veh{width:72px;margin:0 auto 4px}.koleksi b,.koleksi small{display:block}.koleksi small{color:var(--mute)}.koleksi .ikon{font-size:26px;line-height:34px}.belum .veh,.belum .ikon{filter:grayscale(1);opacity:.4}
 .pesta{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2000}.pesta i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:jatuh 1.9s ease-in forwards}@keyframes jatuh{to{transform:translateY(105vh) rotate(620deg);opacity:.2}}
 /* HP: menu selalu terjangkau jempol di bawah layar */
 @media(max-width:959px){nav{position:fixed;left:0;right:0;bottom:0;z-index:1500;margin:0;gap:0;flex-wrap:nowrap;background:#fff;box-shadow:0 -2px 10px #0003;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1 1 0;min-width:0;height:60px;border:0;border-radius:0;padding:5px 2px 0;background:none;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px}nav button i{font-size:20px;line-height:24px}nav button.on{background:#e6eff8;color:var(--r);box-shadow:inset 0 3px var(--r)}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#view:has(#hasil:not(:empty)) #cari-rute{bottom:calc(60px + env(safe-area-inset-bottom))}}
@@ -124,18 +124,18 @@ button,select,input,textarea{border-radius:6px}button:focus-visible,summary:focu
 .toko,.trayek,.tempat,.sug,.kisi>div{border-radius:6px}
 nav{gap:0;flex-wrap:nowrap}nav button{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 3px 6px;border:0;border-radius:0;background:none;font-size:12px;line-height:1.2;color:var(--ink)}
 nav button::before{content:'';position:absolute;top:12px;left:0;right:0;height:4px;background:var(--r)}nav button:first-child::before{left:50%}nav button:last-child::before{right:50%}
-nav button i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--r);transform:scale(.75);transition:transform .15s,background .15s}
-nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:none;color:var(--ink);-webkit-text-stroke:.5px}nav button.on i{transform:scale(1.1);background:var(--marka);border-color:var(--ink)}
+nav button i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--r);transform:scale(.75);transition:transform .16s var(--ease-out),background-color .15s ease}
+nav button.on{background:none;box-shadow:none;color:var(--ink);-webkit-text-stroke:.5px}nav button.on i{transform:scale(1.1);background:var(--marka);border-color:var(--ink)}
 .slot>label::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;border:3px solid var(--r);background:#fff;margin-right:5px;vertical-align:-1px;box-sizing:content-box;width:6px;height:6px}.slot:last-child>label::before{background:var(--marka);border-color:var(--ink)}
 .card.peta{padding:0;overflow:hidden}.vsaya .ad{align-items:flex-start}#leaflet{border-radius:0}#ket{padding:8px 12px}#ket:empty,#isian:empty{display:none}#isian{padding:0 12px 8px}#isian p{margin:0}#isian button{min-height:38px;padding:6px 12px}
 /* garis jalur berjalan = sedang memuat */
 .jalur{position:relative;display:flex;justify-content:space-between;align-items:center;height:16px}.jalur::before{content:'';position:absolute;left:5px;right:5px;height:4px;background:currentColor;opacity:.45}
 .jalur i{position:relative;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--r)}.jalur u{position:absolute;left:0;width:100%;animation:jalan 1.8s ease-in-out infinite alternate}.jalur u::before{content:'';display:block;width:30px;height:14px;border-radius:4px 7px 3px 3px;background:var(--marka);border:2px solid var(--ink)}
 @keyframes jalan{from{transform:translateX(0)}to{transform:translateX(calc(100% - 30px))}}
-#muat{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:var(--r);color:#fff;transition:opacity .3s}#muat>div{width:min(300px,72vw)}#muat b{display:block;font-size:26px}#muat .jalur{margin:18px 0 14px}#muat.selesai{opacity:0;pointer-events:none}
-.muat-peta{position:absolute;left:50%;bottom:34px;width:180px;margin-left:-90px;padding:0;z-index:900;color:var(--r);opacity:0;transition:opacity .2s;pointer-events:none}.memuat>.muat-peta{opacity:1}.muat-peta u{animation-play-state:paused}.memuat>.muat-peta u{animation-play-state:running}
+#muat{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:var(--r);color:#fff;transition:opacity .3s var(--ease-out)}#muat>div{width:min(300px,72vw)}#muat b{display:block;font-size:26px}#muat .jalur{margin:18px 0 14px}#muat.selesai{opacity:0;pointer-events:none}
+.muat-peta{position:absolute;left:50%;bottom:34px;width:180px;margin-left:-90px;padding:0;z-index:900;color:var(--r);opacity:0;transition:opacity .2s ease;pointer-events:none}.memuat>.muat-peta{opacity:1}.muat-peta u{animation-play-state:paused}.memuat>.muat-peta u{animation-play-state:running}
 .tunggu{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:3000;width:230px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 14px;font-size:14px}.tunggu .jalur{margin-bottom:6px}
-@media(prefers-reduced-motion:reduce){.jalur u{animation-duration:6s}nav button i{transition:none}}
+@media(prefers-reduced-motion:reduce){.jalur u{animation-duration:6s}}
 @media(max-width:959px){main{padding:10px 12px}.card.peta{margin:0 -12px 10px;border-radius:0}nav button{padding:5px 2px 0;gap:3px;font-size:11px}nav button::before{top:13px}header{padding:10px 14px 0}header>small{display:block;padding-bottom:10px}#tamu:not([hidden]){justify-content:space-between;margin:0 -14px;padding:6px 14px;background:var(--ink)}header h1{font-size:18px}header small{font-size:12px}#leaflet{height:62vh;height:62dvh}}
 /* laptop: satu layar tanpa gulir halaman; hanya isi panel kiri yang bergulir bila panjang */
 @media(min-width:960px){
@@ -152,14 +152,72 @@ nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:
  #etalase{margin:0;border-radius:0;min-height:0;overflow-y:auto;scrollbar-width:thin;padding:14px 16px}
  #d-iklan{flex:1;min-height:0}.toko .muka{aspect-ratio:auto;flex:1}
  #panel{min-height:0;overflow-y:auto;scrollbar-width:thin;padding:14px 16px;background:var(--card)}#panel>.card{margin:0;padding:0;border-radius:0}
- .menu-sisi{flex-direction:column;gap:4px}.menu-sisi button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border-color:transparent;background:none;padding:10px 12px}.menu-sisi button:hover{background:#f2f5f7}.menu-sisi button.on{background:#e3eef8;color:var(--ink);font-weight:700}
+ .menu-sisi{flex-direction:column;gap:4px}.menu-sisi button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;border-color:transparent;background:none;padding:10px 12px}.menu-sisi button.on{background:#e3eef8;color:var(--ink);font-weight:700}
  #aturan>details{border:0}#aturan>details:not([open]){display:none}#aturan>details>summary{pointer-events:none}#aturan>details>summary::after{content:none}#aturan>details h3{font-size:18px}#aturan>details .kisi h3{font-size:16px}
  #panel:has(.m-daftar){overflow:hidden}.m-daftar.card{display:flex;flex-direction:column;height:100%;border:0}#m-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:8px}
 }
 /* laptop berlayar pendek: dirapatkan supaya pencarian rute muat tanpa digulir */
 @media(min-width:960px) and (max-height:800px){header{padding:4px 16px}main>div{padding-top:6px}main>div>nav{margin-bottom:4px}nav button{font-size:11.5px}main>div>.saldo{padding:5px 12px 7px}.saldo .lv small{display:none}:is(#view,#samping) .card{padding:5px 0}:is(#view,#samping) .card h2{margin-bottom:2px}#cari-rute .actions{margin:2px 0}#kotak-cari .field input{padding-top:8px;padding-bottom:8px}#kotak-cari .x{top:0}#cari-rute .slot .field input,#cari-rute .jamrow input,#cari-rute .jamrow button{padding-top:6px;padding-bottom:6px}.slots{margin-top:0}.slots>button{height:36px}.slot .x{top:0}#cari-rute .actions button{min-height:38px;padding:6px 10px}.jamrow{margin:2px 0}.geser button{min-height:30px}.dates button{padding:4px;line-height:1.3}.lipat>summary{min-height:30px}}
-@media(max-width:959px){#aturan>details{border-top:1px solid var(--garis)}}#aturan>h2{margin-bottom:4px}#aturan>details>summary{min-height:44px}#aturan>details>summary:hover h3{color:var(--r)}#aturan>details>.kisi{padding:2px 0 16px}
+@media(max-width:959px){#aturan>details{border-top:1px solid var(--garis)}}#aturan>h2{margin-bottom:4px}#aturan>details>summary{min-height:44px}#aturan>details>.kisi{padding:2px 0 16px}
 .wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;margin:4px 0;border-radius:6px;background:#0b7a45;color:#fff;font-weight:700;text-decoration:none}
+/* ===== POLES (aturan emilkowalski/skills, MIT): umpan balik tekan, jendela, layar sentuh. Gerak hanya transform & opacity, di bawah 300 ms kecuali lembar HP ===== */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,summary,[role=button]{touch-action:manipulation}
+button,summary,.wa,.shopee{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#saldo,#skor,#tamu,.jadwal,.ongkos,.dapat,.angka4,.waktu-soal,.tebak,.big,.misi small,.halaman,td{font-variant-numeric:tabular-nums}
+h1,h2,h3{text-wrap:balance}.lembar p,.lembar li,#jendela p{text-wrap:pretty}
+.gulir,.sug,.rinci ol{overscroll-behavior:contain}
+button,.wa,.shopee,.berita a{transition:transform .16s var(--ease-out),background-color .15s ease,border-color .15s ease,color .15s ease,opacity .15s ease}
+button:active:not(:disabled),.wa:active,.shopee:active,.berita a:active{transform:scale(.97)}
+.toko:active:not(:disabled),.ad:active:not(:disabled),.saldo:active:not(:disabled){transform:scale(.985)}
+nav button:active:not(:disabled),.trayek .item>button:active,.sug button:active{transform:none}
+nav button:active i{transform:scale(.85)}.trayek .item>button:active,.sug button:active,.lipat>summary:active,.vsaya>summary:active{background:#e3eaf0}
+@media(hover:hover) and (pointer:fine){
+ .trayek .item>button:hover,.menu-sisi button:not(.on):hover,.sug button:hover{background:#f2f5f7}
+ .berita a:hover,.toko:hover{border-color:var(--r)}
+ nav button:not(.on):not(:active):hover i{transform:scale(.9)}
+ #aturan>details>summary:hover h3{color:var(--r)}
+ :is(.row,.actions,.aksi,.dates,.geser,.tebak,.halaman,.jamrow) button:not(.pri):not(.on):not(:disabled):not(.betul):not(.salah):hover{border-color:var(--r);background:#f6f9fc}
+ button.pri:not(:disabled):hover{background:#083f77;border-color:#083f77}
+}
+/* jendela: masuk 250 ms, keluar 200 ms, dari ukuran 96% (bukan dari nol) */
+dialog{opacity:0;transform:scale(.96);transition:opacity .2s var(--ease-out),transform .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
+dialog:not([open]){pointer-events:none}
+dialog[open]{opacity:1;transform:none;transition-duration:.25s}
+dialog::backdrop{opacity:0;transition:opacity .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}dialog[open]::backdrop{opacity:0}}
+/* HP: jendela menjadi lembar yang naik dari bawah, dekat jempol */
+@media(max-width:559px){
+ dialog#d-progres,dialog#d-info,dialog#d-kartu,dialog#d-tahap,dialog#d-syarat,dialog#jendela{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+ dialog#jendela{padding-bottom:env(safe-area-inset-bottom)}
+ dialog,dialog:not([open]){opacity:1;transform:translateY(100%);transition:transform .25s var(--ease-drawer),overlay .25s allow-discrete,display .25s allow-discrete}
+ dialog[open]{transform:none;transition-duration:.4s}
+ @starting-style{dialog[open]{opacity:1;transform:translateY(100%)}}
+ dialog [autofocus],dialog .pri{min-height:44px}
+}
+@media(pointer:coarse){input,textarea,select,.isian input,.isian textarea,.isian select,.slot .field input,.saringan select{font-size:16px}}
+/* bagian Buka/Tutup: tinggi mengikuti isi (hanya di browser yang mendukung) */
+@supports(interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}
+ :is(.lipat,.vsaya,.struk,.isian details)::details-content{height:0;overflow:clip;overflow-clip-margin:4px;transition:height .2s var(--ease-out),content-visibility .2s allow-discrete}
+ :is(.lipat,.vsaya,.struk,.isian details)[open]::details-content{height:auto}}
+/* sampai tujuan: momen langka, jadi boleh dirayakan */
+.kabar li{transition:opacity .25s var(--ease-out),transform .25s var(--ease-out)}.kabar li:nth-child(2){transition-delay:50ms}.kabar li:nth-child(3){transition-delay:110ms}.kabar li:nth-child(n+4){transition-delay:180ms}
+@starting-style{.kabar li{opacity:0;transform:translateY(8px)}}
+.bintang.besar{display:flex;gap:6px;margin:8px 0;font-size:36px;line-height:1}.bintang.besar span{transition:opacity .3s var(--ease-out),transform .3s var(--ease-out)}.bintang.besar span:nth-child(2){transition-delay:80ms}.bintang.besar span:nth-child(3){transition-delay:180ms}.bintang.besar .kosong-b{color:#c3ccd4}
+@starting-style{.bintang.besar span{opacity:0;transform:scale(.9)}}
+.tunggu{transition:opacity .25s ease,transform .25s ease}@starting-style{.tunggu{opacity:0;transform:translate(-50%,100%)}}
+/* area aman layar berponi; berlaku karena viewport-fit=cover */
+header{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+@media(max-width:959px){header{padding-top:calc(10px + env(safe-area-inset-top))}main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}nav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
+/* gerak dikurangi: perpindahan posisi hilang, pudar tetap ada */
+@media(prefers-reduced-motion:reduce){
+ button:active:not(:disabled),.wa:active,.shopee:active,.berita a:active{transform:none;opacity:.75}
+ dialog,dialog:not([open]),dialog[open]{transform:none;transition:opacity .2s ease,overlay .2s allow-discrete,display .2s allow-discrete}dialog:not([open]){opacity:0}
+ .kabar li,.bintang.besar span,.tunggu{transition:opacity .2s ease}.lv>i>i{transition:none}
+ :is(.lipat,.vsaya,.struk,.isian details)::details-content{transition:none}
+ @starting-style{dialog[open]{opacity:0;transform:none}.kabar li,.bintang.besar span{opacity:0;transform:none}.tunggu{opacity:0;transform:translateX(-50%)}}
+}
 </style></head><body>
 <div id="muat" role="status"><div><b>Integrasi Intermoda</b><div class="jalur"><i></i><i></i><i></i><i></i><i></i><u></u></div><span>Menyiapkan peta dan jadwal…</span></div></div>
 <script>addEventListener('load',()=>setTimeout(()=>document.getElementById('muat')?.remove(),1500))</script>
@@ -193,6 +251,7 @@ const ROUTES=__ROUTES__;
 const INFO=__INFO__;   // acara, jalan, angkutan, belanja, wisata akhir tahun
 const ADS_ASLI=__ADS__;let ADS=ADS_ASLI;
 const KONTAK=__KONTAK__;   // saluran pengiriman form (src/kontak.json)
+const GULIR=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 const $=s=>document.querySelector(s),V=$('#view');
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -252,7 +311,7 @@ const lv=()=>LEVEL.findLastIndex(x=>skor>=x[0]);
 const selang=(a,b)=>a?Math.round((new Date(b)-new Date(a))/864e5):99;
 const runtunKini=()=>selang(PG.hari,hariWIB())<=2?PG.runtun:0;   // libur satu hari tidak memutus
 function hud(){$('#saldo').textContent=rp(saldo);$('#skor').textContent=skor.toLocaleString('id-ID');const n=lv(),a=LEVEL[n],z=LEVEL[n+1],r=runtunKini();
- $('#runtun').textContent=r?`${r} hari`:'';$('#lv-nama').textContent=`Level ${n+1} · ${a[1]}${z?` · ${(z[0]-skor).toLocaleString('id-ID')} poin lagi ke ${z[1]}`:''}`;$('#lv-isi').style.width=(z?(skor-a[0])/(z[0]-a[0])*100:100)+'%'}
+ $('#runtun').textContent=r?`${r} hari`:'';$('#lv-nama').textContent=`Level ${n+1} · ${a[1]}${z?` · ${(z[0]-skor).toLocaleString('id-ID')} poin lagi ke ${z[1]}`:''}`;$('#lv-isi').style.transform=`scaleX(${z?(skor-a[0])/(z[0]-a[0]):1})`}
 const modaNaik=()=>new Set(PG.rute.map(k=>k.split('|')[0]));
 const LENCANA=[['🎫','Perjalanan pertama',()=>[PG.jalan,1]],['🚌','10 perjalanan',()=>[PG.jalan,10]],['🚄','50 perjalanan',()=>[PG.jalan,50]],['🎯','5 tebakan tepat beruntun',()=>[PG.terbaik,5]],['🏹','10 tebakan tepat beruntun',()=>[PG.terbaik,10]],
  ['🔗','Naik semua angkutan integrasi',()=>[[...modaNaik()].filter(m=>!LUAR.includes(m)).length,Object.keys(MODE).length-LUAR.length]],['🌐','Naik semua jenis angkutan',()=>[modaNaik().size,Object.keys(MODE).length]],
@@ -370,16 +429,16 @@ function bukaProgres(){const D=$('#d-progres'),n=lv(),r=runtunKini(),naikM=modaN
 $('#profil').onclick=bukaProgres;
 function nav(){$('#nav').innerHTML=[['main','Main'],['jelajah','Rute & Halte'],['promo','Promo dan Info Jakarta'],['iklan','Iklan'],['rules','Aturan'],['masukan','Masukan']].map(([k,t])=>{const ya=(panel==='peta'?tab:panel)===k;return`<button class="${ya?'on':''}" data-t="${k}" ${ya?'aria-current="page"':''}><i></i><span>${t}</span></button>`}).join('')}
 $('#nav').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;if(['iklan','masukan','rules','promo'].includes(t))return bukaPanel(t);
- const kembali=panel!=='peta';if(kembali)tutupPanel();if(kembali&&t==='main'&&tab==='main')return;tab=t;render();V.scrollTop=0;halus(V);if(innerWidth<960)scrollTo({top:0,behavior:'smooth'})};   // kembali dari iklan/masukan: isian & perjalanan di kiri tidak direset
+ const kembali=panel!=='peta';if(kembali)tutupPanel();if(kembali&&t==='main'&&tab==='main')return;tab=t;render();V.scrollTop=0;halus(V);if(innerWidth<960)scrollTo({top:0,behavior:GULIR()})};   // kembali dari iklan/masukan: isian & perjalanan di kiri tidak direset
 function render(){nav();hud();({main:home,jelajah})[tab]();if(mapReady&&['peta','iklan'].includes(panel))map.invalidateSize()}
 // Kerangka semua tab sama: kiri = menu, saldo, lalu #view (Main, Rute & Halte) atau #samping (tab lain); kanan = peta, etalase, atau #panel.
-const halus=(...el)=>{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)el.forEach(x=>x.animate?.([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'}))};
+const halus=(...el)=>el.forEach(x=>x.animate?.([{opacity:0},{opacity:1}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'}));   // hanya pudar, aman untuk 'kurangi gerakan'
 function tutupPanel(){panel='peta';document.body.classList.remove('tanpapeta','mode-iklan','lihat-peta','sendiri');$('#panel').hidden=$('#etalase').hidden=true;nav();halus($('#peta'),V);if(mapReady){map.invalidateSize();gambarPin()}}
 function bukaPeta(){if(panel!=='peta'&&panel!=='iklan')tutupPanel();else if(panel==='iklan'&&!document.body.classList.contains('lihat-peta')){document.body.classList.remove('sendiri');document.body.classList.add('lihat-peta');map.invalidateSize();gambarPin()}}
 function bukaPanel(p,diam){const lama=panel;panel=p;if(tab!=='main'){tab='main';render()}else nav();
  const ik=p==='iklan',B=document.body.classList;B.toggle('mode-iklan',ik);B.toggle('tanpapeta',!ik);B.add('sendiri');B.remove('lihat-peta');$('#panel').hidden=ik;$('#etalase').hidden=!ik;const S=$('#samping');if(lama!==p)S.onclick=$('#panel').onclick=null;
  if(!ik)({masukan,rules,promo})[p]();else if(lama!==p)halamanIklan();else isiDaftar();
- if(lama!==p){S.scrollTop=0;halus(S,$(ik?'#etalase':'#panel'))}$('#panel').scrollTop=0;if(!diam&&innerWidth<960)(S.offsetHeight?S:$('#panel')).scrollIntoView({behavior:'smooth'})}
+ if(lama!==p){S.scrollTop=0;halus(S,$(ik?'#etalase':'#panel'))}$('#panel').scrollTop=0;if(!diam&&innerWidth<960)(S.offsetHeight?S:$('#panel')).scrollIntoView({behavior:GULIR()})}
 function banner(){return bannerHari()+(PROMO.includes(date)?'<div class="card promo"><b>Promo aktif: tarif Rp1</b> Transjakarta (termasuk Transjabodetabek), MRT, LRT Jakarta.</div>':date<NEWDATE?'<div class="card promo">Tanggal ini masih <b>tarif lama</b>. Aturan baru mulai 2 Januari 2027.</div>':'')}
 function bannerHari(){return date==='2026-12-31'?'<div class="card promo"><b>Malam Tahun Baru:</b> MRT, LRT Jakarta, dan 14 rute Transjakarta sampai pukul 02.00. Pilih 1 Januari pukul 00.00–02.00 untuk pulang.</div>':LIBUR.includes(date)?'<div class="card promo"><b>Libur nasional:</b> memakai jadwal hari Minggu dan tidak ada macet.</div>':hariLayanan(date)<5?'<div class="mute">🚦 Hari kerja: macet pukul 06.00–08.00 dan 17.00–20.00. Bus 2 kali lebih lama, kereta tetap lancar.</div>':''}
 // menit sejak 00.00 -> "07.05"; lewat tengah malam diberi tanda
@@ -411,7 +470,7 @@ function suggest(id){const el=$('#'+id),box=$('#s-'+id);
   const hit=allStops.filter(s=>s.key.includes(q)).sort((a,b)=>(b.key.startsWith(q)-a.key.startsWith(q))||a.label.localeCompare(b.label)).slice(0,30);
   box.innerHTML=hit.length?hit.map(s=>`<button data-l="${esc(s.label)}">${esc(s.label)}<small>${esc(wilText(s.i))}</small><small>Angkutan: ${[...new Set(ADJ.served[s.i].map(([n])=>DATA.lines[n].r))].slice(0,6).map(esc).join(', ')}</small></button>`).join(''):'<button disabled>Tidak ditemukan. Coba nama halte, stasiun, atau jalan lain.</button>'};
  el.oninput=show;
- el.onfocus=()=>{el.select();setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),250)};
+ el.onfocus=()=>{el.select();setTimeout(()=>el.scrollIntoView({block:'start',behavior:GULIR()}),250)};
  el.onblur=()=>setTimeout(()=>box.innerHTML='',250);
  box.onclick=e=>{const b=e.target.closest('button[data-l]');if(!b)return;el.value=b.dataset.l;box.innerHTML='';info(id);el.blur()};
  document.querySelector(`[data-x="${id}"]`).onclick=()=>{el.value='';box.innerHTML='';info(id);el.focus()};
@@ -433,12 +492,12 @@ function isiHasil(){const hit=cocok(),R=$('#hasil');
 function setupCari(){
  const el=$('#cari-tempat');el.value=kata;
  el.oninput=()=>{kata=el.value;isiHasil()};
- el.onfocus=()=>$('#kotak-cari').scrollIntoView({behavior:'smooth'});
+ el.onfocus=()=>$('#kotak-cari').scrollIntoView({behavior:GULIR()});
  $('#hapus-kata').onclick=()=>{kata=el.value='';isiHasil();el.focus()};
  $('#hasil').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;
   const copot=$('#'+b.dataset.p).value===b.dataset.l;pasang(b.dataset.p,copot?'':b.dataset.l);if(copot)return;   // ketuk lagi = batal
   kata=el.value='';isiHasil();                                  // kosongkan supaya bisa langsung mengetik tempat berikutnya
-  if($('#dari').value&&$('#ke').value){el.blur();$('#cari-rute').scrollIntoView({behavior:'smooth',block:'nearest'});$('#cari').focus({preventScroll:true})}else el.focus()};
+  if($('#dari').value&&$('#ke').value){el.blur();$('#cari-rute').scrollIntoView({behavior:GULIR(),block:'nearest'});$('#cari').focus({preventScroll:true})}else el.focus()};
  isiHasil();
 }
 const slot=(id,t)=>`<div class="slot"><label for="${id}">${t}</label><div class="field"><input id="${id}" readonly placeholder="belum dipilih"><button class="x" data-kosong="${id}" aria-label="Kosongkan ${t}">✕</button></div><div class="mute" id="i-wil-${id}"></div></div>`;
@@ -483,7 +542,7 @@ const pilihanJam=()=>Array.from({length:48},(_,i)=>`<option value="${i*30}"${i*3
 // tidak ada angkutan pada jam ini: jam operasi terdekat, sebelum atau sesudahnya (sama jauh: yang sesudahnya)
 const sudahJalan=o=>o.some(({legs:[l]})=>l.wait<30||l.naik>l.awal+.01);   // bukan masih menunggu kendaraan pertama setengah jam atau lebih
 function jamBuka(a,b){for(let d=30;d<1440;d+=30)for(const m of[jam+d,jam-d])if(m>=0&&m<1440&&sudahJalan(options(a,b,date,m)))return m;return null}
-function ubah(){$('#res').innerHTML='';document.body.classList.remove('ada-rute');$('#kotak-cari').scrollIntoView({behavior:'smooth'})}
+function ubah(){$('#res').innerHTML='';document.body.classList.remove('ada-rute');$('#kotak-cari').scrollIntoView({behavior:GULIR()})}
 // ongkos langsung: untuk yang hanya ingin tahu biaya. Rute yang ongkosnya sudah dilihat dimainkan tanpa tebakan
 const terlihat=new Set(),kunciLihat=(a,b)=>[a,b,date].join('|'),ongkosTampil=()=>setelan('ongkos')==='1';
 const ongkos=x=>{const f=x.fare;return`<div class="ongkos"><span>Ongkos</span> <b>${rp(f.paid)}</b><ul>${x.legs.map((l,i)=>`<li>${chip(l)} ${rp(f.charges[i])}</li>`).join('')}</ul>${f.cashback?`<small>Cashback ${rp(f.cashback)} bila kartu aktif, jadi <b>${rp(f.net)}</b></small>`:''}<small>${skemaTarif(date)}, per orang</small></div>`};
@@ -495,7 +554,7 @@ function find(a,b,pindah){if(tahap&&(tahap.a!==a||tahap.b!==b||tahap.d!==date))t
  R.innerHTML=`${th?`<div class="card promo"><b>🏆 Tantangan level ${th.i+1}: ${TAHAP[th.i].n}</b><br>${TAHAP[th.i].c}<br>Target: <b>${TAHAP[th.i].t}</b></div>`:''}<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${pindah!==undefined?`<b>Pukul ${pukul(pindah)} belum ada angkutan yang beroperasi, jadi dipilihkan jam terdekat.</b> `:''}${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button ${th?'hidden':''} data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>Sekitar <b>${Math.round(x.min)} menit</b>, ${x.legs.length} kendaraan</p>${macetRow(x.legs)}${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai,x.mulai+x.min)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${!th&&terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div></div>`).join('');
  showTrip(a,b,o[0].legs);R.scrollIntoView();
  R.onclick=e=>{if('ubah'in e.target.dataset)return ubah();if('ongkos'in e.target.dataset){setelan('ongkos',buka?'0':'1');return find(a,b)}
-  const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:'smooth',block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined){const t={a,b,o:o[i],tahap:th};if(th||!terlihat.has(kunciLihat(a,b)))return quiz(t);trip=Object.assign(t,{guess:null,step:0,poin:0,bonus:0,mulaiLv:lv()});ride()}};
+  const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:GULIR(),block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined){const t={a,b,o:o[i],tahap:th};if(th||!terlihat.has(kunciLihat(a,b)))return quiz(t);trip=Object.assign(t,{guess:null,step:0,poin:0,bonus:0,mulaiLv:lv()});ride()}};
 }
 function quiz(t){trip=t;delete t.guess;showTrip(t.a,t.b,t.o.legs);const net=t.o.fare.paid;
  let c=new Set([net]);for(const v of[...(PROMO.includes(date)?[2,3,5000,3500]:[3500,5000,10000,2000,7000,8500,13500])]){if(c.size>=4)break;c.add(v)}
@@ -546,7 +605,7 @@ function ride(){const t=trip,legs=t.o.legs,f=t.o.fare;
  showTrip(t.a,t.b,legs,t.step);tampakkan();$('#tap').focus({preventScroll:true});
  $('#suara').onclick=e=>{suara=!suara;try{localStorage.setItem('intermoda-suara',suara?'1':'0')}catch(x){}e.currentTarget.textContent=suara?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',suara);if(!suara)hentikan()};
  $('#tap').onclick=e=>{const tb=e.currentTarget;if(saldo<c)saldo+=50000;saldo-=c;hud();simpanPG();tb.textContent='⏩ Langsung sampai';
-  if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'});
+  if(innerWidth<960)$('#peta').scrollIntoView({behavior:GULIR()});
   // kecepatan mengikuti jarak sebenarnya, melaju pelan di awal dan mengerem di akhir
   const rute=legPath(l),jarak=[0];for(let i=1;i<rute.length;i++)jarak.push(jarak[i-1]+Math.hypot((rute[i][0]-rute[i-1][0])*110500,(rute[i][1]-rute[i-1][1])*110600));
   const bus=L.marker(rute[0],{icon:busIcon(l.m,rute.at(-1)[1]<rute[0][1]),zIndexOffset:1000}).addTo(overlay);
@@ -566,7 +625,7 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  V.innerHTML=`<div class="card"><div class="kepala"><h2>Sampai tujuan!</h2><b class="dapat">+${t.poin} poin</b></div>
  <p>${name(t.a)} → ${name(t.b)}, <b>${rp(f.paid)}</b>, ${legs.length} kendaraan, sekitar ${Math.round(t.o.min)} menit.</p>
  <p>${t.guess===null?'<span class="mute">Dijalankan tanpa tebakan karena ongkosnya sudah ditampilkan.</span>':t.guess===f.paid?`<b class="ok">Tebakanmu tepat (+${50+t.bonus})</b>`:`<b class="no">Tebakanmu ${rp(t.guess)}, seharusnya ${rp(f.paid)}</b>`}</p>
- ${t.kabar.length?`<ul class="kabar">${t.kabar.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ ${t.lulus?`<div class="bintang besar" role="img" aria-label="${bintang(t.tahap.i)} dari 3 bintang">${[0,1,2].map(k=>`<span${k<bintang(t.tahap.i)?'':' class="kosong-b"'}>★</span>`).join('')}</div>`:''}${t.kabar.length?`<ul class="kabar">${t.kabar.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
  <div class="aksi">${t.tahap?`${t.lulus&&!tahapBuka(t.tahap.i+1)?'':`<button class="pri" data-tahap="${t.lulus?t.tahap.i+1:t.tahap.i}">${t.lulus?`Main level ${t.tahap.i+2}`:'Ulangi level ini'}</button>`}<button data-semua-tahap>Semua level</button>`:''}<button class="${t.tahap&&!(t.lulus&&!tahapBuka(t.tahap.i+1))?'':'pri'}" id="again">Main lagi</button><button id="lanjut">Lanjut dari sini</button><button id="beranda">Pilih sendiri</button><button id="bagi">Bagikan</button></div>
  <details class="struk"><summary>Rincian perjalanan & biaya</summary><table><tr><th>Dari → ke</th><td>${name(t.a)} → ${name(t.b)}</td></tr>
  <tr><th>Transit di</th><td>${transit.join('<br>')||'Tanpa transit'}</td></tr>
@@ -701,7 +760,7 @@ function jelajah(){
   if(p){const i=[...stopInfo.get(halte).i][0];tab='main';render();return pasang(p,labelOf.get(i))}
   if(b)showHalte(b);else if(y){const dari=halte;showRoute(y);dariHalte=dari;tandai()}
   else if(r){if(r===sorot)return showNetwork();showRoute(r)}else if(h){if(h===halte)return showNetwork();showHalte(h)}else return;
-  if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'})};
+  if(innerWidth<960)$('#peta').scrollIntoView({behavior:GULIR()})};
  trip=null;showNetwork();isiJelajah();
 }
 function isiJelajah(){const q=cari.trim().toLowerCase(),ada=Object.values(on).some(Boolean),set=REG.find(r=>r[0]===daerah),ok=set&&(set[1]||[set[0]]),cocokQ=(r,n)=>!q||(r+' '+kodeSama(r)+' '+n).toLowerCase().includes(q);
@@ -984,9 +1043,9 @@ function bukaToko(a){if(trip||!$('#res'))home();petaToko(a);const h=akses(a),mil
  <h3>Trayek menuju lokasi (${h.trayek.length})</h3>${h.trayek.length?`<div class="trayek pendek">${h.trayek.slice(0,TRAYEK_TOKO).map(x=>`<div class="item"><button data-tr="${esc(x.k)}">${chip(x.l)} <small style="display:inline">${esc(x.l.n)}</small><small>Turun di ${name(x.i)}, jalan kaki sekitar ${Math.round(x.d/10)*10} m</small></button></div>`).join('')}</div><p class="mute">Ketuk trayek untuk menyorotnya di peta.</p>`:`<p>Tidak ada trayek yang berhenti dalam ${JANGKAUAN} m.</p>`}
  <p class="mute">Isi iklan sepenuhnya merupakan tanggung jawab pemasang. Voucher didapat dengan membuka lokasi UMKM (🚩) di akhir perjalanan.</p>${milik?'<button data-aksi="hapus">Hapus iklan saya</button>':KONTAK.server?'<button data-aksi="lapor">Laporkan iklan</button>':''}</div>`;
  const tutup=()=>{R.innerHTML='';document.body.classList.remove('ada-rute');if(panel==='iklan')bukaPanel('iklan');else showNetwork()};
- $('#toko').onclick=e=>{const k=e.target.closest('[data-tr]')?.dataset.tr;if(k){pilihTrayekToko(a,k);if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'});return}
+ $('#toko').onclick=e=>{const k=e.target.closest('[data-tr]')?.dataset.tr;if(k){pilihTrayekToko(a,k);if(innerWidth<960)$('#peta').scrollIntoView({behavior:GULIR()});return}
   if(e.target.dataset.aksi==='rute'){R.innerHTML='';document.body.classList.remove('ada-rute');return ruteKeIklan(a)}aksiIklan(e,a,tutup)};
- pasangFoto($('#t-foto'),a);pasangFoto($('#t-produk'),a,true);$(innerWidth<960?'#peta':'#res').scrollIntoView({behavior:'smooth',block:innerWidth<960?'start':'nearest'})}
+ pasangFoto($('#t-foto'),a);pasangFoto($('#t-produk'),a,true);$(innerWidth<960?'#peta':'#res').scrollIntoView({behavior:GULIR(),block:innerWidth<960?'start':'nearest'})}
 // ===== JENDELA IKLAN: satu untuk semua iklan; selama terbuka, peta & tombol lain terkunci =====
 function bukaIklan(a,{d,i,tinjau}={}){
  const j=$('#jendela');if(j.open)return;
@@ -1044,7 +1103,7 @@ function ruteKeIklan(a){const h=akses(a);if(h.tujuan===undefined)return h.trayek
  const t=h.trayek.slice(0,6);t.forEach(x=>stroke(x.l.m,linePath(x.l),5,.85).bindTooltip(`${MODE[x.l.m][0]} ${esc(x.l.r)} · ${esc(x.l.n)}`,{sticky:true}));
  t.forEach(x=>stopMarker(x.i,x.l.m,7));map.setView([a.lat,a.lon],14);
  $('#ket').textContent=t.length?`Angkutan menuju ${a.nama}: ${t.map(x=>`${MODE[x.l.m][0]} ${x.l.r}`).join(', ')}. Pilih tempat berangkat untuk melihat rute lengkapnya.`:`Tidak ada angkutan dalam 800 m dari ${a.nama}. Pilih tempat berangkat untuk mencari rute terdekat.`;
- $('#kotak-cari').scrollIntoView({behavior:'smooth'});$('#cari-tempat').focus({preventScroll:true})}
+ $('#kotak-cari').scrollIntoView({behavior:GULIR()});$('#cari-tempat').focus({preventScroll:true})}
 // ===== HALAMAN IKLAN: saringan kategori dan harga + form di sebelahnya =====
 const JANGKAUAN=800;   // meter; sama dengan jarak iklan muncul sebagai bendera di perjalanan
 const cacheAkses=new Map();
