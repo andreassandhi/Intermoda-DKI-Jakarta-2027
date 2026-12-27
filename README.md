@@ -24,11 +24,11 @@ Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung 
 Termasuk: Mikrotrans, TransJakarta, Transjabodetabek, MRT, LRT Jakarta. Di luar (bayar terpisah): LRT Jabodebek (asumsi), KRL, dan KA Bandara.
 
 ## Iklan self-service & masukan
-Iklan dipasang pemain dari bawah peta (saat rute dipilih) dan langsung tayang tanpa persetujuan. Masukan ada di tab sendiri.
+Iklan dipasang pemain dari bawah peta (saat rute dipilih) lalu tayang setelah lolos kurasi pemilik game di Google Sheet. Masukan ada di tab sendiri.
 
 **Agar terlihat oleh semua pemain:** pasang `src/server.gs` di Google Sheet Anda (petunjuk di kepala file), isi URL `/exec` ke `server` di `src/kontak.json`, lalu `python3 src/assemble.py`. Tanpa itu iklan hanya tersimpan di perangkat pembuatnya.
 
-Pengaman tanpa approval: batas panjang, daftar kata terlarang, maksimal 30 iklan baru per jam, tayang 30 hari, tombol Laporkan. Daftar kata mudah diakali, jadi periksa sheet `iklan` dan `lapor` secara berkala; isi kolom `sembunyi` untuk menurunkan iklan.
+Pengaman: kurasi lewat kolom `status` (hanya `Layak tayang` yang tampil), batas panjang, daftar kata terlarang, maksimal 30 iklan baru per jam, tayang 30 hari, tombol Laporkan. Daftar kata mudah diakali, jadi tetap baca isi iklan sebelum meloloskan, dan periksa sheet `lapor` secara berkala; ubah status ke `Tidak layak` untuk menurunkan iklan.
 
 ## Peta
 Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT/LRT hanya menghubungkan titik stasiun (perkiraan).
