@@ -12,6 +12,12 @@ assert.equal(f([['brt',5],['brt',5]],'2026-12-27').net,3500);
 assert.equal(f([['brt',5],['mrt',5]],'2026-12-31').net,2);
 assert.equal(f([['lrtj',24.4]]).net,10000);                              // Sabtu: batas 10.000
 assert.equal(f([['lrtj',24.4]],'2027-01-04').net,20000);                 // Senin: batas 20.000
+// tabel resmi Kemenhub 18 Agustus 2023 (jam sibuk hari kerja, sebelum batas maksimal)
+for(const[a,b,t]of[['Dukuh Atas','Cawang',11300],['Dukuh Atas','Halim',13400],['Harjamukti','Cawang',14800],['Harjamukti','Halim',17600],['Jatimulya','Cawang',16900],['Jatimulya','Halim',14800],['Cawang','Halim',7100],['Dukuh Atas','Jatimulya',20000],['Dukuh Atas','Harjamukti',20000]])assert.equal(E.jbdFare(E.jbdKm(a,b),'2027-01-04',480),t);
+assert.equal(E.jbdFare(24.4,'2027-01-04',600),10000);                    // Senin pukul 10.00: di luar jam sibuk
+assert.equal(E.jbdFare(24.4,'2027-01-01',480),10000);                    // libur nasional
+assert.deepEqual([359,360,539,540,959,960,1199,1200].map(m=>E.sibuk('2027-01-04',m)),[false,true,true,false,false,true,true,false]);
+assert.equal(E.sibuk('2027-01-03',1440+420),true);                       // berangkat Minggu, naik Senin 07.00
 assert.equal(f([['lrtj',3]],'2027-01-02').net,6400);
 assert.deepEqual(f([['brt',5],['lrtj',3]]).charges,[5000,6400]);         // tidak terintegrasi
 assert.equal(f([['lrtj',3]],'2026-12-31').net,Math.min(20000,6400));     // tidak ikut promo Rp1

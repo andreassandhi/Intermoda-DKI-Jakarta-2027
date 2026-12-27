@@ -15,13 +15,13 @@ Buka `index.html` di browser. Daftar rute, nomor rute, dan titik henti per daera
 | Tarif baru | Infografik haijakarta.id dan pemberitaan | Teks Pergub 31/2026 belum diperiksa |
 
 ## LRT Jabodebek
-Stasiun dan lintasan lin Cibubur dan Bekasi dari relasi OpenStreetMap (ODbL), dibuat dengan `src/lrtjabodebek.py`; waktu tempuh perkiraan. Tarif Rp5.000 + Rp700/km (maks. Rp20.000 jam sibuk, Rp10.000 akhir pekan) dari pemberitaan, belum dicek ke KAI. Dibayar terpisah dari tarif integrasi DKI.
+Stasiun dan lintasan lin Cibubur dan Bekasi dari relasi OpenStreetMap (ODbL), dibuat dengan `src/lrtjabodebek.py`; waktu tempuh perkiraan. Tarif Rp5.000 + Rp700/km dari rilis Kementerian Perhubungan (KM 67/2023), termasuk jarak resmi 10 pasangan stasiun (`JBD_KM` di `src/engine.js`). Batas maksimal Rp20.000 pada jam sibuk hari kerja (06.00-08.59, 16.00-19.59) dan Rp10.000 selain itu; jamnya dari indonesiabaik.id dan detikFinance (Maret 2026). Dibayar terpisah dari tarif integrasi DKI.
 
 ## Stasiun rel di peta
 Titik stasiun KRL, KA Bandara, dan LRT memakai node stasiun OpenStreetMap (`src/stasiun.py`, sudah dijalankan sekali). Ketuk titik untuk melihat semua lin yang berhenti, arah, jam, stasiun berikutnya, dan angkutan dekatnya (`rincianStn()`); stasiun dengan beberapa lin bergaris hitam. Warna lin ada di `LIN`.
 
 ## KRL Commuter Line
-Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung Priok dari relasi OpenStreetMap (`src/krl.py`); waktu tempuh perkiraan. KA Bandara Soekarno-Hatta (`src/bandara.py`) disertakan dengan tarif dari pemberitaan yang **belum terverifikasi** dan hanya ditawarkan untuk perjalanan ke/dari bandara. Tarif dari pemberitaan, belum dicek ke KAI Commuter.
+Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung Priok dari relasi OpenStreetMap (`src/krl.py`); waktu tempuh perkiraan. KA Bandara Soekarno-Hatta (`src/bandara.py`) hanya ditawarkan untuk perjalanan ke/dari bandara; tarif ketujuh stasiun dicek 27 Desember 2026 di airport-train.kci.id (Bogor dan Depok Baru masih harga promo). Rumus tarif KRL: Kemenhub PM 21/2020 (sudah diganti) dan pernyataan Kemenhub Juni 2026 bahwa tarif tidak naik; tabel per stasiun KAI Commuter belum bisa dibuka.
 
 ## Jam operasi
 Tiap jalur di `data.json` punya kolom `j` (hari, jam mulai, jam selesai, jarak antar-kendaraan), dibuat `src/jadwal.py`. Bus: `frequencies.txt` GTFS lewat tije-live-tracker; satu angka jarak per pola, jadi tidak ada jam sibuk atau macet. Kereta: diketik di `src/jadwal.py` dari pemberitaan; yang bertanda `~` di sana perkiraan sendiri. Waktu tunggu = setengah jarak antar-kendaraan, paling lama 60 menit. Belum ada: pola khusus subuh/malam yang urutan haltenya berbeda, libur nasional, dan perpanjangan jam malam Tahun Baru.

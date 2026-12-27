@@ -10,24 +10,32 @@ const integrated=km=>Math.min(10000,2500+Math.round(km*250/50)*50);
 const plain=l=>l.m==='mikro'?2000:(l.m==='brt'||l.m==='nonbrt')?5000:l.m==='tjd'?10000:l.m==='mrt'?mrtFare(l.km):5000;
 
 // LRT Jabodebek (KAI) dibayar terpisah: tidak ditemukan sumber bahwa ia masuk tarif integrasi DKI
-// Rp5.000 km pertama + Rp700/km; maksimal Rp20.000 (hari kerja, dianggap jam sibuk) atau Rp10.000 (akhir pekan)
-const jbdFare=(km,date)=>{const akhirPekan=[0,6].includes(new Date(date+'T00:00:00Z').getUTCDay());
-  return Math.min(akhirPekan?10000:20000,5000+Math.ceil(Math.max(0,km-1))*700)};
+// Kemenhub (KM 67/2023): Rp5.000 km pertama + Rp700/km. Maksimal Rp20.000 hanya pada jam sibuk hari kerja (06.00-08.59 dan 16.00-19.59); selain itu Rp10.000
+// libur nasional yang jatuh di hari kerja (SKB 3 Menteri 15 September 2026, setneg.go.id); cuti bersama tidak dihitung
+const LIBUR=['2026-12-25',...['01-01','01-05','03-08','03-10','03-11','03-26','05-06','05-17','05-20','06-01','08-17'].map(x=>'2027-'+x)];
+const sibuk=(date,menit)=>{const m=Math.floor(menit)%1440,t=new Date(date+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+Math.floor(menit/1440));
+  return ![0,6].includes(t.getUTCDay())&&!LIBUR.includes(t.toISOString().slice(0,10))&&(m>=360&&m<540||m>=960&&m<1200)};
+// jarak tarif resmi antarstasiun (km) dari rilis Kemenhub 18 Agustus 2023; pasangan lain memakai panjang lintasan di data
+const JBD_KM={'Dukuh Atas|Jatimulya':28,'Dukuh Atas|Harjamukti':25,'Harjamukti|Jatimulya':33,'Cawang|Dukuh Atas':10,'Dukuh Atas|Halim':13,'Cawang|Harjamukti':15,'Halim|Harjamukti':19,'Cawang|Jatimulya':18,'Halim|Jatimulya':15,'Cawang|Halim':4};
+const jbdKm=(a,b,km)=>JBD_KM[[a,b].sort().join('|')]??km;
+const jbdFare=(km,date,menit=480)=>Math.min(sibuk(date,menit)?20000:10000,5000+Math.ceil(Math.max(0,km-1))*700);
 // KRL: Rp3.000 untuk 25 km pertama + Rp1.000 per 10 km berikutnya
 const krlFare=km=>3000+Math.max(0,Math.ceil((km-25)/10))*1000;
-// KA Bandara: tarif per pasangan stasiun. Sumber berita tidak seragam -> BELUM terverifikasi.
-// Bogor/Depok Baru - bandara masih harga promo awal (normal Rp130.000 / Rp110.000)
+// KA Bandara: tarif per pasangan stasiun, dicek di situs pemesanan resmi airport-train.kci.id pada 27 Desember 2026.
+// Bogor/Depok Baru - bandara masih harga promo (normal Bogor Rp130.000 menurut KAI Commuter)
 const BANDARA={'Bogor':85000,'Depok Baru':85000,'Manggarai':85000,'BNI City':85000,'Duri':70000,'Rawa Buaya':40000,'Batu Ceper':35000};
-const stasiun=i=>DATA.places[i][0].replace(/^Stasiun (KRL|KA Bandara) /,'');
+const stasiun=i=>DATA.places[i][0].replace(/^Stasiun (KRL|KA Bandara|LRT Jabodebek) /,'');
 function bandaraFare(l){const[a,b]=l.ends||[stasiun(l.stops[0]),stasiun(l.stops.at(-1))];
   if(a==='Soekarno-Hatta'||b==='Soekarno-Hatta')return BANDARA[a==='Soekarno-Hatta'?b:a]??85000;
   return[a,b].includes('Bogor')?45000:35000}
-function fare(legs,date){
-  const lain=core(legs.filter(l=>!LUAR.includes(l.m)),date);let j=0,extra=0,prev='',km=0,bayar=0;
+// tglLuar: tanggal untuk moda di luar integrasi (dipakai saat membandingkan dengan tarif lama)
+function fare(legs,date,tglLuar=date){
+  const lain=core(legs.filter(l=>!LUAR.includes(l.m)),date);let j=0,extra=0,prev='',km=0,bayar=0,awal=0;
   const charges=legs.map(l=>{if(!LUAR.includes(l.m)){prev='';return lain.charges[j++]}
     // pindah lin pada operator yang sama tanpa keluar stasiun = satu perjalanan
     if(l.m==='bandara'){prev='';const c=bandaraFare(l);extra+=c;return c}
-    if(prev!==l.m){km=0;bayar=0}prev=l.m;km+=l.km;const c=(l.m==='krl'?krlFare(km):jbdFare(km,date))-bayar;bayar+=c;extra+=c;return c});
+    if(prev!==l.m){km=0;bayar=0;awal=l}prev=l.m;km+=l.km;   // jam sibuk dihitung dari jam naik pertama
+    const c=Math.max(0,(l.m==='krl'?krlFare(km):jbdFare(awal.stops?jbdKm(stasiun(awal.stops[0]),stasiun(l.stops.at(-1)),km):km,tglLuar,awal.naik??480))-bayar);bayar+=c;extra+=c;return c});
   return{...lain,charges,paid:lain.paid+extra,net:lain.net+extra,luar:extra};
 }
 // legs: [{m,km,start(menit sejak tap pertama)}] -> {charges[], paid, cashback, net}
@@ -154,4 +162,4 @@ function rangkai(langkah,date,mulai=600){
   }
   return{legs,min:clock,walkMin,mulai,fare:fare(legs,date)};
 }
-if(typeof module!=='undefined')module.exports={rangkai,berikut,susul,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
+if(typeof module!=='undefined')module.exports={rangkai,sibuk,jbdKm,berikut,susul,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
