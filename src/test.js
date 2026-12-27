@@ -9,6 +9,8 @@ assert.deepEqual(f([['mikro',1],['lrt',1]]).charges,[2000,1000]);        // 4
 assert.deepEqual(f([['tjd',58],['mrt',7]]).charges,[10000,0]);           // 5
 let r=f([['mrt',15],['brt',2]]);assert.deepEqual([r.paid,r.cashback,r.net],[14000,7250,6750]);// 6
 assert.deepEqual(f([['brt',2],['mrt',15]]).charges,[5000,1750]);         // 7
+r=f([['mrt',15],['tjd',30]]);assert.deepEqual([r.paid,r.cashback,r.net],[14000,4000,10000]); // MRT dulu, lalu Transjabodetabek: batas 10.000
+{const sh=E.fare([{m:'brt',r:'1',km:5},{m:'tjd',r:'SH2',km:35},{m:'brt',r:'1',km:5}],'2027-01-02');assert.deepEqual(sh.charges,[5000,15000,0]);assert.equal(sh.luar,15000)} // Transbandara di luar integrasi
 assert.equal(f([['brt',5,0],['brt',5,200]]).net,10000);                  // lewat 3 jam
 assert.equal(f([['brt',5],['brt',5]],'2026-12-27').net,3500);
 assert.equal(f([['brt',5],['mrt',5]],'2026-12-31').net,2);
@@ -50,6 +52,8 @@ E.prepare(JSON.parse(require('fs').readFileSync(__dirname+'/data.json')));
 const satu=[['13','brt',3655,7441],['8','brt',2602,2930],['6H','nonbrt',2930,41]],dua=[['13','brt',3655,7229],['6V','brt',7229,7470],['6H','nonbrt',7470,42]];
 for(const x of[satu,dua]){const o=E.rangkai(x,'2027-01-04',480);assert.equal(o.legs.length,3);assert(o.min>30&&o.min<240,o.min);assert.equal(o.fare.paid,5000)}
 assert.equal(E.rangkai([['6H','nonbrt',2930,42]],'2027-01-04',480),null);assert(E.rangkai([['6H','nonbrt',7470,41]],'2027-01-04',480).legs[0].stops.includes(2930)); // Ampera 1 baru dilewati setelah berputar di Lebak Bulus
+{const D=E.data(),brt=new Set(D.lines.filter(l=>l.m==='brt').flatMap(l=>l.s)),L=D.lines.find(l=>l.r==='S61'&&l.s.filter(p=>brt.has(p)).length>2),h=L.s.filter(p=>brt.has(p)),luar=L.s.find(p=>!brt.has(p)),t=(a,b,d='2027-01-02')=>E.fare([{m:'tjd',r:'S61',km:9,stops:[a,b]}],d).net;
+assert.equal(t(h[0],h[2]),5000);assert.equal(t(luar,h[0]),10000);assert.equal(t(h[0],h[2],'2026-12-27'),3500)} // Transjabodetabek antarhalte BRT = tarif BRT
 console.log('tarif OK');
 // info akhir tahun: isian lengkap, tautan https, dan halte benar-benar dilayani
 {const I=require('./info.json').butir,D=require('./data.json'),ada=new Set(D.lines.flatMap(l=>l.s).map(i=>D.places[i][0]));

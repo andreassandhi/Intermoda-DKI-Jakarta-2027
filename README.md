@@ -68,3 +68,7 @@ MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak
 - Ubah tampilan (`src/page.html`) atau aturan tarif (`src/engine.js`), lalu `python3 src/assemble.py`.
 - Tes tarif dan rute: `node src/test.js`.
 - `extract.py`, `build.py`, `region.py`, `official.py`, `shapes.py` mencatat cara data dibuat. Skrip ini butuh unduhan mentah yang tidak disertakan dan path-nya perlu disesuaikan.
+
+## Kartu, cashback, dan Transbandara
+
+Cashback terkumpul di `PG.cb` setiap sampai tujuan; pencairan butuh kartu aktif (`PG.kartu`) dan minimal Rp10.000 (pernyataan JakLingko, detikcom 27 Desember 2026). Transjabodetabek yang naik dan turun di halte BRT dihitung Rp5.000. Transbandara (SH2) di luar integrasi, Rp15.000 (Kepgub 685/2026). Asumsi: SH1 dihitung Transjabodetabek; Transbandara tidak ikut promo Rp1.
