@@ -24,7 +24,7 @@ Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung 
 Termasuk: Mikrotrans, TransJakarta, Transjabodetabek, MRT, LRT Jakarta. Di luar (bayar terpisah): LRT Jabodebek (asumsi), KRL, dan KA Bandara.
 
 ## Iklan self-service & masukan
-Halaman **Iklan** menggantikan peta di sebelah kanan: daftar iklan dengan saringan kategori, trayek (berhenti dalam 800 m dari toko), kota, dan kecamatan, dengan form pasang iklan di sebelahnya. Iklan tayang setelah lolos kurasi pemilik game di Google Sheet. Halaman **Masukan** juga menggantikan peta; panel perjalanan di kiri tetap ada.
+Halaman **Iklan**: di kiri pilihan kategori, trayek (berhenti dalam 800 m dari toko), kota, dan kecamatan beserta daftar iklannya, di atas panel perjalanan; peta tetap tampil dan menggambar rute serta angkutan menuju toko; form pasang iklan di kanan (di bawah peta pada layar sempit). Iklan tayang setelah lolos kurasi pemilik game di Google Sheet. Halaman **Masukan** menggantikan peta; panel perjalanan di kiri tetap ada.
 
 - Iklan dibuka satu per satu di jendela tersendiri; harus ditutup sebelum membuka yang lain.
 - Gambar: JPG/PNG/WebP, maksimal 15 MB, minimal 400×300. Otomatis menjadi 800×600 (4:3) di perangkat pemasang: rasio yang mirip dipotong tipis, yang lain ditampilkan utuh di atas latar buram. Disimpan di lembar `gambar`.
