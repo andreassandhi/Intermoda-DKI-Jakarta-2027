@@ -695,7 +695,7 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .cap{font-size:10px;font-weight:700;border-radius:4px;padding:0 4px;margin-top:2px;display:block}.cap.in{background:#e7f6ec;color:#127a3e}.cap.out{background:#fdecec;color:#9b1c1c}
 .isian details{border:1px solid #cfc4bd;border-radius:10px;padding:8px 10px;margin-top:8px}.isian summary{cursor:pointer;font-weight:600;font-size:14px}
 .isian input,.isian select,.isian textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px 10px;border:1px solid #cfc4bd;border-radius:10px;background:#fff}.isian .hasil{margin-top:8px}
-.tanpapeta .peta{display:none}#panel{min-width:0}#panel>.card{margin:0 0 10px}
+.tanpapeta .peta{display:none}main{overflow-anchor:none}main>div{display:flex;flex-direction:column;min-width:0}.ada-rute #kiri-iklan{order:1}#res{scroll-margin-top:10px}#panel{min-width:0}#panel>.card{margin:0 0 10px}
 .foto{aspect-ratio:4/3;width:100%;display:block;object-fit:cover;background:#e7e0da;border-radius:10px}
 #jendela{border:0;padding:0;border-radius:16px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 12px 40px #0008;overflow:hidden}
 #jendela[open]{display:flex;flex-direction:column}#jendela::backdrop{background:#1f1b1acc}
@@ -973,13 +973,13 @@ function setupWil(id){
   if(b.dataset.s){$('#'+id).value=b.dataset.s;info(id);$('#'+id).scrollIntoView({block:'center',behavior:'smooth'})}};
  fillWil(id);
 }
-function home(){trip=null;if(mapReady)showNetwork();
- V.innerHTML=`<div class="card"><h2>Mau pergi ke mana?</h2>
+function home(){trip=null;document.body.classList.remove('ada-rute');if(mapReady)showNetwork();
+ V.innerHTML=`<div id="res"></div><div class="card" id="cari-rute"><h2>Mau pergi ke mana?</h2>
  <label>Tanggal perjalanan: <b>${tglID(date)}</b></label><div class="dates">${[['2026-12-27','27 Des<br>tarif lama'],['2026-12-31','31 Des<br>promo Rp1'],['2027-01-02','2 Jan 2027<br>tarif baru']].map(([v,t])=>`<button data-d="${v}" class="${date===v?'on':''}">${t}</button>`).join('')}</div>
  <div class="asal"><p class="mute">Dua cara memilih asal dan tujuan: ketik langsung nama halte/jalan, atau saring per wilayah.</p>${field('dari','Berangkat dari')}${wilBox('dari')}</div>
  <div class="asal">${field('ke','Tujuan')}${wilBox('ke')}</div>
  <p class="row"><button id="swap">⇅ Tukar asal & tujuan</button></p>
- <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no"></div></div>${banner()}<div id="res"></div>${myVouchers()}`;
+ <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no"></div></div>${banner()}${myVouchers()}`;
  V.querySelector('.dates').onclick=e=>{const d=e.target.closest('button')?.dataset.d;if(!d)return;const a=$('#dari').value,b=$('#ke').value;date=d;home();$('#dari').value=a;$('#ke').value=b;info('dari');info('ke')};
  suggest('dari');suggest('ke');setupWil('dari');setupWil('ke');
  $('#swap').onclick=()=>{const a=$('#dari').value;$('#dari').value=$('#ke').value;$('#ke').value=a;info('dari');info('ke');
@@ -1013,11 +1013,12 @@ const busIcon=(m,west)=>L.divIcon({className:'bus-icon',iconSize:[72,31],iconAnc
 // daerah yang dilewati, berurutan sesuai halte
 const areas=legs=>legs.flatMap(l=>l.stops.map(i=>P[i][3])).filter((r,n,x)=>r&&x.indexOf(r)===n);
 const areaText=legs=>`<p>📍 <b>Melewati:</b> ${areas(legs).join(' → ')}</p>`;
-function find(a,b){const o=options(a,b,date),R=$('#res');$('#err').textContent='';
- if(!o.length){R.innerHTML='<div class="card">Tidak ditemukan rute naik kendaraan (mungkin cukup jalan kaki).</div>';return}
- R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">Pilih satu rute. Tarifnya kamu tebak dulu.</div></div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${vehicleRow(x.legs)}<p>⏱️ ±${Math.round(x.min)} menit · 🚌 ${x.legs.length} kendaraan</p>${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">Pilih rute ini</button><button data-m="${i}">🗺️ Lihat di peta</button></div></div>`).join('');
- showTrip(a,b,o[0].legs);(innerWidth<960?$('#peta'):R).scrollIntoView({behavior:'smooth'});
- R.onclick=e=>{const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:'smooth',block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined)quiz({a,b,o:o[i]})};
+function find(a,b){const o=options(a,b,date),R=$('#res');$('#err').textContent='';document.body.classList.add('ada-rute');   // hasil di paling atas panel
+ if(!o.length){R.innerHTML='<div class="card">Tidak ditemukan rute naik kendaraan (mungkin cukup jalan kaki).</div>';R.scrollIntoView();return}
+ R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">Pilih satu rute. Tarifnya kamu tebak dulu.</div><p class="row"><button data-ubah>✏️ Ubah pencarian</button></p></div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${vehicleRow(x.legs)}<p>⏱️ ±${Math.round(x.min)} menit · 🚌 ${x.legs.length} kendaraan</p>${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">Pilih rute ini</button><button data-m="${i}">🗺️ Lihat di peta</button></div></div>`).join('');
+ showTrip(a,b,o[0].legs);R.scrollIntoView();
+ R.onclick=e=>{if('ubah'in e.target.dataset){R.innerHTML='';document.body.classList.remove('ada-rute');$('#cari-rute').scrollIntoView({behavior:'smooth'});return}
+  const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:'smooth',block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined)quiz({a,b,o:o[i]})};
 }
 function quiz(t){trip=t;showTrip(t.a,t.b,t.o.legs);const net=t.o.fare.net;
  let c=new Set([net]);for(const v of[...(PROMO.includes(date)?[2,3,5000,3500]:[3500,5000,10000,2000,7000,8500,13500])]){if(c.size>=4)break;c.add(v)}
