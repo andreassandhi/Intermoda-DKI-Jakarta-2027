@@ -37,7 +37,7 @@ assert.equal(naik(bus,1,290),305);                                       // sebe
 assert.equal(naik(bus,0,230),undefined);                                 // tunggu lebih dari 60 menit
 assert.equal(naik(bus,0,1319),1320);assert.equal(naik(bus,0,1321),undefined);assert.equal(naik(bus,1,1321),1325);
 assert.equal(naik(bus,0,600,5),undefined);                               // Sabtu tidak jalan
-assert.equal(E.terakhir(bus,1,0,0),1325);assert.deepEqual(E.susul(bus,0,605,0),[605,615,625]);
+assert.equal(E.terakhir(bus,1,0,0),1325);assert.equal(E.pertama(bus,1,0,0),305);
 const malam={t:[0,1800],j:[[127,0,86399,1200]]};
 assert.equal(naik(malam,1,5),15);assert.equal(E.terakhir(malam,1,0,0),null); // bus 24 jam lewat tengah malam
 const lewat={t:[0,5400],j:[[16,82800,82800,0]]};                         // Jumat 23.00, tiba di halte ini Sabtu 00.30

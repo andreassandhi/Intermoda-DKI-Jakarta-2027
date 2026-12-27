@@ -99,13 +99,13 @@ function berikut(l,s,now,dow){let best=null;
     const naik=now<=awal?awal:Math.min(now+h/120,akhir);
     if(naik-now<=TUNGGU_MAKS&&(!best||naik<best.naik))best={naik,wait:naik-now,tiap:h/60,akhir,hari};}
   return best}
-// perkiraan beberapa keberangkatan berikutnya di halte yang sama
-function susul(l,s,naik,dow,n=3){const out=[naik];
-  while(out.length<n){const x=berikut(l,s,out.at(-1)+.01,dow);if(!x)break;const t=Math.max(Math.min(out.at(-1)+x.tiap,x.akhir),x.naik);if(t-out.at(-1)<.5)break;out.push(t)}
-  return out}
 // kendaraan terakhir di halte ke-s pada hari layanan `hari` (dari berikut()); null = jalan 24 jam
 function terakhir(l,s,hari,dow){let z=0;
   for(const[mask,a,b]of l.j)if(mask>>((dow+hari+7)%7)&1){if(b-a>86000)return null;z=Math.max(z,b/60+hari*1440+l.t[s]/60)}
+  return z}
+// kendaraan pertama di halte ke-s pada hari layanan itu
+function pertama(l,s,hari,dow){let z=1e9;
+  for(const[mask,a]of l.j)if(mask>>((dow+hari+7)%7)&1)z=Math.min(z,a/60+hari*1440+l.t[s]/60);
   return z}
 // opt: {pen: penalti naik (menit), allow: fungsi mode, mulai: menit sejak 00.00, dow: 0=Senin}
 function search(from,to,opt){
@@ -129,7 +129,7 @@ function search(from,to,opt){
   ev.reverse();
   const legs=[];let cur=null,clock=0,walkMin=0;
   for(const e of ev){
-    if(e[0]==='board'){const l=L[e[1]];const x=e[3];clock+=x.wait;cur={line:e[1],a:e[2],m:l.m,r:l.r,h:l.h,wait:x.wait,start:clock,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,e[2],x.hari,dow),nanti:susul(l,e[2],x.naik,dow)}}
+    if(e[0]==='board'){const l=L[e[1]];const x=e[3];clock+=x.wait;cur={line:e[1],a:e[2],m:l.m,r:l.r,h:l.h,wait:x.wait,start:clock,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,e[2],x.hari,dow),awal:pertama(l,e[2],x.hari,dow)}}
     else if(e[0]==='ride'){const l=L[e[1]];clock+=(l.t[e[2]+1]-l.t[e[2]])/60}
     else if(e[0]==='walk'){clock+=e[3];walkMin+=e[3]}
     else{const l=L[cur.line];cur.b=e[2];if(cur.b>cur.a){cur.min=(l.t[cur.b]-l.t[cur.a])/60;cur.km=Math.max(0,l.d[cur.b]-l.d[cur.a])/1000;cur.stops=l.s.slice(cur.a,cur.b+1);legs.push(cur)}cur=null}
@@ -157,9 +157,9 @@ function rangkai(langkah,date,mulai=600){
     DATA.lines.forEach((l,i)=>{if(l.r!==r||l.m!==m)return;
       l.s.forEach((p,a)=>{if(p!==dari)return;const b=l.s.indexOf(ke,a+1);if(b<0)return;
         const x=berikut(l,a,mulai+clock,dow);if(!x)return;const min=(l.t[b]-l.t[a])/60,tiba=clock+x.wait+min;
-        if(!best||tiba<best.tiba)best={tiba,leg:{line:i,a,b,m,r,h:l.h,wait:x.wait,start:clock+x.wait,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,a,x.hari,dow),nanti:susul(l,a,x.naik,dow),min,km:Math.max(0,l.d[b]-l.d[a])/1000,stops:l.s.slice(a,b+1)}}})});
+        if(!best||tiba<best.tiba)best={tiba,leg:{line:i,a,b,m,r,h:l.h,wait:x.wait,start:clock+x.wait,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,a,x.hari,dow),awal:pertama(l,a,x.hari,dow),min,km:Math.max(0,l.d[b]-l.d[a])/1000,stops:l.s.slice(a,b+1)}}})});
     if(!best)return null;legs.push(best.leg);clock=best.tiba;di=ke;
   }
   return{legs,min:clock,walkMin,mulai,fare:fare(legs,date)};
 }
-if(typeof module!=='undefined')module.exports={rangkai,sibuk,jbdKm,berikut,susul,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
+if(typeof module!=='undefined')module.exports={rangkai,sibuk,jbdKm,berikut,pertama,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
