@@ -9,14 +9,13 @@
 6. Pasang URL itu di `server` pada `src/kontak.json`, lalu jalankan `python3 src/assemble.py` dan unggah.
 
 ## Uji (dari HP)
-- [ ] Pasang satu iklan uji; muncul di sheet `iklan` dengan status `Menunggu`, dan belum terlihat di perangkat lain.
-- [ ] Pilih status `Layak tayang`; buka game di perangkat lain; iklan uji terlihat di peta.
+- [ ] Pasang satu iklan uji; muncul di sheet `iklan` dengan status `Tayang otomatis`, dan langsung terlihat di perangkat lain.
 - [ ] Pilih status `Tidak layak`; muat ulang; iklan hilang.
 - [ ] Kirim satu masukan; muncul di sheet `masukan`.
 - [ ] Tombol Laporkan; muncul di sheet `lapor`.
 
 ## Kurasi harian
-Email ringkasan dikirim sekitar pukul 07.00 (zona waktu proyek Apps Script) bila ada iklan menunggu, laporan, atau masukan baru. Di sheet `iklan`, kolom `status`: **Layak tayang** = tampil untuk semua pemain, **Tidak layak** = tidak tampil. Iklan `Menunggu` tidak pernah tampil. Klik tautan di kolom `pratinjau` untuk melihat iklan dan gambarnya persis seperti di game (jangan sebarkan tautan ini; isinya kode rahasia iklan). Periksa juga gambar dan link Shopee. Yang harus ditolak: penipuan, judi, pinjaman ilegal, konten dewasa, nomor atau alamat milik orang lain. Ragu berarti `Tidak layak`.
+Email ringkasan dikirim sekitar pukul 07.00 (zona waktu proyek Apps Script) bila ada iklan yang belum diperiksa, laporan, atau masukan baru. Di sheet `iklan`, kolom `status`: **Tayang otomatis** = iklan baru, sudah tampil tetapi belum Anda periksa; **Layak tayang** = sudah diperiksa dan tampil; **Tidak layak** atau **Menunggu** = tidak tampil. Klik tautan di kolom `pratinjau` untuk melihat iklan dan gambarnya persis seperti di game (jangan sebarkan tautan ini; isinya kode rahasia iklan). Periksa juga gambar dan link Shopee. Yang harus diturunkan: penipuan, judi, pinjaman ilegal, konten dewasa, nomor atau alamat milik orang lain. Ragu berarti `Tidak layak`.
 
 ## Berita otomatis (halaman Promo)
 Setiap 6 jam `perbaruiInfo` membaca RSS resmi media (detikNews, CNN Indonesia, Antara, Media Indonesia, Medcom, Republika), menyaring yang tentang Jakarta (acara, jalan, angkutan, belanja, wisata), lalu mengisi sheet `info`. Baris yang tanggal `sampai`-nya sudah lewat dihapus otomatis.

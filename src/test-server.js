@@ -15,12 +15,12 @@ const iklan={id:'12345678',nama:'Uji',promo:'10-12',alamat:'=1+1',kontak:'081234
 const foto='data:image/jpeg;base64,/9j/'+'A'.repeat(44973)+'+=/1'.replace('=','B')+'C'.repeat(60000);   // potongan sel ke-2 dimulai di tengah
 assert.deepStrictEqual(get(),[]);
 assert(post({jenis:'iklan',iklan:{...iklan,gambar:foto},token:'0099'}).ok);
-assert.equal(gbr(iklan.id),'');                                                    // gambar belum dikurasi tidak bocor
 assert.equal(S.iklan[1][14],'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/#tinjau=12345678.0099');
-{const t=post({jenis:'tinjau',id:iklan.id,token:'0099'});assert(t.ok&&t.gambar===foto&&t.status==='Menunggu')}
+{const t=post({jenis:'tinjau',id:iklan.id,token:'0099'});assert(t.ok&&t.gambar===foto&&t.status==='Tayang otomatis')}
 assert(!post({jenis:'tinjau',id:iklan.id,token:'salah'}).ok);
 const status=v=>{S.iklan[1][11]=v};
-assert.equal(S.iklan[1][11],'Menunggu');assert.deepStrictEqual(get(),[]);            // belum dikurasi = tidak tampil
+assert.equal(S.iklan[1][11],'Tayang otomatis');assert.equal(get().length,1);assert.equal(gbr(iklan.id),foto);   // langsung tampil
+status('Menunggu');assert.deepStrictEqual(get(),[]);assert.equal(gbr(iklan.id),'');  // disembunyikan pengelola: gambar pun tidak bocor
 status('Tidak layak');assert.deepStrictEqual(get(),[]);status('Layak tayang');
 assert.deepStrictEqual(get(),[{...iklan,gambar:true}]);assert.equal(gbr(iklan.id),foto);assert.equal(gbr('id'),'');                                             // kembali utuh, nol depan tetap, tanpa '
 assert(!post({jenis:'iklan',iklan,token:'xxxx'}).ok);                                 // id ganda

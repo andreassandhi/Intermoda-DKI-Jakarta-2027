@@ -27,7 +27,7 @@ Tiap jalur di `data.json` punya kolom `j` (hari, jam mulai, jam selesai, jarak a
 Termasuk: Mikrotrans, TransJakarta, Transjabodetabek, MRT, LRT Jakarta. Di luar (bayar terpisah): LRT Jabodebek (asumsi), KRL, dan KA Bandara.
 
 ## Iklan self-service & masukan
-Halaman **Iklan**: etalase kotak berhalaman menggantikan peta (jumlah kotak mengikuti ukuran layar), urut abjad dengan diskon aktif di depan, saringan kategori, trayek (berhenti dalam 800 m dari toko), kota, dan kecamatan. "Rute ke sini" memunculkan peta dengan angkutan menuju toko. Form pasang iklan di kanan (di bawah pada layar sempit). Iklan tayang setelah lolos kurasi pemilik game di Google Sheet. Halaman **Masukan** menggantikan peta; panel perjalanan di kiri tetap ada.
+Halaman **Iklan**: etalase kotak berhalaman menggantikan peta (jumlah kotak mengikuti ukuran layar), urut abjad dengan diskon aktif di depan, saringan kategori, trayek (berhenti dalam 800 m dari toko), kota, dan kecamatan. "Rute ke sini" memunculkan peta dengan angkutan menuju toko. Form pasang iklan di kanan (di bawah pada layar sempit). Iklan langsung tayang setelah pemasang menyetujui Syarat dan Ketentuan (`BAB.syarat`); pemilik game menurunkannya lewat Google Sheet. Halaman **Masukan** menggantikan peta; panel perjalanan di kiri tetap ada.
 
 - Iklan dibuka satu per satu di jendela tersendiri; harus ditutup sebelum membuka yang lain.
 - Gambar: JPG/PNG/WebP, maksimal 15 MB, minimal 400×300. Otomatis menjadi 800×600 (4:3) di perangkat pemasang: rasio yang mirip dipotong tipis, yang lain ditampilkan utuh di atas latar buram. Disimpan di lembar `gambar`.
@@ -36,7 +36,7 @@ Halaman **Iklan**: etalase kotak berhalaman menggantikan peta (jumlah kotak meng
 
 **Agar terlihat oleh semua pemain:** pasang `src/server.gs` di Google Sheet Anda (petunjuk di kepala file), isi URL `/exec` ke `server` di `src/kontak.json`, lalu `python3 src/assemble.py`. Tanpa itu iklan hanya tersimpan di perangkat pembuatnya.
 
-Pengaman: kurasi lewat kolom `status` (hanya `Layak tayang` yang tampil), batas panjang, daftar kata terlarang, maksimal 30 iklan baru per jam, tayang 30 hari, tombol Laporkan. Daftar kata mudah diakali, jadi tetap baca isi iklan sebelum meloloskan, dan periksa sheet `lapor` secara berkala; ubah status ke `Tidak layak` untuk menurunkan iklan.
+Pengaman: kolom `status` (`Tayang otomatis` dan `Layak tayang` tampil, lainnya tidak), batas panjang, daftar kata terlarang, maksimal 30 iklan baru per jam, tayang 30 hari, tombol Laporkan. Daftar kata mudah diakali, jadi baca iklan baru secara berkala, dan periksa sheet `lapor` secara berkala; ubah status ke `Tidak layak` untuk menurunkan iklan.
 
 ## Aturan, Promo, Halte, Nomor Rute
 Aturan (cara bermain, tarif, pasang iklan, sumber data, hak cipta & tanggal pembuatan) dan Promo (tarif Rp1 serta acara, sale mal, jalan ditutup, dan jam angkutan akhir tahun dari `src/info.json`; tiap butir punya tautan sumber dan hilang sendiri setelah tanggal `sampai`; `r` = rencana / tahun lalu; tanpa iklan toko) tampil di tengah menggantikan peta; di bawahnya ada berita terbaru yang dicari `perbaruiInfo` di `src/server.gs` tiap 6 jam (hanya judul, sumber, tanggal, dan tautan; isi berita tidak disalin); isinya di `BAB` dan `promo()` dalam `src/page.html`. Tanggal "Terakhir diperbarui" diisi `assemble.py`. Daftar Halte dan Nomor Rute ada di samping: ketuk halte untuk melihat lokasinya, ketuk rute untuk melihat lintasannya. Logo kendaraan di Nomor Rute menyaring daftar sekaligus jaringan di peta; tidak ada saringan di atas peta.
