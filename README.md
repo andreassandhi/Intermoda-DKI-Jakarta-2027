@@ -14,10 +14,13 @@ Buka `index.html` di browser. Daftar rute, nomor rute, dan titik henti per daera
 | Daerah halte | Batas wilayah © kontributor OpenStreetMap (ODbL) | Dihitung dari koordinat |
 | Tarif baru | Infografik haijakarta.id dan pemberitaan | Teks Pergub 31/2026 belum diperiksa |
 
+## Peta
+Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT/LRT hanya menghubungkan titik stasiun (perkiraan).
+
 ## Asumsi simulasi
 MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek menjadi Rp10.000; tarif jam pagi dan golongan gratis belum dihitung.
 
 ## Pengembangan
 - Ubah tampilan (`src/page.html`) atau aturan tarif (`src/engine.js`), lalu `python3 src/assemble.py`.
 - Tes tarif dan rute: `node src/test.js`.
-- `extract.py`, `build.py`, `region.py`, `official.py` mencatat cara data dibuat. Skrip ini butuh unduhan mentah yang tidak disertakan dan path-nya perlu disesuaikan.
+- `extract.py`, `build.py`, `region.py`, `official.py`, `shapes.py` mencatat cara data dibuat. Skrip ini butuh unduhan mentah yang tidak disertakan dan path-nya perlu disesuaikan.

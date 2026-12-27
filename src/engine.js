@@ -1,5 +1,5 @@
 // ===== MESIN TARIF & RUTE =====
-const MODE={mikro:['Mikrotrans','#0a8fd6'],nonbrt:['TJ Non-BRT','#e67e22'],brt:['TJ BRT','#c0262d'],tjd:['Transjabodetabek','#6b3fa0'],mrt:['MRT Jakarta','#1d4ed8'],lrt:['LRT Jakarta','#0f8a5f']};
+const MODE={mikro:['Mikrotrans','#38bdf8','#04263a'],nonbrt:['TJ Non-BRT','#f59e0b','#2b1a00'],brt:['TransJakarta BRT','#0b2e6f'],tjd:['Transjabodetabek','#7c3aed'],mrt:['MRT Jakarta','#15803d'],lrt:['LRT Jakarta','#dc2626']};
 const PROMO=['2026-12-24','2026-12-25','2026-12-31','2027-01-01'];
 const NEWDATE='2027-01-02';
 const rail=m=>m==='mrt'||m==='lrt';

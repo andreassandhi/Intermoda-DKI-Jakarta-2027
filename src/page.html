@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>__LEAFLET_CSS__</style>
 <title>Naik Angkot Jakarta 2027</title>
 <meta name="claude:search" content="Game edukasi tarif integrasi angkutan umum Jakarta 2027. Pemain memilih asal dan tujuan, menebak tarif, lalu menempuh rute di peta dengan Mikrotrans, TransJakarta, MRT dan LRT. Bukan aplikasi resmi.">
 <style>
@@ -7,6 +8,16 @@
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header{background:var(--r);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header small{opacity:.85}
 main{max-width:680px;margin:0 auto;padding:12px}
+.peta{margin-bottom:10px}
+#leaflet{height:65vh;border-radius:12px;background:#eef0ea;z-index:0}
+.filter{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0;font-size:13px}
+.filter label{display:flex;align-items:center;gap:5px;margin:0;color:var(--ink);font-size:13px}
+.filter i{width:18px;height:6px;border-radius:3px;display:inline-block}
+@media(min-width:960px){
+ main{max-width:none;display:grid;grid-template-columns:minmax(380px,480px) 1fr;gap:12px;align-items:start}
+ .peta{position:sticky;top:12px;margin:0}
+ #leaflet{height:calc(100vh - 150px);min-height:420px}
+}
 nav{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 button,select,input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid #cfc4bd;background:#fff;color:var(--ink)}
 button{cursor:pointer}button.pri{background:var(--r);border-color:var(--r);color:#fff;font-weight:600}button.on{background:var(--ink);color:#fff}
@@ -33,10 +44,19 @@ ol{margin:6px 0;padding-left:20px}
 </style></head><body>
 <header><h1>🚐 Naik Angkot Jakarta</h1><small>Game edukasi tarif integrasi 2027 · bukan aplikasi resmi Pemprov DKI</small></header>
 <main>
+<div>
 <nav id="nav"></nav>
 <div class="saldo"><span>💳 Saldo: <span id="saldo"></span></span><span>⭐ Skor: <span id="skor">0</span></span></div>
 <div id="view"></div>
+</div>
+<aside class="peta card" id="peta">
+ <div class="row"><select id="rute" class="grow" aria-label="Sorot satu rute"></select><button id="semua">Semua rute</button></div>
+ <div class="filter" id="filter"></div>
+ <div id="leaflet"></div>
+ <div class="mute" id="ket"></div>
+</aside>
 </main>
+<script>__LEAFLET_JS__</script>
 <script>
 __ENGINE__
 prepare(__DATA__);
@@ -45,7 +65,7 @@ const $=s=>document.querySelector(s),V=$('#view');
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const P=DATA.places,name=i=>esc(P[i][0]);
-const chip=l=>`<span class="chip" style="background:${MODE[l.m][1]}">${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':esc(l.r)}</span>`;
+const chip=l=>`<span class="chip" style="background:${MODE[l.m][1]};color:${MODE[l.m][2]||'#fff'}">${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':esc(l.r)}</span>`;
 // nama sama bisa ada di lokasi berbeda -> beri nomor lokasi
 const byLabel=new Map(),labelOf=new Map(),cnt={};
 [...ADJ.used].sort((a,b)=>P[a][0].localeCompare(P[b][0])||a-b).forEach(i=>{const n=P[i][0];cnt[n]=(cnt[n]||0)+1;const l=cnt[n]>1?`${n} (lokasi ${cnt[n]})`:n;byLabel.set(l,i);labelOf.set(i,l)});
@@ -70,7 +90,7 @@ function suggest(id){const el=$('#'+id),box=$('#s-'+id);
  box.onclick=e=>{const b=e.target.closest('button[data-l]');if(!b)return;el.value=b.dataset.l;box.innerHTML='';el.blur()};
  V.querySelector(`[data-x="${id}"]`).onclick=()=>{el.value='';box.innerHTML='';el.focus()};
 }
-function home(){trip=null;
+function home(){trip=null;if(mapReady)showNetwork();
  V.innerHTML=`<div class="card"><h2>Mau pergi ke mana?</h2>
  <label>Tanggal perjalanan: <b>${tglID(date)}</b></label><div class="dates">${[['2026-12-27','27 Des<br>tarif lama'],['2026-12-31','31 Des<br>promo Rp1'],['2027-01-02','2 Jan 2027<br>tarif baru']].map(([v,t])=>`<button data-d="${v}" class="${date===v?'on':''}">${t}</button>`).join('')}</div>
  ${field('dari','Berangkat dari')}
@@ -92,9 +112,9 @@ const walks=(a,b,legs)=>{const s=legs[0].stops[0],e=legs.at(-1).stops.at(-1),w=[
  return w.length?`<p class="mute">${w.join('<br>')}</p>`:''};
 function find(a,b){const o=options(a,b,date),R=$('#res');$('#err').textContent='';
  if(!o.length){R.innerHTML='<div class="card">Tidak ditemukan rute naik kendaraan (mungkin cukup jalan kaki).</div>';return}
- R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">Pilih satu rute. Tarifnya kamu tebak dulu.</div></div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.legs.map(chip).join(' → ')}<p>⏱️ ±${Math.round(x.min)} menit · 🚌 ${x.legs.length} kendaraan</p>${walks(a,b,x.legs)}<button class="pri" data-i="${i}">Pilih rute ini</button></div>`).join('');
- R.scrollIntoView({behavior:'smooth'});
- R.onclick=e=>{const i=e.target.dataset.i;if(i!==undefined)quiz({a,b,o:o[i]})};
+ R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">Pilih satu rute. Tarifnya kamu tebak dulu.</div></div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.legs.map(chip).join(' → ')}<p>⏱️ ±${Math.round(x.min)} menit · 🚌 ${x.legs.length} kendaraan</p>${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">Pilih rute ini</button><button data-m="${i}">🗺️ Lihat di peta</button></div></div>`).join('');
+ showTrip(a,b,o[0].legs);R.scrollIntoView({behavior:'smooth'});
+ R.onclick=e=>{const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:'smooth',block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined)quiz({a,b,o:o[i]})};
 }
 function quiz(t){trip=t;const net=t.o.fare.net;
  let c=new Set([net]);for(const v of[...(PROMO.includes(date)?[2,3,5000,3500]:[3500,5000,10000,2000,7000,8500,13500])]){if(c.size>=4)break;c.add(v)}
@@ -102,27 +122,19 @@ function quiz(t){trip=t;const net=t.o.fare.net;
  V.innerHTML=`<div class="card"><h2>Tebak dulu 🤔</h2><p>Berapa total biaya bersih (setelah cashback) untuk ${t.o.legs.map(chip).join(' → ')}?</p><div class="row">${c.map(v=>`<button data-v="${v}">${rp(v)}</button>`).join('')}</div></div>`;
  V.querySelector('.row').onclick=e=>{const v=e.target.dataset.v;if(v===undefined)return;t.guess=+v;if(+v===net)skor+=50;t.step=0;t.cb=false;ride()};
 }
-function draw(t){const cv=$('#map'),W=cv.width=cv.clientWidth*2,H=cv.height=600,g=cv.getContext('2d');
- const pts=t.o.legs.flatMap(l=>l.stops.map(i=>P[i]));const la=pts.map(p=>p[1]),lo=pts.map(p=>p[2]);
- const x0=Math.min(...lo),x1=Math.max(...lo),y0=Math.min(...la),y1=Math.max(...la),k=Math.min((W-120)/(x1-x0||.01),(H-120)/(y1-y0||.01));
- const X=p=>W/2+(p[2]-(x0+x1)/2)*k,Y=p=>H/2-(p[1]-(y0+y1)/2)*k;
- const paint=(pos)=>{g.clearRect(0,0,W,H);g.lineCap=g.lineJoin='round';
-  t.o.legs.forEach((l,n)=>{g.globalAlpha=n<=t.step?1:.35;g.strokeStyle=MODE[l.m][1];g.lineWidth=10;g.beginPath();l.stops.forEach((i,j)=>j?g.lineTo(X(P[i]),Y(P[i])):g.moveTo(X(P[i]),Y(P[i])));g.stroke();
-   g.fillStyle='#fff';for(const i of[l.stops[0],l.stops.at(-1)]){g.beginPath();g.arc(X(P[i]),Y(P[i]),9,0,7);g.fill();g.stroke()}});
-  g.globalAlpha=1;g.font='54px system-ui';g.textAlign='center';g.textBaseline='middle';
-  g.fillText('🚩',X(pts.at(-1)),Y(pts.at(-1))-30);if(pos){const m=t.o.legs[t.step]?.m;g.fillText(m==='mrt'||m==='lrt'?'🚆':m==='mikro'?'🚐':'🚌',X(pos),Y(pos))}};
- return paint;
-}
 function ride(){const t=trip,legs=t.o.legs,f=t.o.fare;
  if(t.step>=legs.length)return receipt();
  const l=legs[t.step],c=f.charges[t.step];
- V.innerHTML=`<div class="card"><canvas id="map"></canvas></div><div class="card"><h3>Kendaraan ${t.step+1} dari ${legs.length}: ${chip(l)}</h3><p><b>Nomor rute ${esc(l.r)}</b> · ${esc(DATA.lines[l.line].n)}</p>
+ V.innerHTML=`<div class="card"><h3>Kendaraan ${t.step+1} dari ${legs.length}: ${chip(l)}</h3><p><b>Nomor rute ${esc(l.r)}</b> · ${esc(DATA.lines[l.line].n)}</p>
  <div>Naik di <b>${name(l.stops[0])}</b>, arah ${esc(l.h)}<br>Turun di <b>${name(l.stops.at(-1))}</b><br><span class="mute">${l.stops.length-1} pemberhentian · ${l.km.toFixed(1)} km · ±${Math.round(l.min)} mnt (+ tunggu ±${Math.round(l.wait)} mnt)</span></div>
  ${walks(t.a,t.b,legs)}<p>Potongan saldo di perjalanan ini: <b>${rp(c)}</b></p><button class="pri" id="tap">📳 Tap kartu & berangkat</button></div>`;
- const paint=draw(t);paint(P[l.stops[0]]);
+ showTrip(t.a,t.b,legs,t.step);
  $('#tap').onclick=e=>{if(saldo<c){saldo+=50000;e.target.textContent='Saldo diisi ulang Rp50.000'}saldo-=c;hud();e.target.disabled=true;
-  let n=0;const N=60,move=()=>{const u=n/N*(l.stops.length-1),i=Math.min(u|0,l.stops.length-2),v=u-i,A=P[l.stops[i]],B=P[l.stops[i+1]];
-   paint([0,A[1]+(B[1]-A[1])*v,A[2]+(B[2]-A[2])*v]);if(n++<N)requestAnimationFrame(move);else{t.step++;setTimeout(ride,350)}};move()};
+  if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'});
+  const bus=L.circleMarker(legPath(l)[0],{radius:11,color:'#111',weight:3,fillColor:'#ffd400',fillOpacity:1,renderer:svg}).addTo(overlay);
+  let n=0;const N=90,move=()=>{
+   const path=legPath(l),k=n/N*(path.length-1),j=Math.min(k|0,path.length-2),w=k-j;
+   bus.setLatLng([path[j][0]+(path[j+1][0]-path[j][0])*w,path[j][1]+(path[j+1][1]-path[j][1])*w]);if(n++<N)requestAnimationFrame(move);else{t.step++;setTimeout(ride,350)}};move()};
 }
 function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  const old=fare(legs,'2026-12-27'),diff=f.net-old.net;
@@ -179,5 +191,58 @@ function codes(){
   $('#t').innerHTML=`<p><b>${h.length} rute</b></p><table>${h.map(r=>`<tr><th>${esc(r[1])}</th><td>${esc(r[2])}</td></tr>`).join('')}</table>`};
  $('#k').value=kat;$('#c').value=cari;$('#k').oninput=e=>{kat=e.target.value;show()};$('#c').oninput=e=>{cari=e.target.value;show()};show();
 }
+// ===== PETA =====
+const map=L.map('leaflet',{preferCanvas:true,zoomSnap:.5}).setView([-6.21,106.84],11);
+const svg=L.svg();
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© kontributor OpenStreetMap'}).addTo(map);
+L.control.scale({imperial:false}).addTo(map);
+DATA.batas.forEach(w=>L.polyline(w,{color:'#8a817c',weight:1,dashArray:'4 4',interactive:false}).addTo(map));
+const overlay=L.layerGroup().addTo(map);
+let mapReady=false;
+const on={brt:true,mrt:true,lrt:true,nonbrt:false,mikro:false,tjd:false};
+const ORDER=['mikro','nonbrt','tjd','brt','lrt','mrt'];
+const linePath=l=>l.g||l.s.map(i=>[P[i][1],P[i][2]]);
+// potongan garis untuk satu perjalanan (dari halte naik sampai halte turun)
+const legPath=leg=>{const l=DATA.lines[leg.line];return l.g?l.g.slice(l.gi[leg.a],l.gi[leg.b]+1):leg.stops.map(i=>[P[i][1],P[i][2]])};
+const fit=pts=>{if(pts.length)map.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:16})};
+const stroke=(m,pts,w,o)=>{if(w>3)L.polyline(pts,{color:'#fff',weight:w+4,opacity:.9,interactive:false}).addTo(overlay);return L.polyline(pts,{color:MODE[m][1],weight:w,opacity:o}).addTo(overlay)};
+function stopMarker(i,m,r){
+ const c=L.circleMarker([P[i][1],P[i][2]],{radius:r,color:MODE[m][1],weight:3,fillColor:'#fff',fillOpacity:1}).addTo(overlay);
+ const box=document.createElement('div');
+ box.innerHTML=`<b>${name(i)}</b><br>${esc(P[i][3])}<br><button data-k="dari">Berangkat dari sini</button> <button data-k="ke">Ke sini</button>`;
+ box.onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(tab!=='main'||!$('#'+k)){tab='main';render()}$('#'+k).value=labelOf.get(i);map.closePopup()};
+ c.bindPopup(box).bindTooltip(name(i));
+}
+function showNetwork(){
+ overlay.clearLayers();$('#rute').value='';
+ ORDER.filter(m=>on[m]).forEach(m=>DATA.lines.forEach((l,n)=>{if(l.m!==m)return;
+  stroke(m,linePath(l),m==='mrt'||m==='lrt'?6:m==='brt'?3.5:2,m==='mikro'?.7:.85).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
+ $('#ket').textContent='Ketuk garis untuk menyorot satu rute. Cubit atau pakai tombol +/− untuk zoom.';
+}
+function showRoute(key){
+ const[m,r]=key.split('|'),ls=DATA.lines.filter(l=>l.m===m&&l.r===r);overlay.clearLayers();$('#rute').value=key;
+ ls.forEach(l=>stroke(m,linePath(l),5,.95));
+ new Set(ls.flatMap(l=>l.s)).forEach(i=>stopMarker(i,m,5));
+ fit(ls.flatMap(linePath));
+ $('#ket').textContent=`${MODE[m][0]} ${r} · ${ls[0].n} (dua arah). Ketuk titik untuk nama halte.`;
+}
+function showTrip(a,b,legs,step){
+ overlay.clearLayers();$('#rute').value='';
+ const walk=(x,y)=>{if(x!==y)L.polyline([[P[x][1],P[x][2]],[P[y][1],P[y][2]]],{color:'#333',weight:3,dashArray:'2 7'}).addTo(overlay)};
+ walk(a,legs[0].stops[0]);walk(legs.at(-1).stops.at(-1),b);
+ legs.forEach((l,n)=>{if(n)walk(legs[n-1].stops.at(-1),l.stops[0]);stroke(l.m,legPath(l),6,step===undefined||n===step?1:.35).bindTooltip(`${MODE[l.m][0]} ${esc(l.r)}`,{sticky:true})});
+ legs.forEach(l=>{stopMarker(l.stops[0],l.m,7);stopMarker(l.stops.at(-1),l.m,7)});
+ const pin=(i,t)=>L.circleMarker([P[i][1],P[i][2]],{radius:4,color:'#111',fillColor:'#111',fillOpacity:1}).bindTooltip(t,{permanent:true,direction:'top'}).addTo(overlay);
+ pin(a,'Asal');pin(b,'🚩 Tujuan');
+ fit(step===undefined?[...legs.flatMap(legPath),[P[a][1],P[a][2]],[P[b][1],P[b][2]]]:legPath(legs[step]));
+ $('#ket').textContent=legs.map(l=>`${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':l.r}`).join(' → ')+' · garis putus-putus = jalan kaki';
+}
+$('#filter').innerHTML=Object.entries(MODE).map(([k,v])=>`<label><input type="checkbox" value="${k}" ${on[k]?'checked':''}><i style="background:${v[1]}"></i>${v[0]}</label>`).join('');
+$('#filter').onchange=e=>{on[e.target.value]=e.target.checked;showNetwork()};
+const uniqRoutes=new Map();DATA.lines.forEach(l=>uniqRoutes.set(l.m+'|'+l.r,l));
+$('#rute').innerHTML='<option value="">— Sorot satu rute —</option>'+Object.entries(MODE).map(([m,v])=>`<optgroup label="${v[0]}">${[...uniqRoutes].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true})).map(([k,l])=>`<option value="${k}">${esc(l.r)} · ${esc(l.n)}</option>`).join('')}</optgroup>`).join('');
+$('#rute').onchange=e=>e.target.value?showRoute(e.target.value):showNetwork();
+$('#semua').onclick=()=>{showNetwork();fit(DATA.lines.filter(l=>on[l.m]).flatMap(linePath))};
+mapReady=true;
 render();
 </script></body></html>
