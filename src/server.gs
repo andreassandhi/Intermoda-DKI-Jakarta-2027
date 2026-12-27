@@ -4,7 +4,8 @@
 // Setelah ditempel, pilih fungsi "siapkan" lalu klik Run sekali.
 // Kurasi: iklan baru berstatus "Menunggu" dan TIDAK tampil. Pilih "Layak tayang" di kolom "status" untuk menayangkan.
 var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','status','kategori','shopee','pratinjau'],
-             masukan:['waktu','rute','nilai','pesan'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3']};
+             masukan:['waktu','rute','nilai','pesan'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
+             info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal']};
 var KOL_STATUS = KOLOM.iklan.indexOf('status')+1;
 var GAME = 'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/';
 var KATEGORI = ['Makanan & Minuman','Fashion','Kecantikan & Kesehatan','Elektronik & Servis','Jasa','Oleh-oleh & Kerajinan','Rumah Tangga','Lainnya'];   // samakan dengan src/page.html
@@ -22,11 +23,13 @@ function json(o){return ContentService.createTextOutput(JSON.stringify(o)).setMi
 // potong panjang & simpan sebagai teks murni: tanda ' mencegah rumus, nol depan nomor HP hilang, dan "10-12" jadi tanggal
 function teks(v,n){v=String(v==null?'':v).trim().slice(0,n);return v?"'"+v:v}
 
-// Jalankan SEKALI dari editor Apps Script: buat semua lembar + email ringkasan harian ke akun Anda
+// Jalankan SEKALI dari editor Apps Script: buat semua lembar + email ringkasan harian + pencarian berita tiap 6 jam
 function siapkan(){
   Object.keys(KOLOM).forEach(function(n){var s=sheet(n);s.getRange(1,1,1,KOLOM[n].length).setValues([KOLOM[n]]);s.setFrozenRows(1)});
-  ScriptApp.getProjectTriggers().forEach(function(t){if(t.getHandlerFunction()==='ringkasanHarian')ScriptApp.deleteTrigger(t)});
+  ScriptApp.getProjectTriggers().forEach(function(t){if(['ringkasanHarian','perbaruiInfo'].indexOf(t.getHandlerFunction())>=0)ScriptApp.deleteTrigger(t)});
   ScriptApp.newTrigger('ringkasanHarian').timeBased().everyDays(1).atHour(7).create();
+  ScriptApp.newTrigger('perbaruiInfo').timeBased().everyHours(6).create();
+  perbaruiInfo();
 }
 // email hanya dikirim bila ada iklan yang menunggu kurasi, atau laporan/masukan baru dalam 24 jam terakhir
 function ringkasanHarian(){
@@ -37,12 +40,78 @@ function ringkasanHarian(){
     iklan.map(function(a){return '- ['+a.kategori+'] '+a.nama+' | '+a.promo+' | '+a.alamat+' | '+a.kontak+'\n  Lihat: '+a.pratinjau}).join('\n')+'\n\nBuka sheet: '+SpreadsheetApp.getActiveSpreadsheet().getUrl()+'\nKolom "status": pilih "Layak tayang" atau "Tidak layak".');
 }
 
+// ===== BERITA OTOMATIS (tab Promo) =====
+// Tiap 6 jam: hapus baris lembar "info" yang tanggal "sampai"-nya lewat, lalu cari berita baru dari RSS resmi media.
+// Yang disimpan hanya judul, sumber, dan tautan. Sembunyikan satu berita: ubah "status" menjadi Sembunyi (jangan hapus barisnya, nanti muncul lagi).
+// Menambah sendiri: isi jenis, judul, sampai (2027-01-31), url (https://...), sumber, status Tayang.
+var RSS = [['detikNews','https://news.detik.com/berita/rss'],['CNN Indonesia','https://www.cnnindonesia.com/nasional/rss'],['CNN Indonesia','https://www.cnnindonesia.com/gaya-hidup/rss'],
+  ['Antara','https://www.antaranews.com/rss/metro.xml'],['Antara','https://www.antaranews.com/rss/terkini.xml'],['Antara','https://megapolitan.antaranews.com/rss/terkini.xml'],
+  ['Media Indonesia','https://mediaindonesia.com/feed/all'],['Medcom','https://www.medcom.id/feed'],['Republika','https://www.republika.co.id/rss/news']];
+var TAYANG='Tayang', SEMBUNYI='Sembunyi', MAKS_JENIS=8;
+var WILAYAH = /jakarta|jabodetabek|\bdki\b|bundaran hi\b|sudirman|thamrin|\bmonas\b|\bancol\b|\bdufan\b|\btmii\b|taman mini|ragunan|kota tua|kemayoran|jiexpo|\bjis\b|\bgbk\b|senayan|blok m\b|\bmrt\b|\blrt\b|\bkrl\b|commuter line/i;
+var LUAR_KOTA = /surabaya|bandung|yogya|jogja|\bsolo\b|semarang|medan\b(?! merdeka)|makassar|\bbali\b|palembang|lampung|malang|puncak/i;
+var BUANG = /tewas|meninggal|korban|kecelakaan|tabrak|bunuh|mayat|jasad|tangkap|begal|tawuran|narkoba|sabu|korupsi|suap|curi|maling|perkosa|cabul|pelecehan|bentrok|kebakaran|terbakar|tersangka|penipu|hoaks|ricuh|demo\b|unjuk rasa|sidang|gugat|judi|dikeroyok|aniaya|copet|rusuh|dprd|golkar|partai|presiden|prabowo|mensesneg|cuaca|\bfoto\b|ootd|fancam|fanchant|lagu\b|omzet|dampak ekonomi|personel|khawatir|usul|keluhkan/i;
+var UMUM = /^(jakarta|konser|tahun|baru|natal|libur|nataru|jadwal|tiket|gratis|tarif|acara|festival|malam|desember|januari|lokasi|daftar|harga|2026|2027|2028|transjakarta|selama|untuk|dari|dengan|saat|yang|pada|catat|kembang|pesta|hingga|jam|operasional|rute|lalu|lintas|rekayasa|sekitar|dki|mrt|lrt|krl|ini|dan|ada|cek|bisa|jalan)$/;   // kata biasa, tidak dihitung sebagai topik
+var JENIS_INFO = [
+  ['jalan',/(jalan|ruas|lalu lintas|lalin|arus|tol).{0,50}(ditutup|penutupan|tutup|dialihkan|pengalihan|rekayasa)|(penutupan|pengalihan|rekayasa|tutup).{0,30}(jalan|arus|lalu lintas|lalin)|car free|bebas kendaraan|ganjil.genap|contraflow|kantong parkir/i],
+  ['angkutan',/(trans ?jakarta|\btransj\b|\bmrt\b|\blrt\b|\bkrl\b|commuter|mikrotrans|jaklingko|transjabodetabek|transum|transportasi umum).{0,90}(tarif|jadwal|rute|\bjam\b|operasi|gratis|tambah|perpanjang|halte|stasiun|rp ?1\b)|(tarif|jadwal|rute|\bjam\b|gratis|tambah|perpanjang).{0,90}(trans ?jakarta|\btransj\b|\bmrt\b|\blrt\b|\bkrl\b|commuter|mikrotrans|jaklingko|transjabodetabek)/i],
+  ['belanja',/\b(mal|mall|outlet|pusat (per)?belanja(an)?)\b.{0,60}(diskon|sale|promo|bazar)|(diskon|sale|promo|bazar).{0,60}\b(mal|mall|outlet|pusat (per)?belanja(an)?)\b|midnight sale|jakarta fair|pekan raya/i],
+  ['wisata',/(ancol|dufan|tmii|taman mini|ragunan|monas|museum|kota tua|planetarium|wisata).{0,70}(gratis|tiket|promo|diskon|jam buka|jam operasional|dibuka)|(gratis|tiket|promo|diskon|jam buka|jam operasional).{0,70}(ancol|dufan|tmii|taman mini|ragunan|monas|museum|kota tua|planetarium|wisata)/i],
+  ['acara',/(?=.*(konser|festival|pameran|kembang api|tahun baru|karnaval|panggung|pertunjukan|drone show|video mapping|bazar|air mancur))(?=.*(jadwal|lokasi|tiket|harga|gratis|daftar|catat|cek\b|digelar|gelar\b|panduan|parkir|shuttle|rute|hadir|meriah|sambut|lewat|\bdi (ancol|monas|gbk|tmii|jis|kota tua|bundaran)))/i]];
+var BULAN = {jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,ags:7,sep:8,okt:9,nov:10,des:11};
+
+function tgl(d){return new Date(d.getTime()+7*36e5).toISOString().slice(0,10)}   // tanggal WIB
+function tglSel(v){return Object.prototype.toString.call(v)==='[object Date]'?tgl(v):String(v).slice(0,10)}
+function polos(s){return String(s||'').replace(/<!\[CDATA\[|\]\]>/g,'').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^>]*>/g,' ').replace(/&quot;/g,'"').replace(/&#0?39;|&apos;|&rsquo;|&lsquo;/g,"'")
+  .replace(/&#(\d+);/g,function(_,n){return n<65536?String.fromCharCode(n):''}).replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim()}
+function jenisBerita(judul){
+  if(!WILAYAH.test(judul)||BUANG.test(judul)||(LUAR_KOTA.test(judul)&&!/jakarta/i.test(judul)))return '';
+  for(var i=0;i<JENIS_INFO.length;i++)if(JENIS_INFO[i][1].test(judul))return JENIS_INFO[i][0];return ''}
+// tanggal terakhir yang disebut (paling jauh 60 hari setelah terbit); bila tidak ada: 3 hari untuk jalan & angkutan, 7 hari untuk lainnya
+function sampaiTanggal(isi,terbit,jenis){
+  var ada=0,m,re=/(\d{1,2})\s+(jan|feb|mar|apr|mei|jun|jul|agu|ags|sep|okt|nov|des)[a-z]*\.?(?:\s+(20\d\d))?|\((\d{1,2})\/(\d{1,2})(?:\/(20\d\d))?\)/gi,th=terbit.getUTCFullYear();
+  while((m=re.exec(isi))){var h=+(m[1]||m[4]),b=m[2]?BULAN[m[2].toLowerCase()]:m[5]-1,y=+(m[3]||m[6]||0);
+    if(h<1||h>31||b<0||b>11)continue;
+    var t=Date.UTC(y||th,b,h);if(!y&&t<terbit.getTime()-90*864e5)t=Date.UTC(th+1,b,h);
+    if(t>terbit.getTime()&&t<terbit.getTime()+60*864e5)ada=Math.max(ada,t)}
+  return ada?new Date(ada).toISOString().slice(0,10):tgl(new Date(terbit.getTime()+(jenis==='jalan'||jenis==='angkutan'?3:7)*864e5))}
+function bacaRSS(xml,sumber,situs){
+  return (String(xml).match(/<item[\s>][\s\S]*?<\/item>/g)||[]).map(function(x){
+    var ambil=function(t){var m=x.match(new RegExp('<'+t+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+t+'>'));return m?polos(m[1]):''};
+    var judul=ambil('title'),url=ambil('link').split('?')[0],terbit=new Date(ambil('pubDate')),jenis=jenisBerita(judul);
+    if(!jenis||judul.length<15||isNaN(terbit)||url.length>400||!/^https:\/\/[^\s"'<>\\]+$/.test(url)||url.split('/')[2].split('.').slice(-2).join('.')!==situs.split('/')[2].split('.').slice(-2).join('.'))return null;
+    return {jenis:jenis,judul:judul.slice(0,180),url:url,sumber:sumber,terbit:terbit,sampai:sampaiTanggal(judul+' '+ambil('description'),terbit,jenis)}}).filter(Boolean)}
+function kunciJudul(j){return String(j).toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(function(k){return k.length>3}).sort()}
+function topik(j){return String(j).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(' ').filter(function(k){return k.length>2&&!UMUM.test(k)})}
+function mirip(a,b){var n=a.filter(function(k){return b.indexOf(k)>=0}).length;return n/Math.max(1,Math.min(a.length,b.length))>=.6}
+function perbaruiInfo(){
+  var kunci=LockService.getScriptLock();if(!kunci.tryLock(1000))return;
+  try{
+    var s=sheet('info'),kini=tgl(new Date()),r=baris('info');
+    for(var i=r.length-1;i>=0;i--)if(/^20\d\d-\d\d-\d\d$/.test(tglSel(r[i].sampai))&&tglSel(r[i].sampai)<kini)s.deleteRow(i+2);
+    var balas=[];RSS.forEach(function(x){try{var j=UrlFetchApp.fetch(x[1],{muteHttpExceptions:true,followRedirects:true});
+      if(j.getResponseCode()===200)balas=balas.concat(bacaRSS(j.getContentText(),x[0],x[1]))}catch(e){}});   // satu media gagal tidak menghentikan yang lain
+    var ada=baris('info'),url=ada.map(function(x){return String(x.url)}),judul=ada.map(function(x){return kunciJudul(x.judul)}),n={},t={},batas=Date.now()-7*864e5;
+    ada.forEach(function(x){if(x.status!==TAYANG)return;n[x.jenis]=(n[x.jenis]||0)+1;topik(x.judul).forEach(function(k){t[x.jenis+k]=(t[x.jenis+k]||0)+1})});
+    balas.sort(function(a,b){return b.terbit-a.terbit}).forEach(function(x){var k=kunciJudul(x.judul);
+      if(x.sampai<kini||x.terbit.getTime()<batas||(n[x.jenis]||0)>=MAKS_JENIS||url.indexOf(x.url)>=0||judul.some(function(j){return mirip(j,k)})||topik(x.judul).some(function(w){return t[x.jenis+w]>=2}))return;   // paling banyak 2 berita per topik
+      topik(x.judul).forEach(function(w){t[x.jenis+w]=(t[x.jenis+w]||0)+1});
+      n[x.jenis]=(n[x.jenis]||0)+1;url.push(x.url);judul.push(k);
+      s.appendRow([teks(Utilities.getUuid().slice(0,8),8),x.jenis,teks(x.judul,180),teks(x.sampai,10),teks(x.url,400),x.sumber,x.terbit,TAYANG,'otomatis'])});
+    PropertiesService.getScriptProperties().setProperty('info',new Date().toISOString());
+  }finally{kunci.releaseLock()}
+}
+function infoTayang(){var kini=tgl(new Date());return baris('info').filter(function(x){return x.status===TAYANG&&tglSel(x.sampai)>=kini&&/^https:\/\//.test(x.url)&&x.judul}).map(function(x){
+  var t=new Date(x.terbit);return {jenis:String(x.jenis),judul:String(x.judul),sampai:tglSel(x.sampai),url:String(x.url),sumber:String(x.sumber),terbit:isNaN(t)||!x.terbit?'':tgl(t)}})
+  .sort(function(a,b){return a.terbit<b.terbit?1:-1})}
+
 // gambar disimpan terpisah supaya daftar iklan tetap ringan; hanya dibaca saat iklannya dibuka
 function idGambar(){var s=sheet('gambar');return s.getRange(1,1,s.getLastRow(),1).getValues().map(function(r){return String(r[0])})}
 function bacaGambar(id){var i=idGambar().indexOf(String(id));return i<1?'':sheet('gambar').getRange(i+1,2,1,3).getValues()[0].join('')}
 function doGet(e){
   var batas=Date.now()-TAYANG_HARI*864e5,p=e&&e.parameter||{};
   var tayang=baris('iklan').filter(function(a){return a.status===LAYAK&&new Date(a.waktu).getTime()>batas});
+  if(p.info)return json({berita:infoTayang(),diperbarui:PropertiesService.getScriptProperties().getProperty('info')||''});
   if(p.gambar)return json({gambar:tayang.some(function(a){return String(a.id)===p.gambar})?bacaGambar(p.gambar):''});
   var ada=tayang.length?idGambar():[];
   return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0)})});

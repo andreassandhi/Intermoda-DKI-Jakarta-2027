@@ -38,6 +38,9 @@ const lewat={t:[0,5400],j:[[16,82800,82800,0]]};                         // Juma
 assert.equal(naik(lewat,1,10,5),30);assert.equal(naik(lewat,1,10,4),undefined);assert.equal(naik(lewat,1,1450,4),1470);
 assert.equal(E.hariKe('2027-01-02'),5);assert.equal(E.hariKe('2027-01-04'),0);
 console.log('tarif OK');
+// info akhir tahun: isian lengkap, tautan https, dan halte benar-benar dilayani
+{const I=require('./info.json').butir,D=require('./data.json'),ada=new Set(D.lines.flatMap(l=>l.s).map(i=>D.places[i][0]));
+for(const x of I){assert(['acara','jalan','angkutan','belanja','wisata'].includes(x.k),x.n);assert(x.n&&x.w&&x.t&&x.i&&x.s,x.n);assert(/^https:\/\/[^\s"]+$/.test(x.u),x.n);assert(/^\d{4}-\d\d-\d\d$/.test(x.sampai),x.n);assert(!x.halte||(ada.has(x.halte)&&x.tgl),x.n)}}
 E.prepare(require('./data.json'));const D=require('./data.json');
 const id=n=>{const i=D.places.findIndex(p=>p[0]===n);if(i<0)console.log('MISSING',n);return i};
 for(const[a,b]of [['Lebak Bulus','Monas 1'],['Kalideres','Stasiun LRT Velodrome'],['Term. Depok','Stasiun MRT Bundaran HI'],['Tanjung Priok','Blok M'],['Pasar Minggu','Ancol'],['Term. Kampung Melayu','Grogol'],['Stasiun LRT Jabodebek Harjamukti','Stasiun LRT Jabodebek Dukuh Atas'],['Stasiun LRT Jabodebek Jatimulya','Stasiun MRT Bundaran HI'],['Stasiun KRL Bogor','Stasiun MRT Bundaran HI'],['Stasiun KRL Tangerang','Stasiun KRL Bekasi'],['Stasiun KRL Bogor','Stasiun KA Bandara Soekarno-Hatta'],['Lebak Bulus','Stasiun KA Bandara Soekarno-Hatta']]){

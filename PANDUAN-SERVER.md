@@ -18,6 +18,13 @@
 ## Kurasi harian
 Email ringkasan dikirim sekitar pukul 07.00 (zona waktu proyek Apps Script) bila ada iklan menunggu, laporan, atau masukan baru. Di sheet `iklan`, kolom `status`: **Layak tayang** = tampil untuk semua pemain, **Tidak layak** = tidak tampil. Iklan `Menunggu` tidak pernah tampil. Klik tautan di kolom `pratinjau` untuk melihat iklan dan gambarnya persis seperti di game (jangan sebarkan tautan ini; isinya kode rahasia iklan). Periksa juga gambar dan link Shopee. Yang harus ditolak: penipuan, judi, pinjaman ilegal, konten dewasa, nomor atau alamat milik orang lain. Ragu berarti `Tidak layak`.
 
+## Berita otomatis (halaman Promo)
+Setiap 6 jam `perbaruiInfo` membaca RSS resmi media (detikNews, CNN Indonesia, Antara, Media Indonesia, Medcom, Republika), menyaring yang tentang Jakarta (acara, jalan, angkutan, belanja, wisata), lalu mengisi sheet `info`. Baris yang tanggal `sampai`-nya sudah lewat dihapus otomatis.
+- Menyembunyikan berita: ubah `status` menjadi `Sembunyi` (jangan hapus barisnya, nanti diambil lagi).
+- Menambah sendiri: isi `jenis` (acara/jalan/angkutan/belanja/wisata), `judul`, `sampai`, `url` (https), `sumber`, dan `status` `Tayang`.
+- Memperbarui sekarang juga: jalankan fungsi `perbaruiInfo` di Apps Script.
+- Saringannya memakai kata kunci, jadi sesekali ada berita yang kurang pas. Tanggal `sampai` ditebak dari judul; bila tidak ada tanggal, dipakai beberapa hari sejak terbit.
+
 ## Jika skrip diubah
 Jalankan `node src/test-server.js`, tempel isi baru ke Apps Script, simpan, jalankan `siapkan` sekali lagi (memperbarui judul kolom), lalu **Deploy → Manage deployments → Edit → Version: New version**, supaya URL tetap sama. Jangan membuat deployment baru.
 
