@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a4b8c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DsIeqheTJMJUSyqdAcOyVch+ZRuzR1kuu6c63f2Kakw=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-1gm4erz/XlD49sja8G6ibCBuiMM9iXXoTs9yB7zuOQI='; style-src 'unsafe-inline'; img-src data: blob: https://tile.openstreetmap.org https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; connect-src https://script.google.com https://script.googleusercontent.com https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DsIeqheTJMJUSyqdAcOyVch+ZRuzR1kuu6c63f2Kakw=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-ICdF8f5AvEiYK3QX/wk+UVpWhAqCEvHi+31oD7AoHdg='; style-src 'unsafe-inline'; img-src data: blob: https://tile.openstreetmap.org https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; connect-src https://script.google.com https://script.googleusercontent.com https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -788,7 +788,7 @@ nav button::before{content:'';position:absolute;top:12px;left:0;right:0;height:4
 nav button i{position:relative;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--r);transform:scale(.75);transition:transform .16s var(--ease-out),background-color .15s ease}
 nav button.on{background:none;box-shadow:none;color:var(--ink);-webkit-text-stroke:.5px}nav button.on i{transform:scale(1.1);background:var(--marka);border-color:var(--ink)}
 .slot>label::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;border:3px solid var(--r);background:#fff;margin-right:5px;vertical-align:-1px;box-sizing:content-box;width:6px;height:6px}.slot:last-child>label::before{background:var(--marka);border-color:var(--ink)}
-.card.peta{padding:0;overflow:hidden}.vsaya .ad{align-items:flex-start}#leaflet{border-radius:0}#ket{padding:8px 12px}#ket:empty,#isian:empty{display:none}#isian{padding:0 12px 8px}#isian p{margin:0}#isian button{min-height:38px;padding:6px 12px}
+.card.peta{padding:0;overflow:hidden}.vsaya .ad{align-items:flex-start}#leaflet{border-radius:0}#ket{padding:8px 12px}#ket:empty{display:none}
 /* garis jalur berjalan = sedang memuat */
 .jalur{position:relative;display:flex;justify-content:space-between;align-items:center;height:16px}.jalur::before{content:'';position:absolute;left:5px;right:5px;height:4px;background:currentColor;opacity:.45}
 .jalur i{position:relative;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--r)}.jalur u{position:absolute;left:0;width:100%;animation:jalan 1.8s ease-in-out infinite alternate}.jalur u::before{content:'';display:block;width:30px;height:14px;border-radius:4px 7px 3px 3px;background:var(--marka);border:2px solid var(--ink)}
@@ -848,10 +848,9 @@ dialog[open]{opacity:1;transform:none;transition-duration:.25s}
 dialog::backdrop{opacity:0;transition:opacity .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
 dialog[open]::backdrop{opacity:1}
 @starting-style{dialog[open]{opacity:0;transform:scale(.96)}dialog[open]::backdrop{opacity:0}}
-/* keterangan peta: satu baris tipis supaya peta tidak tertutup */
-.ket-peta:has(#ke-iklan){display:flex;align-items:center;gap:4px 12px;padding:4px 12px}.ket-peta:has(#ke-iklan) #ket{flex:1;min-width:0;padding:0;line-height:1.35}.ket-peta:has(#ke-iklan) #isian{flex:none;padding:0}
-#isian #ke-iklan{min-height:28px;padding:2px 0;border:0;background:none;color:var(--r);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-@media(pointer:coarse){#isian #ke-iklan{min-height:44px}}
+/* ajakan pasang iklan: di panel, menempel pada rute yang dimaksud */
+.ajak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:12px 0 0;padding:6px 6px 6px 12px;border-left:4px solid var(--marka);border-radius:4px;background:#f2f5f7;font-size:13px}.ajak button{padding:6px 10px;font-size:13px;font-weight:600;color:var(--r)}
+@media(pointer:coarse){.ajak button{min-height:44px}}
 /* HP: jendela menjadi lembar yang naik dari bawah, dekat jempol */
 @media(max-width:559px){
  dialog#d-progres,dialog#d-info,dialog#d-kartu,dialog#d-tahap,dialog#d-syarat,dialog#jendela{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -898,8 +897,7 @@ header{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,e
 <aside class="peta card" id="peta">
  <button id="ke-etalase">← Kembali ke etalase</button>
  <div id="leaflet"></div>
- <div class="ket-peta"><div class="mute" id="ket"></div>
- <div class="isian" id="isian"></div></div>
+ <div class="ket-peta"><div class="mute" id="ket"></div></div>
 </aside>
 <section id="panel" hidden></section>
 </main>
@@ -1477,9 +1475,9 @@ function find(a,b,pindah){if(tahap&&(tahap.a!==a||tahap.b!==b||tahap.d!==date))t
  if(!sudahJalan(o)){const m=jamBuka(a,b),asal=jam;if(m!==null){jam=m;$('#jam').value=m;return find(a,b,asal)}}
  if(!o.length){R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><p>Tidak ditemukan rute naik kendaraan pada tanggal ini. Mungkin cukup jalan kaki, atau coba tanggal lain.</p><p class="row"><button data-ubah>Ubah pencarian</button></p></div>`;
   R.onclick=e=>{if('ubah'in e.target.dataset)ubah()};R.scrollIntoView();return}
- R.innerHTML=`${th?`<div class="card promo"><b>🏆 Tantangan level ${th.i+1}: ${TAHAP[th.i].n}</b><br>${TAHAP[th.i].c}<br>Target: <b>${TAHAP[th.i].t}</b></div>`:''}<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${pindah!==undefined?`<b>Pukul ${pukul(pindah)} belum ada angkutan yang beroperasi, jadi dipilihkan jam terdekat.</b> `:''}${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button ${th?'hidden':''} data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>Sekitar <b>${Math.round(x.min)} menit</b>, ${x.legs.length} kendaraan</p>${macetRow(x.legs)}${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai,x.mulai+x.min)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${!th&&terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div></div>`).join('');
+ R.innerHTML=`${th?`<div class="card promo"><b>🏆 Tantangan level ${th.i+1}: ${TAHAP[th.i].n}</b><br>${TAHAP[th.i].c}<br>Target: <b>${TAHAP[th.i].t}</b></div>`:''}<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${pindah!==undefined?`<b>Pukul ${pukul(pindah)} belum ada angkutan yang beroperasi, jadi dipilihkan jam terdekat.</b> `:''}${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button ${th?'hidden':''} data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>Sekitar <b>${Math.round(x.min)} menit</b>, ${x.legs.length} kendaraan</p>${macetRow(x.legs)}${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai,x.mulai+x.min)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${!th&&terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div>${i?'':AJAK}</div>`).join('');
  showTrip(a,b,o[0].legs);R.scrollIntoView();
- R.onclick=e=>{if('ubah'in e.target.dataset)return ubah();if('ongkos'in e.target.dataset){setelan('ongkos',buka?'0':'1');return find(a,b)}
+ R.onclick=e=>{if('pasangRute'in e.target.dataset)return showTrip(a,b,o[0].legs);if('ubah'in e.target.dataset)return ubah();if('ongkos'in e.target.dataset){setelan('ongkos',buka?'0':'1');return find(a,b)}
   const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:GULIR(),block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined){const t={a,b,o:o[i],tahap:th};if(th||!terlihat.has(kunciLihat(a,b)))return quiz(t);trip=Object.assign(t,{guess:null,step:0,poin:0,bonus:0,mulaiLv:lv()});ride()}};
 }
 function quiz(t){trip=t;delete t.guess;showTrip(t.a,t.b,t.o.legs);const net=t.o.fare.paid;
@@ -1715,7 +1713,7 @@ function tandai(){const T=$('#t');if(tab!=='jelajah'||!T)return;
  T.querySelectorAll('.item').forEach(d=>{const ya=d.dataset.item===aktifK,b=d.firstElementChild;d.classList.toggle('on',ya);b.setAttribute('aria-expanded',ya);d.querySelector('.rinci')?.remove();if(!ya)return;
   const x=document.createElement('div');x.className='rinci';
   if(sorot){const[m,r]=sorot.split('|'),ls=DATA.lines.filter(l=>l.m===m&&l.r===r);
-   x.innerHTML=`${dariHalte?`<p><button data-balik="${esc(dariHalte)}">← Kembali ke ${esc(stopInfo.get(dariHalte).n)}</button></p>`:''}<p>${jamRute(ls)}</p><p>${areas([{stops:ls[0].s}]).map(esc).join(' → ')}</p>${ls.map(l=>`<details><summary>Arah ${esc(l.h)} (${l.s.length} titik henti)</summary><ol>${l.s.map(i=>`<li>${name(i)}</li>`).join('')}</ol></details>`).join('')}`}
+   x.innerHTML=`${dariHalte?`<p><button data-balik="${esc(dariHalte)}">← Kembali ke ${esc(stopInfo.get(dariHalte).n)}</button></p>`:''}<p>${jamRute(ls)}</p><p>${areas([{stops:ls[0].s}]).map(esc).join(' → ')}</p>${ls.map(l=>`<details><summary>Arah ${esc(l.h)} (${l.s.length} titik henti)</summary><ol>${l.s.map(i=>`<li>${name(i)}</li>`).join('')}</ol></details>`).join('')}${AJAK}`}
   else x.innerHTML=`<p class="row"><button data-pasang="dari">Berangkat dari sini</button><button data-pasang="ke">Ke sini</button></p><p>Rute yang lewat, ketuk untuk melihat di peta:</p><div class="row lewat">${[...stopInfo.get(halte).r.values()].map(l=>`<button data-trayek="${l.m}|${esc(l.r)}">${chip(l)}</button>`).join('')}</div>`;
   d.append(x);const G=innerWidth<960?T:V,atas=G===V?56:0,y=d.getBoundingClientRect().top-G.getBoundingClientRect().top;if(y<atas||y+80>G.clientHeight)G.scrollTop+=y-atas})}
 // ===== PETA =====
@@ -1789,7 +1787,7 @@ function showAds(t){
   m.on('click',()=>{if($('#jendela').open)return;if(f.open&&!f.a)return pasangDi(f.i);f.open=true;terbitkan(f.a,d,asalVoucher(t,f.i));m.setIcon(icon());draw();bukaIklan(f.a,{d,i:f.i})});return m});
  function draw(){const got=t.flags.filter(f=>f.open).length;
   card.innerHTML=`<summary><h3>Lokasi UMKM yang bisa kamu kunjungi</h3><b>${got}/${t.flags.length}</b></summary><div class="mute">Ketuk 🚩 di peta atau di bawah ini untuk melihat tempatnya dan mendapat voucher. Tutup dulu satu tempat sebelum membuka yang lain. Diskonmu: <b>${d}%</b> (20% = tebakan tepat, dan kartu aktif bila ada cashback).</div>`+
-   t.flags.map((f,n)=>`<button class="ad" data-n="${n}">${f.open?logo(f.a):'<span class="logo" style="background:#fff">🚩</span>'}<span>${f.open?ringkas(f.a):`<b>Tempat ${n+1}</b><small>Dekat ${name(f.i)} · ketuk untuk membuka</small>`}</span></button>`).join('')}
+   t.flags.map((f,n)=>`<button class="ad" data-n="${n}">${f.open?logo(f.a):'<span class="logo" style="background:#fff">🚩</span>'}<span>${f.open?ringkas(f.a):`<b>Tempat ${n+1}</b><small>Dekat ${name(f.i)} · ketuk untuk membuka</small>`}</span></button>`).join('')+AJAK}
  card.onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n,f=t.flags[n];if(f.open&&!f.a)return pasangDi(f.i);bukaPeta();map.panTo(markers[n].getLatLng());markers[n].fire('click')};
  draw();
 }
@@ -2108,11 +2106,13 @@ const muatIklan=()=>KONTAK.server&&fetch(KONTAK.server).then(r=>r.json()).then(j
 
 let isianRute='',ruteTerakhir='',titik=null;
 const isi=(id,label,maks)=>`<label for="${id}">${label}</label><input id="${id}" maxlength="${maks}">`;
-function setForm(rute,stops,kunci=''){const box=$('#isian');
+// membuka formulir iklan dengan halte rute yang sedang tampil di peta; dipanggil tombol AJAK di panel
+let pasangDiRute=null;const AJAK='<p class="ajak"><span>Punya usaha di jalur ini?</span><button data-pasang-rute>Pasang iklan di rute ini</button></p>';
+document.addEventListener('click',e=>{if(e.target.closest('[data-pasang-rute]'))pasangDiRute?.()});
+function setForm(rute,stops,kunci=''){
  if(rute===isianRute)return;isianRute=rute;if(rute)ruteTerakhir=rute;
- if(!rute){box.innerHTML='';return}
- box.innerHTML='<button id="ke-iklan" title="Lihat atau pasang iklan di rute ini">Iklan di rute ini</button>';
- $('#ke-iklan').onclick=()=>{fq=fk=fh='';ft=kunci;bukaPanel('iklan',true);bukaForm(false);gambarIklan();
+ if(!rute){pasangDiRute=null;return}
+ pasangDiRute=()=>{fq=fk=fh='';ft=kunci;bukaPanel('iklan',true);bukaForm(false);gambarIklan();
   titikRute.clearLayers();const h=[...new Set(stops)];
   h.forEach(i=>L.circleMarker([P[i][1],P[i][2]],{radius:6,color:'#0a4b8c',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(name(i)).on('click',e=>{L.DomEvent.stopPropagation(e);pilihTitik([P[i][1],P[i][2]],labelOf.get(i))}).addTo(titikRute));
   petaForm.fitBounds(L.latLngBounds(h.map(i=>[P[i][1],P[i][2]])),{padding:[20,20],maxZoom:16});setTimeout(()=>formIklan.scrollIntoView(),60)}}
