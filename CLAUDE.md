@@ -19,6 +19,6 @@ Jawab pemilik proyek dalam Bahasa Indonesia.
 `lrtjabodebek.py`, `krl.py`, `bandara.py`, `region.py`, `wilayah.py` juga butuh unduhan batas wilayah; hanya untuk menambah data.
 
 ## Belum selesai
-- [ ] Server iklan belum dipasang: isi `server` di `src/kontak.json` dengan URL `/exec`, rakit, uji (daftar uji di panduan).
+- [x] Server iklan & masukan terpasang (27 Des 2026), dengan kurasi lewat kolom `status`. Bila `src/server.gs` diubah: `node src/test-server.js`, tempel ke Apps Script, lalu Manage deployments > New version supaya URL tetap.
 - [ ] Verifikasi ke sumber resmi: tarif KA Bandara, KRL, LRT Jabodebek; status integrasi LRT Jabodebek; stasiun MRT.
 - [ ] Waktu tempuh kereta dan kelurahan masih perkiraan.
