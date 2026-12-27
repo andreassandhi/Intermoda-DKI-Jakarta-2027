@@ -702,7 +702,7 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .slots{display:grid;grid-template-columns:1fr auto 1fr;gap:0 6px;margin-top:6px}.slots>button{align-self:start;margin-top:22px;height:44px;padding:0 10px}.slot{min-width:0}.slot .field input{padding:10px 34px 10px 10px;font-size:14px;font-weight:600;text-overflow:ellipsis;cursor:pointer}.slot .field input::placeholder{font-weight:400}.slot .x{padding:7px 9px;font-size:15px}.slot .mute{font-size:11px}
 .tempat{max-height:max(200px,calc(100vh - 480px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px}.tempat>div{padding:10px 12px;border-bottom:1px solid #eee}.tempat>div:last-child{border:0}.tempat small{display:block;color:var(--mute)}.tempat .row{margin:6px 0 0;gap:6px}.tempat .row button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
 #panel{min-width:0}#panel>.card{margin:0 0 10px}
-.foto-toko{position:relative}.foto-toko span{position:absolute;left:8px;bottom:8px;background:#0a4b8c;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}.sentuh{display:none}@media(pointer:coarse){.sentuh{display:inline-block}}
+.foto-toko{position:relative}.toko-foto .leaflet-popup-content{margin:8px;font-size:14px}.toko-foto .foto-toko{margin-bottom:6px}.toko-foto .foto{border-radius:6px}.foto-toko span{position:absolute;left:8px;bottom:8px;background:#0a4b8c;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}.sentuh{display:none}@media(pointer:coarse){.sentuh{display:inline-block}}
 .foto{aspect-ratio:4/3;width:100%;display:block;object-fit:cover;background:#dbe2e8;border-radius:10px}
 #jendela{border:0;padding:0;border-radius:16px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 12px 40px #0008;overflow:hidden}
 #jendela[open]{display:flex;flex-direction:column}#jendela::backdrop{background:#13202ecc}
@@ -1754,8 +1754,11 @@ function petaToko(a,k){bukaPeta();document.body.classList.remove('trip');adLayer
  const t=akses(a).trayek.slice(0,TRAYEK_TOKO),satu=t.find(x=>x.k===k);
  t.forEach(x=>{const ya=!satu||x===satu;stroke(x.l.m,linePath(x.l),satu===x?6:ya?4:3,ya?.85:.2,warnaLin(x.l)).bindTooltip(`${MODE[x.l.m][0]} ${esc(x.l.r)} · ${esc(x.l.n)}`,{sticky:true}).on('click',()=>pilihTrayekToko(a,x.k))});
  (satu?[satu]:t.filter((x,n)=>t.findIndex(y=>y.i===x.i)===n)).forEach(x=>{L.polyline([[a.lat,a.lon],[P[x.i][1],P[x.i][2]]],{color:'#333',weight:3,dashArray:'2 7'}).addTo(overlay);stopMarker(x.i,x.l.m,7)});
- L.tooltip({permanent:true,direction:'top',offset:[0,-34],className:'toko-label'}).setLatLng([a.lat,a.lon]).setContent(esc(a.nama)).addTo(overlay);
- if(satu)fit([...linePath(satu.l),[a.lat,a.lon]]);else map.setView([a.lat,a.lon],16);
+ const berfoto=!satu&&(a.depan||a.gambar);   // logo diketuk: foto toko langsung di atas titiknya; saat melihat satu trayek cukup namanya
+ if(!berfoto)L.tooltip({permanent:true,direction:'top',offset:[0,-34],className:'toko-label'}).setLatLng([a.lat,a.lon]).setContent(esc(a.nama)).addTo(overlay);
+ if(satu)fit([...linePath(satu.l),[a.lat,a.lon]]);else map.setView([a.lat,a.lon],16,{animate:false});
+ if(berfoto){const k=document.createElement('div');k.innerHTML=fotoUtama(a,'p-foto')+`<b>${esc(a.nama)}</b>`;pasangFoto(k.querySelector('img'),a);
+  L.popup({className:'toko-foto',offset:[0,-28],minWidth:220,maxWidth:220,autoClose:false,closeOnClick:false,autoPanPadding:[12,56]}).setLatLng([a.lat,a.lon]).setContent(k).addTo(overlay)}
  $('#ket').textContent=satu?`${MODE[satu.l.m][0]} ${satu.l.r}: turun di ${P[satu.i][0]}, lalu jalan kaki sekitar ${Math.round(satu.d/10)*10} m ke ${a.nama}.`:t.length?`Trayek yang berhenti dalam ${JANGKAUAN} m dari ${a.nama}. Garis putus-putus = jalan kaki.`:`Tidak ada trayek dalam ${JANGKAUAN} m dari ${a.nama}.`}
 const TRAYEK_TOKO=12;
 function pilihTrayekToko(a,k){const b=document.querySelector(`#toko [data-tr="${CSS.escape(k)}"]`),mati=b?.classList.contains('on');document.querySelectorAll('#toko [data-tr]').forEach(x=>x.classList.toggle('on',x===b&&!mati));petaToko(a,mati?'':k)}
