@@ -86,7 +86,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:6px 0 2px}input[list
 .big{font-size:24px;font-weight:800}.mute{color:var(--mute);font-size:13px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
 .saldo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700;text-align:left}.lv{flex:1 0 100%;display:block}.lv small{font-weight:500;opacity:.85}.lv>i{display:block;height:6px;border-radius:3px;background:#ffffff33;overflow:hidden;margin-top:3px}.lv>i>i{display:block;height:100%;background:#f0c75a;border-radius:3px;transition:width .6s}
-#petunjuk:empty{display:none}.menu td:last-child{text-align:right;white-space:nowrap;font-weight:600}.menu td{overflow-wrap:anywhere}.trayek.pendek{max-height:260px}.trayek button.on{background:#fff4d6}.jamrow[hidden]{display:none}#toko h2{margin:4px 0}#toko p{margin:6px 0}.toko-label{font-weight:700}.kepala{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.misi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee;min-height:40px}.misi small{color:var(--mute);white-space:nowrap}.misi button{padding:7px 14px;white-space:nowrap}.misi.beres span{color:var(--mute)}#harian p{margin:4px 0 0}.ada-rute #harian,#view:has(#hasil:not(:empty)) #harian{display:none}
+#petunjuk:empty{display:none}.menu td:last-child{text-align:right;white-space:nowrap;font-weight:600}.menu td{overflow-wrap:anywhere}.trayek.pendek{max-height:260px}.trayek button.on{background:#fff4d6}.jamrow[hidden]{display:none}#toko h2{margin:4px 0}#toko p{margin:6px 0}.toko-label{font-weight:700}.arah{display:block;font-size:13px;line-height:1.35;margin:4px 0}.arah>span{display:flex;gap:7px;align-items:flex-start;margin:4px 0}.arah small{display:inline!important;color:var(--mute)}.panah{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--r);flex:none;vertical-align:middle}.arah.penuh{margin:8px 0}.arah.penuh>div{display:flex;gap:7px;padding:5px 0;border-top:1px solid #eee}.panah-peta{background:none;border:0}.kepala{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.misi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #eee;min-height:40px}.misi small{color:var(--mute);white-space:nowrap}.misi button{padding:7px 14px;white-space:nowrap}.misi.beres span{color:var(--mute)}#harian p{margin:4px 0 0}.ada-rute #harian,#view:has(#hasil:not(:empty)) #harian{display:none}
 .pilah{display:flex;gap:4px;background:#eee5de;border-radius:10px;padding:4px;margin-top:10px}.pilah button{flex:1;border:0;background:none;padding:8px 4px;font-size:14px}.pilah button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px #0003}.bag{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#faf5f1;padding:6px 12px;border-bottom:1px solid #eee;font-size:13px}.bag button{padding:5px 10px;font-size:13px}
 .tebak{display:grid;grid-template-columns:1fr 1fr}.tebak button{min-height:52px;font-size:17px;font-weight:700}.tebak button:disabled{cursor:default;opacity:.55;color:var(--ink)}.tebak button.betul{opacity:1;background:#e7f6ec;border-color:#127a3e;color:#127a3e}.tebak button.salah{opacity:1;background:#fdecec;border-color:var(--r);color:var(--r)}.lebar1{width:100%;min-height:48px}
 .dapat{color:#127a3e;font-size:20px;white-space:nowrap}.kabar{list-style:none;margin:8px 0;padding:8px 12px;background:#fff4d6;border-radius:10px;font-weight:600}.kabar li{margin:3px 0}.aksi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.aksi button{min-height:46px;padding:9px 6px}.struk{border-top:1px solid #eee;padding-top:8px}.struk summary{cursor:pointer;font-weight:600;min-height:32px}
@@ -151,6 +151,25 @@ const WAKIL=new Map();   // titik -> titik wakil
 const byLabel=new Map(),labelOf=new Map(),cnt={};
 [...ADJ.used].filter(i=>(WAKIL.get(i)??i)===i).sort((a,b)=>P[a][0].localeCompare(P[b][0])||a-b).forEach(i=>{const n=P[i][0];cnt[n]=(cnt[n]||0)+1;const l=cnt[n]>1?`${n} (lokasi ${cnt[n]})`:n;byLabel.set(l,i);labelOf.set(i,l)});
 WAKIL.forEach((x,i)=>labelOf.set(i,labelOf.get(x)));
+// ===== ARAH: dari satu halte, kendaraan berikutnya berhenti di mana dan ke arah mana (panah = arah di peta, atas = utara) =====
+const ANGGOTA=new Map();WAKIL.forEach((x,i)=>ANGGOTA.set(x,[...(ANGGOTA.get(x)||[]),i]));
+const sudut=(a,b)=>(Math.atan2((b[1]-a[1])*Math.cos(a[0]*Math.PI/180),b[0]-a[0])*180/Math.PI+360)%360;
+const MATA=['utara','timur laut','timur','tenggara','selatan','barat daya','barat','barat laut'],mata=s=>MATA[Math.round(s/45)%8];
+const panah=s=>`<i class="panah" style="transform:rotate(${Math.round(s)}deg)" role="img" aria-label="ke ${mata(s)}"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 3v18M5 10l7-7 7 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>`;
+const pendekNama=i=>esc(P[i][0].replace(/^Stasiun (LRT Jabodebek|KRL|LRT|MRT|KA(?= Bandara))\s*/,''));
+// [{sudut, ke:[halte berikutnya, terdekat dulu], rute:Map, ruas:{l,n}}]; tujuan yang searah (selisih < 50 derajat) disatukan, paling banyak rute dulu
+function arahHalte(ids){const m=new Map();ids.forEach(i=>ADJ.served[i].forEach(([x,n])=>{const l=DATA.lines[x],j=l.s[n+1];if(ids.includes(j))return;const k=P[j][0];
+  if(!m.has(k))m.set(k,{j,i,d:dist(P[i],P[j]),s:sudut([P[i][1],P[i][2]],[P[j][1],P[j][2]]),rute:new Map(),ruas:{l,n}});m.get(k).rute.set(l.m+'|'+l.r,l)}));
+ const out=[];[...m.values()].sort((a,b)=>b.rute.size-a.rute.size||a.d-b.d).forEach(x=>{const y=out.find(o=>Math.abs((o.sudut-x.s+540)%360-180)<50);
+  if(y){y.ke.push(x);x.rute.forEach((l,k)=>y.rute.set(k,l))}else out.push({sudut:x.s,ke:[x],rute:new Map(x.rute)})});
+ out.forEach(o=>{o.ke.sort((a,b)=>a.d-b.d);o.putar=o.ke.every(x=>putar(x))});return out.sort((a,b)=>a.putar-b.putar||b.rute.size-a.rute.size)}
+// halte pasangan di seberang ("Tanjung Duren Arah Timur" -> "Tanjung Duren Arah Barat") = kendaraan berputar balik
+const tanpaArah=n=>n.replace(/ Arah (Utara|Selatan|Barat|Timur)$/,''),putar=x=>/ Arah /.test(P[x.i][0])&&tanpaArah(P[x.i][0])===tanpaArah(P[x.j][0]);
+const jarakTeks=d=>d<950?`${Math.max(10,Math.round(d/10)*10)} m`:`${(d/1000).toFixed(1).replace('.',',')} km`;
+const ruteTeks=(r,n)=>{const a=[...new Set([...r.values()].map(l=>l.r))];return a.slice(0,n).map(esc).join(', ')+(a.length>n?` +${a.length-n}`:'')};
+function arahRingkas(ids,maks=3){const a=arahHalte(ids);return a.length?`<span class="arah">${a.slice(0,maks).map(o=>`<span>${panah(o.sudut)}<span>${o.putar?'Putar balik ke':'Menuju'} <b>${o.ke.slice(0,3).map(x=>pendekNama(x.j)).join(' / ')}</b>${o.ke.length>3?` +${o.ke.length-3}`:''} <small>${jarakTeks(o.ke[0].d)} · ${ruteTeks(o.rute,5)}</small></span></span>`).join('')}${a.length>maks?`<small>+${a.length-maks} arah lain</small>`:''}</span>`:'<span class="arah"><small>Pemberhentian terakhir</small></span>'}
+// di jendela peta: tiap pemberhentian berikutnya satu baris, dengan rute yang benar-benar ke sana
+const arahLengkap=ids=>{const a=arahHalte(ids).flatMap(o=>o.ke.sort((x,y)=>y.rute.size-x.rute.size));return a.length?`<div class="arah penuh"><b>Dari sini kendaraan menuju:</b>${a.slice(0,8).map(x=>`<div>${panah(x.s)}<span><b>${pendekNama(x.j)}</b> <small>${putar(x)?'putar balik':`arah ${mata(x.s)}`}, ${jarakTeks(x.d)}</small><br>${[...x.rute.values()].slice(0,8).map(chip).join(' ')}${x.rute.size>8?` +${x.rute.size-8}`:''}</span></div>`).join('')}</div>`:'<p class="mute">Pemberhentian terakhir: tidak ada kendaraan yang berangkat dari titik ini.</p>'};
 const PLACES=['Stasiun KA Bandara Soekarno-Hatta','Stasiun KRL Bogor','Stasiun KRL Tangerang','Stasiun LRT Jabodebek Harjamukti','Lebak Bulus','Monumen Nasional','Kalideres','Stasiun LRT Velodrome','Term. Depok','Stasiun MRT Bundaran HI','Tanjung Priok','Blok M','Pasar Minggu','Ancol','Term. Kampung Melayu','Grogol','Ragunan','Juanda','Stasiun LRT Manggarai','Term. Kampung Rambutan','Tanah Abang','Kota','Senen Raya','Term. Pulo Gebang','Pinang Ranti'].filter(n=>byLabel.has(n)).map(n=>byLabel.get(n));
 const hariWIB=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10),tambahHari=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
 const awalTarif=()=>hariWIB()>NEWDATE?hariWIB():NEWDATE;   // tarif baru: 2 Jan 2027, setelah itu hari ini
@@ -252,7 +271,6 @@ function suggest(id){const el=$('#'+id),box=$('#s-'+id);
 // ===== SATU PENCARIAN TEMPAT: kata kunci dan/atau wilayah, lalu tiap hasil dipasang sebagai asal atau tujuan =====
 const WIL=DATA.wil,MAKS_HASIL=40;
 let kata='';
-const angkutan=i=>[...new Set(ADJ.served[i].map(([n])=>DATA.lines[n].r))];
 function cocok(){const q=kata.trim().toLowerCase(),nilai=s=>s.key.startsWith(q)?0:s.key.includes(q)?1:wilText(s.i).toLowerCase().includes(q)?2:3;
  return q.length<2?[]:allStops.map(s=>({s,n:nilai(s)})).filter(x=>x.n<3).sort((a,b)=>a.n-b.n||a.s.label.localeCompare(b.s.label)).map(x=>x.s)}
 function pasang(id,label){const lain=id==='dari'?'ke':'dari';$('#'+id).value=label;if(label&&$('#'+lain).value===label)$('#'+lain).value='';
@@ -260,8 +278,8 @@ function pasang(id,label){const lain=id==='dari'?'ke':'dari';$('#'+id).value=lab
  $('#petunjuk').textContent=!$('#dari').value&&!$('#ke').value?'':!$('#dari').value?'Tujuan sudah dipasang. Sekarang pilih tempat berangkat.':!$('#ke').value?'Tempat berangkat sudah dipasang. Sekarang pilih tujuan.':'Asal dan tujuan sudah lengkap. Ketuk Cari rute.'}
 function tandaiHasil(){document.querySelectorAll('#hasil [data-p]').forEach(b=>{const on=$('#'+b.dataset.p).value===b.dataset.l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 function isiHasil(){const hit=cocok(),R=$('#hasil');
- R.innerHTML=kata.trim().length<2?'':(hit.length?`<p class="mute" role="status">${hit.length.toLocaleString('id-ID')} tempat${hit.length>MAKS_HASIL?`, ditampilkan ${MAKS_HASIL}. Persempit dengan kata kunci atau kecamatan.`:''}</p><div class="tempat">${hit.slice(0,MAKS_HASIL).map(s=>{const a=angkutan(s.i),l=esc(s.label);
-  return`<div><b>${l}</b><small>${esc(wilText(s.i))}</small><small>Angkutan: ${a.slice(0,6).map(esc).join(', ')}${a.length>6?`, +${a.length-6}`:''}</small><p class="row"><button data-p="dari" data-l="${l}">🟢 Berangkat dari</button><button data-p="ke" data-l="${l}">🚩 Tujuan</button></p></div>`}).join('')}</div>`:'<p>Tidak ditemukan. Coba nama halte, stasiun, jalan, atau kecamatan lain.</p>');
+ R.innerHTML=kata.trim().length<2?'':(hit.length?`<p class="mute" role="status">${hit.length.toLocaleString('id-ID')} tempat${hit.length>MAKS_HASIL?`, ditampilkan ${MAKS_HASIL}. Persempit dengan kata kunci atau kecamatan.`:''}</p><div class="tempat">${hit.slice(0,MAKS_HASIL).map(s=>{const l=esc(s.label);
+  return`<div><b>${l}</b>${arahRingkas(ANGGOTA.get(s.i)||[s.i])}<small>${esc(wilText(s.i))}</small><p class="row"><button data-p="dari" data-l="${l}">🟢 Berangkat dari</button><button data-p="ke" data-l="${l}">🚩 Tujuan</button></p></div>`}).join('')}</div>`:'<p>Tidak ditemukan. Coba nama halte, stasiun, jalan, atau kecamatan lain.</p>');
  tandaiHasil()}
 function setupCari(){
  const el=$('#cari-tempat');el.value=kata;
@@ -343,7 +361,7 @@ function ride(){const t=trip,legs=t.o.legs,f=t.o.fare;
  if(t.step>=legs.length)return receipt();
  const l=legs[t.step],c=f.charges[t.step];
  V.innerHTML=`<div class="card"><div class="hero">${veh(l.m)}</div><h3>Kendaraan ${t.step+1} dari ${legs.length}: ${chip(l)}</h3><p><b>Nomor rute ${esc(l.r)}</b> · ${esc(DATA.lines[l.line].n)}</p>
- <div>Naik di <b>${name(l.stops[0])}</b>, arah ${esc(l.h)}<br>Turun di <b>${name(l.stops.at(-1))}</b><br><span class="mute">${l.stops.length-1} pemberhentian · ${l.km.toFixed(1)} km · ±${Math.round(l.min)} mnt (+ tunggu ±${Math.round(l.wait)} mnt)</span></div>
+ <div>Naik di <b>${name(l.stops[0])}</b>, arah ${esc(l.h)}<br>${panah(sudut([P[l.stops[0]][1],P[l.stops[0]][2]],[P[l.stops[1]][1],P[l.stops[1]][2]]))} Berikutnya <b>${pendekNama(l.stops[1])}</b><br>Turun di <b>${name(l.stops.at(-1))}</b><br><span class="mute">${l.stops.length-1} pemberhentian · ${l.km.toFixed(1)} km · ±${Math.round(l.min)} mnt (+ tunggu ±${Math.round(l.wait)} mnt)</span></div>
  <p>🕗 Kendaraan berikutnya di sini: <b>${l.nanti.map(m=>(pasti(l)?'':'±')+pukul(m)).join(', ')}</b><br><span class="mute">${[tiapText(l),akhirText(l)].filter(Boolean).join(' · ')}. Perkiraan dari jadwal, bukan GPS.</span>${mepet(l)}</p>
  ${walks(t.a,t.b,legs)}${areaText([l])}<p>Potongan saldo di perjalanan ini: <b>${rp(c)}</b></p><button class="pri" id="tap">📳 Tap kartu & berangkat</button></div>`;
  showTrip(t.a,t.b,legs,t.step);
@@ -468,7 +486,7 @@ const stopList=[...stopInfo.values()].sort((a,b)=>a.n.localeCompare(b.n));
 let cari='',daerah='',lihat='semua',maks=100,dariHalte='';
 const kodeSama=s=>s.replace(/\./g,'');
 const itemRute=([k,l])=>`<div class="item" data-item="${esc(k)}"><button data-rute="${esc(k)}" aria-expanded="false">${chip(l)}<small>${esc(l.n)}</small></button></div>`;
-const itemHalte=x=>`<div class="item" data-item="h:${esc(x.k)}"><button data-halte="${esc(x.k)}" aria-expanded="false">🚏 <b>${esc(x.n)}</b> <span class="mute">· ${esc(x.reg)}</span><br>${[...x.r.values()].slice(0,8).map(chip).join('')}${x.r.size>8?` <span class="mute">+${x.r.size-8}</span>`:''}</button></div>`;
+const itemHalte=x=>`<div class="item" data-item="h:${esc(x.k)}"><button data-halte="${esc(x.k)}" aria-expanded="false">🚏 <b>${esc(x.n)}</b> <span class="mute">· ${esc(x.reg)}</span>${arahRingkas([...x.i])}${[...x.r.values()].slice(0,8).map(chip).join('')}${x.r.size>8?` <span class="mute">+${x.r.size-8}</span>`:''}</button></div>`;
 function jelajah(){
  const jml=m=>[...uniqRoutes.values()].filter(l=>l.m===m).length;
  V.innerHTML=`<div class="card"><h2>🔎 Rute & Halte</h2><label for="c">Cari nomor rute, tujuan, halte, atau stasiun</label><div class="field"><input id="c" placeholder="mis. 13, Ciledug, atau Manggarai" autocomplete="off"><button class="x" id="c-x" aria-label="Hapus kata kunci">✕</button></div>
@@ -605,9 +623,9 @@ map.on('zoomend',rapikanLabel);
 function stopMarker(i,m,r,warna){
  const c=L.circleMarker([P[i][1],P[i][2]],{radius:r,color:warna||MODE[m][1],weight:3,fillColor:'#fff',fillOpacity:1}).addTo(overlay);
  const isi=()=>{const box=document.createElement('div');
- box.innerHTML=`${STN.has(i)?rincianStn(i):`<b>${name(i)}</b><br>${esc(P[i][3])}<br>`}<button data-k="dari">Berangkat dari sini</button> <button data-k="ke">Ke sini</button>`;
+ box.innerHTML=`${STN.has(i)?rincianStn(i):`<b>${name(i)}</b><br>${esc(P[i][3])}${arahLengkap([i])}`}<button data-k="dari">Berangkat dari sini</button> <button data-k="ke">Ke sini</button>`;
  box.onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(tab!=='main'||!$('#'+k)){tab='main';render()}pasang(k,labelOf.get(i));map.closePopup()};return box};
- return c.bindPopup(isi,STN.has(i)?{minWidth:250,maxWidth:300,maxHeight:340}:{}).bindTooltip(name(i));
+ return c.bindPopup(isi,{minWidth:Math.min(240,map.getSize().x-60),maxWidth:Math.min(300,map.getSize().x-60),maxHeight:Math.min(340,map.getSize().y-90)}).bindTooltip(name(i));
 }
 function showNetwork(){
  document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();sorot=halte=dariHalte='';setForm(null);tandai();
@@ -968,16 +986,25 @@ function showTrip(a,b,legs,step){
  legs.forEach(l=>{stopMarker(l.stops[0],l.m,7);stopMarker(l.stops.at(-1),l.m,7)});
  const pin=(i,t)=>L.circleMarker([P[i][1],P[i][2]],{radius:4,color:'#111',fillColor:'#111',fillOpacity:1}).bindTooltip(t,{permanent:true,direction:'top'}).addTo(overlay);
  legs.forEach((l,n)=>{if(step===undefined||n===step){const g=legPath(l);L.marker(g[step===undefined?Math.floor(g.length/2):0],{icon:busIcon(l.m,g.at(-1)[1]<g[0][1]),interactive:false,opacity:step===undefined?1:0}).addTo(overlay)}});
+ legs.forEach((l,n)=>{if(step===undefined||n===step){const g=legPath(l);for(const f of l.km>4?[.2,.8]:[.75])panahDi(g,f,MODE[l.m][1])}});
  pin(a,'Asal');pin(b,'🚩 Tujuan');areaLabels(legs.flatMap(l=>l.stops));
  fit(step===undefined?[...legs.flatMap(legPath),[P[a][1],P[a][2]],[P[b][1],P[b][2]]]:legPath(legs[step]));
  $('#ket').textContent=legs.map(l=>`${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':l.r}`).join(' → ')+' · garis putus-putus = jalan kaki · melewati '+areas(legs).join(' → ');
 }
 const GRUP=[['in','✅ Termasuk tarif integrasi',Object.keys(MODE).filter(k=>!LUAR.includes(k))],['out','❌ Di luar integrasi, bayar terpisah',LUAR]];
 // lokasi satu halte: semua titik bernama sama di daerah itu (arah berbeda / peron berbeda)
+const tandaPanah=(pos,s,warna)=>L.marker(pos,{icon:L.divIcon({className:'panah-peta',html:`<svg viewBox="0 0 24 24" width="26" height="26" style="transform:rotate(${s}deg)"><path d="M12 2l8 19-8-5-8 5z" fill="${warna}" stroke="#fff" stroke-width="2"/></svg>`,iconSize:[26,26],iconAnchor:[13,13]}),interactive:false,zIndexOffset:900}).addTo(overlay);
+// panah di titik tengah sebuah lintasan (menurut panjang), menghadap arah jalannya kendaraan
+function panahDi(g,f,warna){const d=[0];for(let n=1;n<g.length;n++)d.push(d[n-1]+jarak(g[n-1],g[n]));const t=d.at(-1)*f;if(!t)return;const n=Math.max(1,d.findIndex(x=>x>=t)),k=(t-d[n-1])/(d[n]-d[n-1]||1);
+ tandaPanah([g[n-1][0]+(g[n][0]-g[n-1][0])*k,g[n-1][1]+(g[n][1]-g[n-1][1])*k],Math.round(sudut(g[n-1],g[n])),warna)}
+// ruas dari halte ke tiap pemberhentian berikutnya; panah dekat tujuannya supaya cabang jalan tidak tertukar
+function gambarArah(ids){const titik=[],kecil=map.getSize().x<500;arahHalte(ids).flatMap(o=>o.ke).slice(0,8).forEach(x=>{const{l,n}=x.ruas,A=[P[x.i][1],P[x.i][2]],B=[P[x.j][1],P[x.j][2]],g=l.g?l.g.slice(l.gi[n],l.gi[n+1]+1):[A,B],r=g.length>1?g:[A,B],w=warnaLin(l)||MODE[l.m][1];
+  L.polyline(r,{color:w,weight:5,opacity:.8}).addTo(overlay);panahDi(r,.8,w);L.circleMarker(B,{radius:5,color:w,weight:2,fillColor:'#fff',fillOpacity:1}).addTo(overlay);
+  L.tooltip({permanent:true,direction:kecil?'bottom':x.s>180?'left':'right',offset:kecil?[0,6]:[x.s>180?-8:8,0],className:'stn'}).setLatLng(B).setContent(`Ke ${pendekNama(x.j)} <small>${ruteTeks(x.rute,3)}</small>`).addTo(overlay);titik.push(...r)});return titik}
 function showHalte(k){bukaPeta();const x=stopInfo.get(k);halte=k;document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();sorot='';setForm(null);
- const m=[...x.r.values()][0].m,ids=[...x.i];let buka;ids.forEach((i,n)=>{const c=stopMarker(i,m,9);if(!n&&STN.has(i))buka=c;if(!n&&!STN.has(i))L.tooltip({permanent:true,direction:'top',offset:[0,-12]}).setLatLng([P[i][1],P[i][2]]).setContent(name(i)).addTo(overlay)});
- fit(ids.map(i=>[P[i][1],P[i][2]]));tandai();buka?.openPopup();
- $('#ket').textContent=`${x.n}, ${WIL[P[ids[0]][4]]?.slice(1,3).reverse().join(', ')||x.reg}. Dilewati ${x.r.size} rute${ids.length>1?`, ${ids.length} titik`:''}. Ketuk titiknya untuk berangkat dari atau menuju halte ini.`}
+ const m=[...x.r.values()][0].m,ids=[...x.i],ruas=gambarArah(ids);let buka;ids.forEach((i,n)=>{const c=stopMarker(i,m,9);if(!n&&STN.has(i))buka=c;if(!n&&!STN.has(i))L.tooltip({permanent:true,direction:'top',offset:[0,-12]}).setLatLng([P[i][1],P[i][2]]).setContent(name(i)).addTo(overlay)});
+ map.fitBounds(L.latLngBounds([...ids.map(i=>[P[i][1],P[i][2]]),...ruas]),{padding:[Math.min(110,map.getSize().x*.27),50],maxZoom:16});rapikanLabel();tandai();buka?.openPopup();
+ $('#ket').textContent=`${x.n}, ${WIL[P[ids[0]][4]]?.slice(1,3).reverse().join(', ')||x.reg}. Dilewati ${x.r.size} rute${ids.length>1?`, ${ids.length} titik`:''}. Panah = arah kendaraan ke pemberhentian berikutnya. Ketuk titiknya untuk berangkat dari atau menuju halte ini.`}
 const uniqRoutes=new Map();DATA.lines.forEach(l=>uniqRoutes.set(l.m+'|'+l.r,l));
 mapReady=true;
 $('#ke-etalase').onclick=()=>bukaPanel('iklan');
