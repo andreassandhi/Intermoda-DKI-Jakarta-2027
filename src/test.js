@@ -71,6 +71,11 @@ assert(n(mrt,600)>5);assert.equal(n(mrt,180),0);assert.equal(n(ls('mikro','JAK.1
 const b=ls('nonbrt','6H');assert(n(b,1199)>n(b,720)*1.2);
 const x=E.armada(b,600,S),y=new Set(E.armada(b,601,S,3).map(v=>v.id));for(const v of x)assert(v.t[0]<=600&&v.t.at(-1)>600&&v.t.every((q,i)=>!i||q>v.t[i-1]));
 assert(E.armada(b,600,S,3).filter(v=>v.t.at(-1)>601).every(v=>y.has(v.id)))}
+// rute yang libur atau belum jalan diarahkan ke waktu terdekat yang benar-benar ada kendaraannya
+{const D=E.data(),by={};for(const l of D.lines)(by[l.m+'|'+l.r]??=[]).push(l);
+assert(E.liburHariIni(by['royal|1K'],'2027-01-02'));assert(!E.liburHariIni(by['royal|1K'],'2027-01-04'));assert.equal(E.adaLagi(by['royal|1K'],'2027-01-02',600).tgl,'2027-01-04');
+assert.equal(E.adaLagi(by['nonbrt|6H'],'2027-01-02',150).tgl,'2027-01-02');assert.equal(E.adaLagi(by['nonbrt|10C'],'2027-01-08',600),null);
+for(const r in by){const n=E.adaLagi(by[r],'2027-01-02',600);assert(n&&E.armada(by[r],n.jam,E.konteks(n.tgl)).length,r)}}
 // tantangan berlevel: tempatnya ada, targetnya bisa dicapai, dan mulai level 2 ada pilihan yang gagal
 {const D=E.data(),ada=new Set(D.lines.flatMap(l=>l.s)),cari=n=>D.places.findIndex((p,i)=>p[0]===n&&ada.has(i));
 E.TAHAP.slice(0,-1).forEach((x,i)=>{const a=cari(x.dari),b=cari(x.ke);assert(a>=0&&b>=0,x.n);const o=E.options(a,b,x.d,x.j),y=o.map(x.cek);assert(y.includes(true),x.n);assert(!i||y.includes(false),x.n+' tanpa pilihan')})}

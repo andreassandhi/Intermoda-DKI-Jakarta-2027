@@ -188,7 +188,7 @@ dialog::backdrop{opacity:0;transition:opacity .2s var(--ease-out),overlay .2s al
 dialog[open]::backdrop{opacity:1}
 @starting-style{dialog[open]{opacity:0;transform:scale(.96)}dialog[open]::backdrop{opacity:0}}
 /* simulasi kendaraan di peta */
-#simulasi:not([hidden]){display:flex;align-items:center;gap:10px;padding:0 12px 8px;font-size:13px;line-height:1.35}#simulasi button{flex:none;min-height:32px;padding:4px 10px;font-size:13px}#sim-teks{font-variant-numeric:tabular-nums}
+#simulasi:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:0 12px 8px;font-size:13px;line-height:1.35}#simulasi button{flex:none;min-height:32px;padding:4px 10px;font-size:13px}#simulasi #sim-lompat{flex:1 0 100%;font-weight:600;color:var(--r)}#sim-teks{flex:1;min-width:0;font-variant-numeric:tabular-nums}
 .armada{pointer-events:none}.armada .veh{border-width:1.5px!important;border-radius:6px}.gmaps{margin:8px 0 0}.gmaps a{color:var(--r);font-weight:600;text-underline-offset:3px}.gmaps small{display:block;color:var(--mute)}
 @media(pointer:coarse){#simulasi button{min-height:44px}.gmaps a{display:inline-block;padding:8px 0}}
 /* ajakan pasang iklan: di panel, menempel pada rute yang dimaksud */
@@ -240,7 +240,7 @@ header{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,e
 <aside class="peta card" id="peta">
  <button id="ke-etalase">← Kembali ke etalase</button>
  <div id="leaflet"></div>
- <div class="ket-peta"><div class="mute" id="ket"></div><div id="simulasi" hidden><button id="sim-jeda" aria-pressed="false">⏸ Jeda</button><span id="sim-teks"></span></div></div>
+ <div class="ket-peta"><div class="mute" id="ket"></div><div id="simulasi" hidden><button id="sim-jeda" aria-pressed="false">⏸ Jeda</button><span id="sim-teks"></span><button id="sim-lompat" hidden></button></div></div>
 </aside>
 <section id="panel" hidden></section>
 </main>
@@ -507,6 +507,9 @@ function setupCari(){
  isiHasil();
 }
 const slot=(id,t)=>`<div class="slot"><label for="${id}">${t}</label><div class="field"><input id="${id}" readonly placeholder="belum dipilih"><button class="x" data-kosong="${id}" aria-label="Kosongkan ${t}">✕</button></div><div class="mute" id="i-wil-${id}"></div></div>`;
+// tanggal dan jam berubah dari peta: samakan formulir di tab Main tanpa menghapus isian lain
+function samakanWaktu(){const g=V.querySelector('.geser');if(!g)return;$('#jam').value=jam;g.querySelector('b').textContent=tglID(date);
+ V.querySelector('.dates').innerHTML=kotakTanggal();g.querySelector('[data-geser="-4"]').disabled=awalKotak<=hariWIB()}
 function home(main){trip=tahap=null;if(main!==true&&date<hariWIB())date=awalTarif();document.body.classList.remove('ada-rute');if(mapReady)showNetwork();
  V.innerHTML=`<div id="res"></div>${kartuTahap()}${kartuHarian()}<div class="card" id="kotak-cari"><label for="cari-tempat">Cari tempat: halte, stasiun, jalan, atau kecamatan</label><div class="field"><input id="cari-tempat" autocomplete="off" placeholder="ketik min. 2 huruf"><button class="x" id="hapus-kata" aria-label="Hapus kata kunci">✕</button></div>
  <div id="hasil"></div></div>
@@ -1396,10 +1399,15 @@ function hentikanArmada(){if(!sim)return;cancelAnimationFrame(sim.raf);sim=null;
 function mulaiArmada(m,ls){hentikanArmada();
  const k=konteks(date),jumlah=armada(ls,jam,k).length,diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const x=sim={T:jam,langkah:Math.max(1,Math.ceil(jumlah/MAKS_ARMADA)),ada:new Map(),jeda:diam,menit:-1,raf:0};
+ const nama=`${MODE[m][0]} ${m==='mrt'||m==='lrt'?'':ls[0].r}`.trim(),hariT=t=>new Date(t+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long'}),lompat=$('#sim-lompat');lompat.hidden=true;let lagi;
+ // peta kosong: jelaskan sebabnya dan tawarkan waktu terdekat yang ada kendaraannya
+ const kosong=()=>{const h=tambahHari(date,Math.floor(x.T/1440)),libur=liburHariIni(ls,h);if(lagi===undefined){lagi=adaLagi(ls,date,x.T);if(lagi){lompat.textContent=`Lihat ${lagi.tgl===h?'':hariT(lagi.tgl)+' '}pukul ${pukul(lagi.jam)}`;lompat.onclick=()=>{date=lagi.tgl;jam=lagi.jam;samakanWaktu();mulaiArmada(m,ls);$('#sim-jeda').focus({preventScroll:true})}}lompat.hidden=!lagi}
+  return libur?`${esc(nama)} tidak beroperasi hari ${hariT(h)}.`:'Belum ada kendaraan pada jam ini.'};
  const daftar=()=>{let v=armada(ls,x.T,k,x.langkah);while(v.length>MAKS_ARMADA*1.5){x.langkah*=2;v=armada(ls,x.T,k,x.langkah)}
   const kini=new Set(v.map(a=>a.id));for(const[id,a]of x.ada)if(!kini.has(id)){armadaLayer.removeLayer(a.mk);x.ada.delete(id)}
   for(const a of v)if(!x.ada.has(a.id)){const p=posisiArmada(a,x.T);a.barat=p.barat;a.mk=L.marker(p.pos,{icon:ikonArmada(m,p.barat),interactive:false,keyboard:false,zIndexOffset:500}).addTo(armadaLayer);x.ada.set(a.id,a)}
-  $('#sim-teks').innerHTML=`<b>Simulasi dari jadwal, bukan GPS.</b> ${tglID(date)}, ${pukul(x.T)}. ${v.length?x.langkah>1?'Hanya sebagian kendaraan yang ditampilkan.':'':'Belum ada kendaraan pada jam ini.'}${dijalan(m)&&macet(date,x.T)?' 🚦 Jam macet, bus melambat.':''}`};
+  if(v.length){lompat.hidden=true;lagi=undefined}
+  $('#sim-teks').innerHTML=`<b>Simulasi dari jadwal, bukan GPS.</b> ${tglID(date)}, ${pukul(x.T)}. ${v.length?x.langkah>1?'Hanya sebagian kendaraan yang ditampilkan.':'':kosong()}${dijalan(m)&&macet(date,x.T)?' 🚦 Jam macet, bus melambat.':''}`};
  const geser=()=>{for(const a of x.ada.values()){const p=posisiArmada(a,x.T);a.mk.setLatLng(p.pos);if(p.barat!==a.barat){a.barat=p.barat;a.mk.setIcon(ikonArmada(m,p.barat))}}};
  let lalu=0;const maju=kini=>{if(sim!==x)return;x.raf=requestAnimationFrame(maju);const dt=kini-lalu;if(dt<50)return;lalu=kini;   // 20 kali per detik cukup halus dan ringan di HP
   if(x.jeda||zoomJalan||!map.getContainer().offsetParent)return;

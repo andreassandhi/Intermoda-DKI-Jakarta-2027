@@ -144,6 +144,11 @@ function armada(ls,T,k,langkah=1){const ada=[];
         if(!((i+li)%langkah)&&pergi>=T-paling){const t=[pergi];for(let s=0;s<l.s.length-1;s++)t.push(t[s]+lamaRuas(l,s,t[s],k));if(t.at(-1)>T)ada.push({id:`${li}|${n}|${a}|${i}`,l,t})}
         if(!w)break}}});
   return ada}
+// setengah jam terdekat sesudah menit T (tanggal tgl) yang ada kendaraannya, sampai 7 hari ke depan -> {tgl, jam} atau null
+function adaLagi(ls,tgl,T){for(let d=Math.floor(T/1440),z=d+7,awal=T-d*1440;d<=z;d++,awal=-1){const h=geserTgl(tgl,d),k=konteks(h);
+  for(let m=(Math.floor(awal/30)+1)*30;m<1440;m+=30)if(armada(ls,m,k).length)return{tgl:h,jam:m}}
+  return null}
+const liburHariIni=(ls,tgl)=>!ls.some(l=>jadwalHari(l,0,konteks(tgl)).length);
 // kendaraan terakhir di halte ke-s pada hari layanan `hari` (dari berikut()); null = jalan 24 jam
 function terakhir(l,s,hari,k){let z=0;
   for(const[,a,b]of jadwalHari(l,hari,k)){if(b-a>86000)return null;z=Math.max(z,b/60+hari*1440+l.t[s]/60)}
@@ -223,4 +228,4 @@ const TAHAP=[
  {n:'Dari rusun ke Monas',c:'Berangkat dari Marunda saat jam macet pagi.',dari:'Rusun Marunda',ke:'Monumen Nasional',d:'2027-01-04',j:420,t:'Bayar paling banyak Rp5.000',cek:o=>o.fare.paid<=5000},
  {n:'Mengejar kapal',c:'Kapal berangkat malam ini dan jalanan mulai macet.',dari:'Blok M',ke:'Pelabuhan Tanjung Priok',d:'2027-01-04',j:1020,t:'Tiba sebelum pukul 19.30 dan bayar paling banyak Rp8.000',cek:o=>o.mulai+o.min<1170&&o.fare.paid<=8000},
  {n:'Jalur rahasia',c:'Hanya sedikit orang yang tahu jalan ini ke Ampera.',dari:'Puri Beta 2',ke:'Ampera 1',d:'2027-01-04',j:600,t:'Lewat jalur rahasia 13 › 8 › 6H',cek:o=>o.legs.map(l=>l.r).join()==='13,8,6H'}];
-if(typeof module!=='undefined')module.exports={armada,TAHAP,data:()=>DATA,rangkai,sibuk,macet,lamaRuas,konteks,jadwalHari,jbdKm,berikut,pertama,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
+if(typeof module!=='undefined')module.exports={adaLagi,liburHariIni,armada,TAHAP,data:()=>DATA,rangkai,sibuk,macet,lamaRuas,konteks,jadwalHari,jbdKm,berikut,pertama,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
