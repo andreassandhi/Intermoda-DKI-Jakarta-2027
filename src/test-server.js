@@ -36,6 +36,11 @@ assert(!post({jenis:'hapus',id:iklan.id,token:'99'}).ok);assert.equal(get().leng
 assert(post({jenis:'hapus',id:iklan.id,token:'0099'}).ok);assert.equal(get().length,0);
 assert(post({jenis:'masukan',rute:'1',nilai:'5',pesan:'bagus'}).ok);assert(!post({jenis:'masukan'}).ok);
 assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);
+// tautan afiliasi pengelola
+{const ref=()=>JSON.parse(c.doGet()).ref,g='https://down-id.img.susercontent.com/file/id-1_a';assert.deepEqual(ref(),[]);
+ S.referal.push(['https://s.shopee.co.id/a','Tas',118300,'Toko A','Fashion','Bandung',g,''],['https://jahat.com/a','X','','','','','',''],['https://s.shopee.co.id/b','Topi','Rp5.000','','','','https://jahat.com/file/x','Tayang'],['https://s.shopee.co.id/c','Baju','','','','','','Sembunyi']);
+ assert.deepEqual(ref().map(x=>[x.nama,x.promo,x.kota,x.gambar]),[['Tas','Rp118.300','Bandung',g],['Topi','Rp5.000','','']]);
+ const r=/GAMBAR_SHOPEE ?= ?(\/.+?\/i);/;assert.equal(fs.readFileSync(path.join(__dirname,'page.html'),'utf8').match(r)[1],fs.readFileSync(path.join(__dirname,'server.gs'),'utf8').match(r)[1])}
 // berita otomatis
 {const hari=n=>new Date(Date.now()+n*864e5),wib=n=>new Date(hari(n).getTime()+7*36e5).toISOString().slice(0,10),info=()=>JSON.parse(c.doGet({parameter:{info:'1'}}));
  const it=(judul,url,n=0,isi='')=>`<item><title><![CDATA[${judul}]]></title><link>${url}</link><description>${isi}</description><pubDate>${hari(n).toUTCString()}</pubDate></item>`,D='https://news.detik.com/berita/';

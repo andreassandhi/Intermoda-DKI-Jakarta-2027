@@ -5,11 +5,13 @@
 // Iklan baru langsung tampil dengan status "Tayang otomatis". Pilih "Tidak layak" di kolom "status" untuk menurunkannya.
 var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','status','kategori','shopee','pratinjau'],
              masukan:['waktu','rute','nilai','pesan'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
+             referal:['link','produk','harga','toko','kategori','kota','gambar','status'],   // tautan afiliasi pengelola, diisi sendiri
              info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal']};
 var KOL_STATUS = KOLOM.iklan.indexOf('status')+1;
 var GAME = 'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/';
 var KATEGORI = ['Makanan & Minuman','Fashion','Kecantikan & Kesehatan','Elektronik & Servis','Jasa','Oleh-oleh & Kerajinan','Rumah Tangga','Lainnya'];   // samakan dengan src/page.html
 var SHOPEE = /^https:\/\/([a-z0-9-]+\.)*(shopee\.co\.id|shope\.ee|shp\.ee)(\/[^\s"'<>\\]*)?$/i;
+var GAMBAR_SHOPEE = /^https:\/\/([a-z0-9-]+\.)*(susercontent\.com|shopee\.co\.id)\/file\/[\w.@-]+$/i;   // samakan dengan src/page.html
 var GAMBAR = /^data:image\/(jpeg;base64,\/9j\/|webp;base64,UklGR)[A-Za-z0-9+\/]+=*$/, SEL = 45000;   // satu sel Sheet maksimal 50.000 huruf, jadi gambar dibagi 3 sel
 var OTOMATIS='Tayang otomatis', MENUNGGU='Menunggu', LAYAK='Layak tayang', TOLAK='Tidak layak', DIHAPUS='Dihapus pemilik';
 var TAYANG_HARI = 30, MAKS_PER_JAM = 30;
@@ -114,8 +116,12 @@ function doGet(e){
   if(p.info)return json({berita:infoTayang(),diperbarui:PropertiesService.getScriptProperties().getProperty('info')||''});
   if(p.gambar)return json({gambar:tayang.some(function(a){return String(a.id)===p.gambar})?bacaGambar(p.gambar):''});
   var ada=tayang.length?idGambar():[];
-  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0)})});
+  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0)}),ref:refTayang()});
 }
+// sheet "referal": cukup isi link + produk; status "Sembunyi" = tidak tampil
+function refTayang(){return baris('referal').filter(function(x){return SHOPEE.test(String(x.link).trim())&&String(x.produk).trim()&&x.status!=='Sembunyi'}).slice(0,200).map(function(x){
+  var h=typeof x.harga==='number'?'Rp'+String(Math.round(x.harga)).replace(/\B(?=(\d{3})+$)/g,'.'):String(x.harga),g=String(x.gambar).trim();
+  return {shopee:String(x.link).trim(),nama:String(x.produk).trim().slice(0,150),promo:h.slice(0,60),toko:String(x.toko).slice(0,60),kategori:String(x.kategori),kota:String(x.kota).trim().slice(0,40),gambar:GAMBAR_SHOPEE.test(g)?g:''}})}
 function publik(a,gambar){
     return {id:String(a.id),nama:String(a.nama),promo:String(a.promo),alamat:String(a.alamat),kontak:String(a.kontak),jam:+a.jam,lat:+a.lat,lon:+a.lon,ikon:String(a.ikon),
       kategori:String(a.kategori||'Lainnya'),shopee:String(a.shopee||''),gambar:gambar};

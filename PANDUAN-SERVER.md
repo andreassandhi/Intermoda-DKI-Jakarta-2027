@@ -17,6 +17,12 @@
 ## Kurasi harian
 Email ringkasan dikirim sekitar pukul 07.00 (zona waktu proyek Apps Script) bila ada iklan yang belum diperiksa, laporan, atau masukan baru. Di sheet `iklan`, kolom `status`: **Tayang otomatis** = iklan baru, sudah tampil tetapi belum Anda periksa; **Layak tayang** = sudah diperiksa dan tampil; **Tidak layak** atau **Menunggu** = tidak tampil. Klik tautan di kolom `pratinjau` untuk melihat iklan dan gambarnya persis seperti di game (jangan sebarkan tautan ini; isinya kode rahasia iklan). Periksa juga gambar dan link Shopee. Yang harus diturunkan: penipuan, judi, pinjaman ilegal, konten dewasa, nomor atau alamat milik orang lain. Ragu berarti `Tidak layak`.
 
+## Tautan afiliasi Shopee milik pengelola (sheet `referal`)
+Satu baris = satu produk. Wajib: `link` (tautan afiliasi, misalnya https://s.shopee.co.id/…) dan `produk`. Boleh kosong: `harga`, `toko`, `kategori` (sama dengan kategori iklan), `kota`, `gambar`, `status` (`Sembunyi` = tidak tampil).
+- `kota`: bila termasuk Jabodetabek, titik ditempatkan di kota itu; selain itu titiknya acak di Jakarta. Pemain diberi tahu bahwa titiknya bukan alamat toko.
+- `gambar`: klik kanan foto produk di Shopee > Salin alamat gambar (https://down-id.img.susercontent.com/file/…). Ukurannya diseragamkan otomatis menjadi 800x600. Shopee menolak pembacaan halaman produk secara otomatis, jadi alamat gambar harus diisi, atau diambil dari Shopee Affiliate Open API bila sudah punya akses.
+- Iklan ini ditandai "Tautan afiliasi" dan tidak memberi voucher diskon.
+
 ## Berita otomatis (halaman Promo)
 Setiap 6 jam `perbaruiInfo` membaca RSS resmi media (detikNews, CNN Indonesia, Antara, Media Indonesia, Medcom, Republika), menyaring yang tentang Jakarta (acara, jalan, angkutan, belanja, wisata), lalu mengisi sheet `info`. Baris yang tanggal `sampai`-nya sudah lewat dihapus otomatis.
 - Menyembunyikan berita: ubah `status` menjadi `Sembunyi` (jangan hapus barisnya, nanti diambil lagi).
