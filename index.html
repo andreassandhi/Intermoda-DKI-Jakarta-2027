@@ -1679,12 +1679,17 @@ function rapikan(a){const lat=+a.lat,lon=+a.lon;if(!diJabodetabek(lat,lon)||!a.n
  const i=halteTerdekat(lat,lon);return{id:String(a.id).replace(/[^a-z0-9]/gi,''),nama:String(a.nama).slice(0,60),promo:String(a.promo).slice(0,100),alamat:String(a.alamat).slice(0,150),kontak:String(a.kontak).slice(0,60),
   jam:[24,48,72].includes(+a.jam)?+a.jam:24,lat,lon,i,ikon:IKON.includes(a.ikon)?a.ikon:IKON[0],kategori:KATEGORI.includes(a.kategori)?a.kategori:'Lainnya',shopee:SHOPEE.test(a.shopee||'')?a.shopee:'',buka:BUKA.test(a.buka||'')?a.buka:'',menu:String(a.menu||'').slice(0,1200),info:String(a.info||'').slice(0,400),gambar:!!a.gambar,depan:!!a.depan,warna:WARNA,daerah:[P[i][3]],rute:[],user:true}}
 // tautan afiliasi pengelola: titik di kota penjual bila diketahui & termasuk Jabodetabek, selain itu acak (tetap sama untuk tautan yang sama)
+// selama belum ada foto: gambar menurut nama produk (yang lebih khusus dulu), warna menurut tautannya
+const IKON_PRODUK=[[/payung/i,'☂️'],[/jas hujan|raincoat|ponco/i,'🧥'],[/lunch ?box|bekal/i,'🍱'],[/termos/i,'🫖'],[/tumbler/i,'🥤'],[/botol/i,'🍶'],[/kipas/i,'🌀'],[/charger|kabel|power ?bank|adaptor/i,'🔌'],[/bantal/i,'🛏️'],[/masker/i,'😷'],[/tote|tas |ransel|selempang/i,'👜'],[/kaos kaki/i,'🧦'],[/sepatu|sandal/i,'👟'],[/kaos|kemeja|baju/i,'👕'],[/headset|earphone|tws/i,'🎧'],[/basreng|keripik|camilan|snack/i,'🌶️']];
+const ikonProduk=n=>(IKON_PRODUK.find(([k])=>k.test(n))||[0,'🛒'])[1],WARNA_REF=['#c93a1e','#0a4b8c','#0f766e','#7c3aed','#a16207','#be185d','#334155','#15803d'];
+// gambar dan warna yang sama digeser ke warna berikutnya supaya tiap tautan tampak berbeda
+function bedakanWarna(daftar){const ada=new Set();daftar.forEach(a=>{for(let n=0;n<WARNA_REF.length&&ada.has(a.ikon+a.warna);n++)a.warna=WARNA_REF[(WARNA_REF.indexOf(a.warna)+1)%WARNA_REF.length];ada.add(a.ikon+a.warna)});return daftar}
 function rapikanRef(x){if(!x||!SHOPEE.test(x.shopee||'')||!x.nama)return null;
  let h=2166136261;for(const c of x.shopee)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
  const kunci=t=>String(t||'').toLowerCase().replace(/^(kota administrasi|kota adm\.?|kota|kabupaten|kab\.?)\s+/,'').trim(),kota=kunci(x.kota);
  const semua=[...labelOf.keys()],diKota=kota?semua.filter(i=>kunci(P[i][3])===kota):[],calon=diKota.length?diKota:semua.filter(i=>/^Jakarta/.test(P[i][3])),i=calon[h%calon.length];
  const a=rapikan({id:'ref'+h.toString(36),nama:x.nama,promo:x.promo||'Lihat harga di Shopee',alamat:'',kontak:'',lat:P[i][1],lon:P[i][2],ikon:'🏪',kategori:x.kategori,shopee:x.shopee,gambar:GAMBAR_SHOPEE.test(x.gambar||'')});
- return a&&{...a,ikon:'🛒',warna:'#c93a1e',ref:true,toko:String(x.toko||'').slice(0,60),kota:String(x.kota||'').slice(0,40),diKota:!!diKota.length,urlGambar:x.gambar}}
+ return a&&{...a,ikon:ikonProduk(x.nama),warna:WARNA_REF[h%WARNA_REF.length],ref:true,toko:String(x.toko||'').slice(0,60),kota:String(x.kota||'').slice(0,40),diKota:!!diKota.length,urlGambar:x.gambar}}
 const lokasiRef=a=>a.diKota?`Penjual di ${a.kota}. Titik pada peta merupakan perkiraan, bukan alamat toko.`:`${a.kota?`Penjual di ${a.kota}. `:''}Toko daring. Titik pada peta ditempatkan secara acak, bukan alamat toko.`;
 function iklanPengguna(){const ada=new Set();return[...[...iklanServer,...iklanSaya].map(rapikan),...iklanRef].filter(a=>a&&!ada.has(a.id)&&ada.add(a.id))}
 const kunciIklan=a=>a.user?'u:'+a.id:a.nama;
@@ -1905,7 +1910,7 @@ let tamuBaru=false;
 async function catatKunjungan(){if(!KONTAK.server||!(location.hostname.endsWith('.github.io')||location.search.includes('uji-kunjungan')))return;
  try{if(sessionStorage.getItem('intermoda-sesi'))return;const lama=localStorage.getItem('intermoda-kunjung'),kini=hariWIB();sessionStorage.setItem('intermoda-sesi','1');localStorage.setItem('intermoda-kunjung',kini);
   const j=await kirimServer({jenis:'kunjungan',baru:!lama,harian:lama!==kini});if(j.kunjung){tamuBaru=true;tampilTamu(j.kunjung)}}catch(e){}}
-const muatIklan=()=>KONTAK.server&&fetch(KONTAK.server).then(r=>r.json()).then(j=>{iklanServer=Array.isArray(j.ads)?j.ads:[];iklanRef=(Array.isArray(j.ref)?j.ref:[]).map(rapikanRef).filter(Boolean);if(!tamuBaru)tampilTamu(j.kunjung);gambarIklan()}).catch(()=>{});
+const muatIklan=()=>KONTAK.server&&fetch(KONTAK.server).then(r=>r.json()).then(j=>{iklanServer=Array.isArray(j.ads)?j.ads:[];iklanRef=bedakanWarna((Array.isArray(j.ref)?j.ref:[]).map(rapikanRef).filter(Boolean));if(!tamuBaru)tampilTamu(j.kunjung);gambarIklan()}).catch(()=>{});
 
 let isianRute='',ruteTerakhir='',titik=null;
 const isi=(id,label,maks)=>`<label for="${id}">${label}</label><input id="${id}" maxlength="${maks}">`;
