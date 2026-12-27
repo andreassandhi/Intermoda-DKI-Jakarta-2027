@@ -14,6 +14,15 @@ Buka `index.html` di browser. Daftar rute, nomor rute, dan titik henti per daera
 | Daerah halte | Batas wilayah © kontributor OpenStreetMap (ODbL) | Dihitung dari koordinat |
 | Tarif baru | Infografik haijakarta.id dan pemberitaan | Teks Pergub 31/2026 belum diperiksa |
 
+## LRT Jabodebek
+Stasiun dan lintasan lin Cibubur dan Bekasi dari relasi OpenStreetMap (ODbL), dibuat dengan `src/lrtjabodebek.py`; waktu tempuh perkiraan. Tarif Rp5.000 + Rp700/km (maks. Rp20.000 jam sibuk, Rp10.000 akhir pekan) dari pemberitaan, belum dicek ke KAI. Dibayar terpisah dari tarif integrasi DKI.
+
+## KRL Commuter Line
+Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung Priok dari relasi OpenStreetMap (`src/krl.py`); waktu tempuh perkiraan. KA Bandara Soekarno-Hatta (`src/bandara.py`) disertakan dengan tarif dari pemberitaan yang **belum terverifikasi** dan hanya ditawarkan untuk perjalanan ke/dari bandara. Tarif dari pemberitaan, belum dicek ke KAI Commuter.
+
+## Integrasi atau tidak
+Termasuk: Mikrotrans, TransJakarta, Transjabodetabek, MRT, LRT Jakarta. Di luar (bayar terpisah): LRT Jabodebek (asumsi), KRL, dan KA Bandara.
+
 ## Peta
 Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT/LRT hanya menghubungkan titik stasiun (perkiraan).
 

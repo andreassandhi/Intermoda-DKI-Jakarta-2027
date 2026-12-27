@@ -28,6 +28,9 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .wil{border:1px solid #cfc4bd;border-radius:10px;padding:8px 10px;margin:6px 0}
 .wil summary{cursor:pointer;font-weight:600;font-size:14px}.wil .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
 .wil .angkot button{border:0;padding:0;background:none;margin:0}.wil h4{margin:10px 0 4px;font-size:13px}
+.grup{width:100%;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;margin-top:4px}
+.grup.in{background:#e7f6ec;color:#127a3e}.grup.out{background:#fdecec;color:#9b1c1c}
+.cap{font-size:10px;font-weight:700;border-radius:4px;padding:0 4px;margin-top:2px;display:block}.cap.in{background:#e7f6ec;color:#127a3e}.cap.out{background:#fdecec;color:#9b1c1c}
 .tag{font-size:10px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;color:var(--mute)}
 .area{background:#1f1b1a;color:#fff;border:0;font-size:11px;font-weight:600}.area:before{display:none}
 @media(min-width:960px){
@@ -86,7 +89,7 @@ const chip=l=>`<span class="chip" style="background:${MODE[l.m][1]};color:${MODE
 // nama sama bisa ada di lokasi berbeda -> beri nomor lokasi
 const byLabel=new Map(),labelOf=new Map(),cnt={};
 [...ADJ.used].sort((a,b)=>P[a][0].localeCompare(P[b][0])||a-b).forEach(i=>{const n=P[i][0];cnt[n]=(cnt[n]||0)+1;const l=cnt[n]>1?`${n} (lokasi ${cnt[n]})`:n;byLabel.set(l,i);labelOf.set(i,l)});
-const PLACES=['Lebak Bulus','Monumen Nasional','Kalideres','Stasiun LRT Velodrome','Term. Depok','Stasiun MRT Bundaran HI','Tanjung Priok','Blok M','Pasar Minggu','Ancol','Term. Kampung Melayu','Grogol','Ragunan','Juanda','Stasiun LRT Manggarai','Term. Kampung Rambutan','Tanah Abang','Kota','Senen Raya','Term. Pulo Gebang','Pinang Ranti'].filter(n=>byLabel.has(n)).map(n=>byLabel.get(n));
+const PLACES=['Stasiun KA Bandara Soekarno-Hatta','Stasiun KRL Bogor','Stasiun KRL Tangerang','Stasiun LRT Jabodebek Harjamukti','Lebak Bulus','Monumen Nasional','Kalideres','Stasiun LRT Velodrome','Term. Depok','Stasiun MRT Bundaran HI','Tanjung Priok','Blok M','Pasar Minggu','Ancol','Term. Kampung Melayu','Grogol','Ragunan','Juanda','Stasiun LRT Manggarai','Term. Kampung Rambutan','Tanah Abang','Kota','Senen Raya','Term. Pulo Gebang','Pinang Ranti'].filter(n=>byLabel.has(n)).map(n=>byLabel.get(n));
 let saldo=50000,skor=0,date='2027-01-02',tab='main',trip=null;
 function hud(){$('#saldo').textContent=rp(saldo);$('#skor').textContent=skor}
 function nav(){$('#nav').innerHTML=[['main','🎮 Main'],['rules','📘 Aturan'],['promo','🎁 Promo'],['list','🚏 Daftar Halte'],['codes','🔢 Nomor Rute']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-t="${k}">${t}</button>`).join('')}
@@ -121,8 +124,9 @@ function fillWil(){
  stops.forEach(s=>DATA.lines.forEach(l=>{if(l.s.includes(s.i))found.set(l.m+'|'+l.r,l)}));
  const nama=wf.filter(Boolean).at(-1);
  R.innerHTML=`<p><b>${found.size} rute angkutan</b> dan ${stops.length.toLocaleString('id-ID')} halte di ${esc(nama)}. Ketuk rute untuk melihatnya di peta.</p>`+
-  Object.entries(MODE).map(([m,v])=>{const r=[...found].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true}));
-   return r.length?`<h4>${v[0]} (${r.length})</h4><div class="angkot">${r.map(([k,l])=>`<button data-r="${k}" title="${esc(l.n)}">${chip(l)}</button>`).join(' ')}</div>`:''}).join('')+
+  GRUP.map(([c,t,ks])=>{const isi=ks.map(m=>{const v=MODE[m],r=[...found].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true}));
+   return r.length?`<h4>${v[0]} (${r.length})</h4><div class="angkot">${r.map(([k,l])=>`<button data-r="${k}" title="${esc(l.n)}">${chip(l)}</button>`).join(' ')}</div>`:''}).join('');
+   return `<div class="grup ${c}">${t}</div>`+(isi||'<p class="mute">Tidak ada di wilayah ini.</p>')}).join('')+
   (wf[2]?`<h4>Halte di sini: ketuk untuk jadi titik berangkat</h4><div class="sug" style="display:block">${stops.map(s=>`<button data-s="${esc(s.label)}">${esc(s.label)}</button>`).join('')}</div>`:'<p class="mute">Pilih kecamatan atau kelurahan untuk melihat daftar haltenya.</p>')+
   (wf[3]?'<p class="mute">Batas kelurahan adalah perkiraan (titik pusat terdekat), jadi halte di perbatasan bisa masuk kelurahan sebelah.</p>':'');
 }
@@ -165,10 +169,12 @@ function veh(m){
  if(m==='brt'||m==='nonbrt'){const x=m==='brt'?4:16,w=m==='brt'?112:88,c=m==='brt'?'#1565c0':'#2196f3';
   return svg(`<path d="M${x} 43V11q0-5 5-5h${w-14}q7 0 8 9l1 10v18z" fill="${c}" stroke="#0b3d75"/>${win(x+5,12,m==='brt'?5:4,15,14,3)}<rect x="${x+w-13}" y="12" width="11" height="20" rx="2" fill="#1e3a5f"/><path d="M${x} 35h${w}v4H${x}z" fill="#bfdbfe"/>${wheel(x+20)}${wheel(x+w-20)}`)}
  if(m==='tjd')return svg(`<path d="M4 43V13q0-7 8-7h88q9 0 13 13l3 12v12z" fill="#fff" stroke="#64748b"/><path d="M8 12h92q6 1 10 14H8z" fill="#1e3a5f"/><path d="M4 33q30-6 60 2t52-1v5q-24 7-52 1t-60-1z" fill="#1d8fe1"/>${[28,48,68,88].map(x=>`<path d="M${x} 12v14" stroke="#fff" stroke-width="1.5"/>`).join('')}${wheel(26)}${wheel(94)}`);
- const line=m==='mrt'?'#1d4ed8':'#dc2626',body=m==='mrt'?'#cbd5e1':'#f8fafc';
+ if(m==='bandara') return svg(`<path d="M3 42V14q0-8 8-8h82q18 3 24 22v14z" fill="#fff" stroke="#475569"/>${win(10,13,4,13,12,4)}<path d="M88 12q15 3 20 17H88z" fill="#0f172a"/><path d="M3 30h111l2 7H3z" fill="#0d9488"/><text x="81" y="24" font-size="13">✈</text><path d="M6 43h108" stroke="#334155" stroke-width="3"/>${[18,34,82,98].map(x=>`<circle cx="${x}" cy="46" r="4" fill="#1f2937"/>`).join('')}<path d="M0 51h120" stroke="#94a3b8" stroke-width="2"/>`);
+ if(m==='krl') return svg(`<path d="M3 42V12q0-6 6-6h92q12 0 15 16v20z" fill="#f1f5f9" stroke="#475569"/>${win(9,13,5,14,13,4)}<rect x="100" y="12" width="12" height="16" rx="2" fill="#0f172a"/><path d="M3 30h113v5H3z" fill="#dc2626"/><path d="M3 36h113v3H3z" fill="#facc15"/><path d="M6 43h108" stroke="#334155" stroke-width="3"/>${[18,34,82,98].map(x=>`<circle cx="${x}" cy="46" r="4" fill="#1f2937"/>`).join('')}<path d="M0 51h120" stroke="#94a3b8" stroke-width="2"/>`);
+ const line=m==='mrt'?'#1d4ed8':m==='lrtj'?'#db2777':'#dc2626',body=m==='mrt'?'#cbd5e1':'#f8fafc';
  return svg(`<path d="M2 42V12q0-4 4-4h78q18 2 30 22q4 7 2 12z" fill="${body}" stroke="#475569"/>${win(8,14,4,15,13,4)}<path d="M84 13q14 3 22 17H84z" fill="#0f172a"/><path d="M2 31h108l4 6H2z" fill="${line}"/><rect x="106" y="37" width="6" height="3" fill="#fde047"/><path d="M6 43h104" stroke="#334155" stroke-width="3"/>${[18,34,82,98].map(x=>`<circle cx="${x}" cy="46" r="4" fill="#1f2937"/>`).join('')}<path d="M0 51h120" stroke="#94a3b8" stroke-width="2"/>`);
 }
-const vehicleRow=legs=>`<div class="kendaraan">${legs.map((l,n)=>`${n?'<span class="arrow">›</span>':''}<figure>${veh(l.m)}${MODE[l.m][0]}${l.m==='mrt'||l.m==='lrt'?'':' '+esc(l.r)}</figure>`).join('')}</div>`;
+const vehicleRow=legs=>`<div class="kendaraan">${legs.map((l,n)=>`${n?'<span class="arrow">›</span>':''}<figure>${veh(l.m)}${MODE[l.m][0]}${l.m==='mrt'||l.m==='lrt'?'':' '+esc(l.r)}${LUAR.includes(l.m)?'<span class="cap out">di luar integrasi</span>':'<span class="cap in">integrasi</span>'}</figure>`).join('')}</div>`;
 const busIcon=(m,west)=>L.divIcon({className:'bus-icon',iconSize:[72,31],iconAnchor:[36,22],html:veh(m).replace('width="120" height="52"',`width="72" height="31"${west?' style="transform:scaleX(-1)"':''}`)});
 // daerah yang dilewati, berurutan sesuai halte
 const areas=legs=>legs.flatMap(l=>l.stops.map(i=>P[i][3])).filter((r,n,x)=>r&&x.indexOf(r)===n);
@@ -212,6 +218,7 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  <tr><th>Jumlah angkutan</th><td>${legs.length} (ganti ${legs.length-1}×)${vehicleRow(legs)}${legs.map(l=>`${esc(l.r)}. ${esc(DATA.lines[l.line].n)}`).join('<br>')}</td></tr>
  <tr><th>Waktu tempuh</th><td>±${Math.round(t.o.min)} menit (termasuk tunggu ${t.o.walkMin?'& jalan kaki ±'+Math.round(t.o.walkMin)+' mnt':''})</td></tr>
  <tr><th>Terpotong</th><td>${rp(f.paid)} <span class="mute">(${f.charges.map(rp).join(' + ')})</span></td></tr>
+ ${f.luar?`<tr><th>✅ Integrasi</th><td>${rp(f.net-f.luar)}</td></tr><tr><th>❌ Di luar integrasi</th><td>${rp(f.luar)} <span class="mute">(${[...new Set(legs.filter(l=>LUAR.includes(l.m)).map(l=>MODE[l.m][0]))].join(', ')}, dibayar terpisah)</span></td></tr>`:''}
  <tr><th>Biaya bersih</th><td class="big">${rp(f.net)}</td></tr></table>
  ${f.cashback?`<div class="card promo">💰 Ada kelebihan bayar <b>${rp(f.cashback)}</b>. Di dunia nyata ini diklaim lewat aplikasi JakLingko (hubungkan kartu uang elektronikmu). <button id="cb" ${t.cb?'disabled':''}>${t.cb?'Sudah diklaim':'Klaim cashback'}</button></div>`:''}
  ${f.windows>1?'<p class="no">Perjalanan melewati 3 jam: tarif dihitung ulang.</p>':''}
@@ -221,12 +228,13 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  if($('#cb'))$('#cb').onclick=()=>{t.cb=true;saldo+=f.cashback;skor+=25;receipt()};
  $('#again').onclick=home;
 }
-function rules(){V.innerHTML=`<div class="card"><h2>Tarif mulai 2 Januari 2027 (berlaku 3 jam)</h2><table>
+function rules(){V.innerHTML=`<div class="card"><h2>Mana yang ikut integrasi?</h2><div class="grup in">✅ Termasuk tarif integrasi</div><p>Mikrotrans, TransJakarta BRT & Non-BRT, Transjabodetabek, MRT Jakarta, LRT Jakarta.</p><div class="grup out">❌ Di luar integrasi, bayar terpisah</div><p>LRT Jabodebek, KRL Commuter Line, dan KA Bandara Soekarno-Hatta.</p><p class="mute">Status LRT Jabodebek adalah asumsi: tidak ditemukan sumber yang menyebutnya ikut integrasi DKI.</p><p><b>KRL:</b> Rp3.000 untuk 25 km pertama + Rp1.000 per 10 km berikutnya (perlu dicek ke KAI Commuter). Tidak ikut promo Rp1.</p><p><b>KA Bandara</b> (belum terverifikasi, cek aplikasi KAI): ke/dari bandara Bogor & Depok Baru Rp85.000 (promo awal; normal Rp130.000 & Rp110.000), Manggarai & BNI City Rp85.000, Duri Rp70.000, Rawa Buaya Rp40.000, Batu Ceper Rp35.000. Game hanya menawarkannya bila asal atau tujuan adalah bandara.</p></div><div class="card"><h2>Tarif mulai 2 Januari 2027 (berlaku 3 jam)</h2><table>
 <tr><th>Hanya Mikrotrans</th><td>Rp2.000, bebas ganti armada</td></tr>
 <tr><th>TransJakarta (BRT / Non-BRT)</th><td>Total Rp5.000. Dari Mikrotrans cukup tambah Rp3.000</td></tr>
 <tr><th>Transjabodetabek</th><td>Rp10.000, lanjut TransJakarta Rp0</td></tr>
 <tr><th>Ganti moda dengan MRT/LRT</th><td>Rp2.500 + Rp250 × km (semua moda), maksimal Rp10.000</td></tr>
 <tr><th>Sudah bayar lebih dulu</th><td>Hanya bayar selisih. Jika terlanjur lebih mahal (mis. MRT dulu), selisihnya lewat cashback</td></tr></table></div>
+<div class="card"><h3>LRT Jabodebek (dibayar terpisah)</h3>Rp5.000 km pertama + Rp700 per km; maksimal Rp20.000 di jam sibuk hari kerja dan Rp10.000 di akhir pekan/libur. Tidak ikut promo Rp1. Game menganggap setiap perjalanan hari kerja sebagai jam sibuk.</div>
 <div class="card"><h3>Tarif sebelumnya</h3>TransJakarta Rp3.500 (pindah antar-BRT tanpa keluar halte gratis), Mikrotrans gratis, LRT Jakarta Rp5.000, MRT Rp3.000–14.000.</div>
 <div class="card mute"><b>Asumsi simulasi (cek ke sumber resmi):</b> MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek digenapkan ke Rp10.000; tarif khusus jam pagi dan golongan gratis belum dihitung. Data bus dari GTFS Transjakarta 30 Okt 2026 (CC BY 4.0), rute 10C dan JAK110B belum ada; waktu dan jarak MRT/LRT perkiraan; stasiun MRT belum diverifikasi ke situs resmi.</div>`}
 function promo(){V.innerHTML=`<div class="card promo"><h2>🎁 Tarif Rp1 libur Nataru</h2><p><b>24, 25, 31 Desember 2026 dan 1 Januari 2027</b><br>Transjakarta (BRT, Non-BRT, Transjabodetabek), MRT Jakarta, LRT Jakarta. Tetap wajib tap in & tap out.</p><p class="mute">LRT Jabodebek tidak termasuk. Status Mikrotrans diberitakan berbeda; sebelum 2 Januari Mikrotrans memang gratis.</p></div><div class="card mute">Sumber: transjakarta.co.id (tanggal Rp1) dan pemberitaan Kompas, Desember 2026. Setelah 1 Januari 2027 game ini tidak mencatat promo lain.</div>`}
@@ -306,8 +314,8 @@ function showAds(t){
  draw();
 }
 let mapReady=false;
-const on={brt:false,mrt:false,lrt:false,nonbrt:false,mikro:false,tjd:false};
-const ORDER=['mikro','nonbrt','tjd','brt','lrt','mrt'];
+const on={bandara:false,krl:false,lrtj:false,brt:false,mrt:false,lrt:false,nonbrt:false,mikro:false,tjd:false};
+const ORDER=['mikro','nonbrt','tjd','brt','krl','bandara','lrtj','lrt','mrt'];
 const linePath=l=>l.g||l.s.map(i=>[P[i][1],P[i][2]]);
 // potongan garis untuk satu perjalanan (dari halte naik sampai halte turun)
 const legPath=leg=>{const l=DATA.lines[leg.line];return l.g?l.g.slice(l.gi[leg.a],l.gi[leg.b]+1):leg.stops.map(i=>[P[i][1],P[i][2]])};
@@ -323,7 +331,7 @@ function stopMarker(i,m,r){
 function showNetwork(){
  document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();$('#rute').value='';
  ORDER.filter(m=>on[m]).forEach(m=>DATA.lines.forEach((l,n)=>{if(l.m!==m)return;
-  stroke(m,linePath(l),m==='mrt'||m==='lrt'?6:m==='brt'?3.5:2,m==='mikro'?.7:.85).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
+  stroke(m,linePath(l),m==='mrt'||m==='lrt'||LUAR.includes(m)?6:m==='brt'?3.5:2,m==='mikro'?.7:.85).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
  $('#ket').textContent=Object.values(on).some(Boolean)?'Ketuk garis untuk menyorot satu rute. Cubit atau pakai tombol +/− untuk zoom.':'Peta masih kosong. Pilih satu rute di atas, atau centang jenis angkutan.';
 }
 function showRoute(key){
@@ -351,10 +359,11 @@ function showTrip(a,b,legs,step){
  fit(step===undefined?[...legs.flatMap(legPath),[P[a][1],P[a][2]],[P[b][1],P[b][2]]]:legPath(legs[step]));
  $('#ket').textContent=legs.map(l=>`${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':l.r}`).join(' → ')+' · garis putus-putus = jalan kaki · melewati '+areas(legs).join(' → ');
 }
-$('#filter').innerHTML=Object.entries(MODE).map(([k,v])=>`<label><input type="checkbox" value="${k}" ${on[k]?'checked':''}><i style="background:${v[1]}"></i>${veh(k)}${v[0]}</label>`).join('');
+const GRUP=[['in','✅ Termasuk tarif integrasi',Object.keys(MODE).filter(k=>!LUAR.includes(k))],['out','❌ Di luar integrasi, bayar terpisah',LUAR]];
+$('#filter').innerHTML=GRUP.map(([c,t,ks])=>`<div class="grup ${c}">${t}</div>`+ks.map(k=>`<label><input type="checkbox" value="${k}" ${on[k]?'checked':''}><i style="background:${MODE[k][1]}"></i>${veh(k)}${MODE[k][0]}</label>`).join('')).join('');
 $('#filter').onchange=e=>{on[e.target.value]=e.target.checked;showNetwork()};
 const uniqRoutes=new Map();DATA.lines.forEach(l=>uniqRoutes.set(l.m+'|'+l.r,l));
-$('#rute').innerHTML='<option value="">— Sorot satu rute —</option>'+Object.entries(MODE).map(([m,v])=>`<optgroup label="${v[0]}">${[...uniqRoutes].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true})).map(([k,l])=>`<option value="${k}">${esc(l.r)} · ${esc(l.n)}</option>`).join('')}</optgroup>`).join('');
+$('#rute').innerHTML='<option value="">— Sorot satu rute —</option>'+Object.entries(MODE).map(([m,v])=>`<optgroup label="${LUAR.includes(m)?'❌ Di luar integrasi':'✅ Integrasi'} · ${v[0]}">${[...uniqRoutes].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true})).map(([k,l])=>`<option value="${k}">${esc(l.r)} · ${esc(l.n)}</option>`).join('')}</optgroup>`).join('');
 $('#rute').onchange=e=>e.target.value?showRoute(e.target.value):showNetwork();
 const setAll=v=>{for(const k in on)on[k]=v;document.querySelectorAll('#filter input').forEach(c=>c.checked=v);showNetwork()};
 $('#kosong').onclick=()=>{setAll(false);map.setView([-6.21,106.84],11)};

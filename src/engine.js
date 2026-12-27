@@ -1,5 +1,6 @@
 // ===== MESIN TARIF & RUTE =====
-const MODE={mikro:['Mikrotrans','#38bdf8','#04263a'],nonbrt:['TJ Non-BRT','#f59e0b','#2b1a00'],brt:['TransJakarta BRT','#0b2e6f'],tjd:['Transjabodetabek','#7c3aed'],mrt:['MRT Jakarta','#15803d'],lrt:['LRT Jakarta','#dc2626']};
+const MODE={mikro:['Mikrotrans','#38bdf8','#04263a'],nonbrt:['TJ Non-BRT','#f59e0b','#2b1a00'],brt:['TransJakarta BRT','#0b2e6f'],tjd:['Transjabodetabek','#7c3aed'],mrt:['MRT Jakarta','#15803d'],lrt:['LRT Jakarta','#dc2626'],lrtj:['LRT Jabodebek','#db2777'],krl:['KRL Commuter Line','#92400e'],bandara:['KA Bandara Soetta','#0d9488']};
+const LUAR=['lrtj','krl','bandara']; // di luar tarif integrasi, dibayar terpisah
 const PROMO=['2026-12-24','2026-12-25','2026-12-31','2027-01-01'];
 const NEWDATE='2027-01-02';
 const rail=m=>m==='mrt'||m==='lrt';
@@ -8,8 +9,29 @@ const mrtFare=km=>Math.min(14000,3000+Math.round(km*11/15.7)*1000);
 const integrated=km=>Math.min(10000,2500+Math.round(km*250/50)*50);
 const plain=l=>l.m==='mikro'?2000:(l.m==='brt'||l.m==='nonbrt')?5000:l.m==='tjd'?10000:l.m==='mrt'?mrtFare(l.km):5000;
 
-// legs: [{m,km,start(menit sejak tap pertama)}] -> {charges[], paid, cashback, net}
+// LRT Jabodebek (KAI) dibayar terpisah: tidak ditemukan sumber bahwa ia masuk tarif integrasi DKI
+// Rp5.000 km pertama + Rp700/km; maksimal Rp20.000 (hari kerja, dianggap jam sibuk) atau Rp10.000 (akhir pekan)
+const jbdFare=(km,date)=>{const akhirPekan=[0,6].includes(new Date(date+'T00:00:00Z').getUTCDay());
+  return Math.min(akhirPekan?10000:20000,5000+Math.ceil(Math.max(0,km-1))*700)};
+// KRL: Rp3.000 untuk 25 km pertama + Rp1.000 per 10 km berikutnya
+const krlFare=km=>3000+Math.max(0,Math.ceil((km-25)/10))*1000;
+// KA Bandara: tarif per pasangan stasiun. Sumber berita tidak seragam -> BELUM terverifikasi.
+// Bogor/Depok Baru - bandara masih harga promo awal (normal Rp130.000 / Rp110.000)
+const BANDARA={'Bogor':85000,'Depok Baru':85000,'Manggarai':85000,'BNI City':85000,'Duri':70000,'Rawa Buaya':40000,'Batu Ceper':35000};
+const stasiun=i=>DATA.places[i][0].replace(/^Stasiun (KRL|KA Bandara) /,'');
+function bandaraFare(l){const[a,b]=l.ends||[stasiun(l.stops[0]),stasiun(l.stops.at(-1))];
+  if(a==='Soekarno-Hatta'||b==='Soekarno-Hatta')return BANDARA[a==='Soekarno-Hatta'?b:a]??85000;
+  return[a,b].includes('Bogor')?45000:35000}
 function fare(legs,date){
+  const lain=core(legs.filter(l=>!LUAR.includes(l.m)),date);let j=0,extra=0,prev='',km=0,bayar=0;
+  const charges=legs.map(l=>{if(!LUAR.includes(l.m)){prev='';return lain.charges[j++]}
+    // pindah lin pada operator yang sama tanpa keluar stasiun = satu perjalanan
+    if(l.m==='bandara'){prev='';const c=bandaraFare(l);extra+=c;return c}
+    if(prev!==l.m){km=0;bayar=0}prev=l.m;km+=l.km;const c=(l.m==='krl'?krlFare(km):jbdFare(km,date))-bayar;bayar+=c;extra+=c;return c});
+  return{...lain,charges,paid:lain.paid+extra,net:lain.net+extra,luar:extra};
+}
+// legs: [{m,km,start(menit sejak tap pertama)}] -> {charges[], paid, cashback, net}
+function core(legs,date){
   if(PROMO.includes(date)){
     // Rp1 per operator; Mikrotrans gratis sebelum 2 Jan
     let prev=null;const c=legs.map(l=>{const op=l.m==='mikro'?'mikro':rail(l.m)?l.m:'tj';const x=l.m==='mikro'||op===prev?0:1;prev=op;return x});
@@ -49,7 +71,7 @@ function prepare(data){
   used.forEach(i=>{const a=Math.floor(P[i][1]/0.004),b=Math.floor(P[i][2]/0.004);
     for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(const j of grid[(a+x)+','+(b+y)]||[]){
       if(i===j)continue;const d=dist(P[i],P[j]);
-      const lim=/^Stasiun (MRT|LRT)/.test(P[i][0])||/^Stasiun (MRT|LRT)/.test(P[j][0])?400:250;
+      const lim=/^Stasiun (MRT|LRT|KRL)/.test(P[i][0])||/^Stasiun (MRT|LRT|KRL)/.test(P[j][0])?400:250;
       if(d<=lim)walk[i].push([j,d/70+2]);}});
   ADJ={served,walk,used};
 }
@@ -86,11 +108,12 @@ function search(from,to,opt){
 }
 function options(from,to,date){
   const all=()=>true;
-  const tries=[['Tercepat',{pen:4,allow:all}],['Paling sedikit ganti',{pen:30,allow:all}],['Tanpa MRT/LRT',{pen:8,allow:m=>!rail(m)}],['Utamakan MRT/LRT',{pen:6,allow:m=>rail(m)||m==='mikro'||m==='brt'}]];
+  const tries=[['Tercepat',{pen:4,allow:all}],['Hanya moda integrasi',{pen:6,allow:m=>!LUAR.includes(m)}],['Paling sedikit ganti',{pen:30,allow:all}],['Tanpa MRT/LRT',{pen:8,allow:m=>!rail(m)&&!LUAR.includes(m)}],['Utamakan MRT/LRT',{pen:6,allow:m=>rail(m)||LUAR.includes(m)||m==='mikro'||m==='brt'}]];
+  const keBandara=[from,to].some(i=>DATA.places[i][0]==='Stasiun KA Bandara Soekarno-Hatta');
   const out=[],seen=new Set();
-  for(const[tag,o]of tries){const r=search(from,to,o);if(!r||r.walkOnly)continue;
+  for(const[tag,o]of tries){const boleh=o.allow;const r=search(from,to,{pen:o.pen,allow:m=>m==='bandara'?keBandara:boleh(m)});if(!r||r.walkOnly)continue;
     const key=r.legs.map(l=>l.r+l.a+'-'+l.b).join('|');if(seen.has(key))continue;seen.add(key);
     r.tag=tag;r.fare=fare(r.legs,date);out.push(r);}
   return out;
 }
-if(typeof module!=='undefined')module.exports={fare,prepare,options,integrated};
+if(typeof module!=='undefined')module.exports={fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
