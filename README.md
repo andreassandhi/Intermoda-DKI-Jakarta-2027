@@ -20,6 +20,9 @@ Stasiun dan lintasan lin Cibubur dan Bekasi dari relasi OpenStreetMap (ODbL), di
 ## KRL Commuter Line
 Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung Priok dari relasi OpenStreetMap (`src/krl.py`); waktu tempuh perkiraan. KA Bandara Soekarno-Hatta (`src/bandara.py`) disertakan dengan tarif dari pemberitaan yang **belum terverifikasi** dan hanya ditawarkan untuk perjalanan ke/dari bandara. Tarif dari pemberitaan, belum dicek ke KAI Commuter.
 
+## Jam operasi
+Tiap jalur di `data.json` punya kolom `j` (hari, jam mulai, jam selesai, jarak antar-kendaraan), dibuat `src/jadwal.py`. Bus: `frequencies.txt` GTFS lewat tije-live-tracker; satu angka jarak per pola, jadi tidak ada jam sibuk atau macet. Kereta: diketik di `src/jadwal.py` dari pemberitaan; yang bertanda `~` di sana perkiraan sendiri. Waktu tunggu = setengah jarak antar-kendaraan, paling lama 60 menit. Belum ada: pola khusus subuh/malam yang urutan haltenya berbeda, libur nasional, dan perpanjangan jam malam Tahun Baru.
+
 ## Integrasi atau tidak
 Termasuk: Mikrotrans, TransJakarta, Transjabodetabek, MRT, LRT Jakarta. Di luar (bayar terpisah): LRT Jabodebek (asumsi), KRL, dan KA Bandara.
 

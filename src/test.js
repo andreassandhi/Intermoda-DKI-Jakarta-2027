@@ -24,6 +24,19 @@ const bnd=(a,b,d='2027-01-02')=>E.fare([{m:'bandara',km:30,ends:[a,b]}],d).net;
 assert.equal(bnd('Bogor','Soekarno-Hatta'),85000);
 assert.equal(bnd('Soekarno-Hatta','Batu Ceper'),35000);
 assert.equal(bnd('Manggarai','Soekarno-Hatta','2026-12-31'),85000);       // tidak ikut promo Rp1
+// jadwal: bus tiap 10 menit 05.00-22.00 hari kerja, halte ke-1 berjarak 5 menit dari awal
+const bus={t:[0,300],j:[[31,18000,79200,600]]},naik=(l,s,m,d=0)=>E.berikut(l,s,m,d)?.naik;
+assert.equal(naik(bus,0,600),605);                                       // tunggu rata-rata setengah jarak
+assert.equal(naik(bus,1,290),305);                                       // sebelum buka: bus pertama 05.00 + 5 menit
+assert.equal(naik(bus,0,230),undefined);                                 // tunggu lebih dari 60 menit
+assert.equal(naik(bus,0,1319),1320);assert.equal(naik(bus,0,1321),undefined);assert.equal(naik(bus,1,1321),1325);
+assert.equal(naik(bus,0,600,5),undefined);                               // Sabtu tidak jalan
+assert.equal(E.terakhir(bus,1,0,0),1325);assert.deepEqual(E.susul(bus,0,605,0),[605,615,625]);
+const malam={t:[0,1800],j:[[127,0,86399,1200]]};
+assert.equal(naik(malam,1,5),15);assert.equal(E.terakhir(malam,1,0,0),null); // bus 24 jam lewat tengah malam
+const lewat={t:[0,5400],j:[[16,82800,82800,0]]};                         // Jumat 23.00, tiba di halte ini Sabtu 00.30
+assert.equal(naik(lewat,1,10,5),30);assert.equal(naik(lewat,1,10,4),undefined);assert.equal(naik(lewat,1,1450,4),1470);
+assert.equal(E.hariKe('2027-01-02'),5);assert.equal(E.hariKe('2027-01-04'),0);
 console.log('tarif OK');
 E.prepare(require('./data.json'));const D=require('./data.json');
 const id=n=>{const i=D.places.findIndex(p=>p[0]===n);if(i<0)console.log('MISSING',n);return i};

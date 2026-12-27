@@ -77,20 +77,42 @@ function prepare(data){
 }
 class Heap{constructor(){this.a=[]}push(x){const a=this.a;let i=a.push(x)-1;while(i){const p=(i-1)>>1;if(a[p][0]<=x[0])break;a[i]=a[p];i=p}a[i]=x}
  pop(){const a=this.a,top=a[0],x=a.pop();if(a.length){let i=0;for(;;){let c=2*i+1;if(c>=a.length)break;if(c+1<a.length&&a[c+1][0]<a[c][0])c++;if(a[c][0]>=x[0])break;a[i]=a[c];i=c}a[i]=x}return top}}
-// opt: {pen: penalti naik (menit), allow: fungsi mode}
+// ===== JADWAL =====  l.j = [[hari (bit Senin=1..Minggu=64), mulai, selesai, jarak]] dalam detik dari halte pertama; jarak 0 = satu keberangkatan pasti
+const hariKe=tgl=>(new Date(tgl+'T00:00:00Z').getUTCDay()+6)%7;
+const TUNGGU_MAKS=60; // menit; lebih lama dari ini dianggap tidak ada angkutan
+// kendaraan berikutnya di halte ke-s untuk penumpang yang tiba pada menit `now` (sejak 00.00 tanggal perjalanan)
+// -> {naik, wait, tiap, akhir} dalam menit, atau null. Tunggu rata-rata = setengah jarak antar-kendaraan.
+function berikut(l,s,now,dow){let best=null;
+  for(const hari of[-1,0,1])for(const[mask,a,b,h]of l.j){
+    if(!(mask>>((dow+hari+7)%7)&1))continue;
+    const geser=hari*1440+l.t[s]/60,awal=a/60+geser,akhir=b/60+geser;
+    if(now>akhir)continue;
+    const naik=now<=awal?awal:Math.min(now+h/120,akhir);
+    if(naik-now<=TUNGGU_MAKS&&(!best||naik<best.naik))best={naik,wait:naik-now,tiap:h/60,akhir,hari};}
+  return best}
+// perkiraan beberapa keberangkatan berikutnya di halte yang sama
+function susul(l,s,naik,dow,n=3){const out=[naik];
+  while(out.length<n){const x=berikut(l,s,out.at(-1)+.01,dow);if(!x)break;const t=Math.max(Math.min(out.at(-1)+x.tiap,x.akhir),x.naik);if(t-out.at(-1)<.5)break;out.push(t)}
+  return out}
+// kendaraan terakhir di halte ke-s pada hari layanan `hari` (dari berikut()); null = jalan 24 jam
+function terakhir(l,s,hari,dow){let z=0;
+  for(const[mask,a,b]of l.j)if(mask>>((dow+hari+7)%7)&1){if(b-a>86000)return null;z=Math.max(z,b/60+hari*1440+l.t[s]/60)}
+  return z}
+// opt: {pen: penalti naik (menit), allow: fungsi mode, mulai: menit sejak 00.00, dow: 0=Senin}
 function search(from,to,opt){
-  const L=DATA.lines,best=new Map(),prev=new Map(),h=new Heap();
-  const go=(k,c,p,e)=>{if(c<(best.get(k)??1e9)){best.set(k,c);prev.set(k,[p,e]);h.push([c,k])}};
-  best.set('p'+from,0);h.push([0,'p'+from]);
+  const L=DATA.lines,best=new Map(),prev=new Map(),jam=new Map(),h=new Heap(),mulai=opt.mulai??600,dow=opt.dow??0;
+  // c = biaya (termasuk penalti), t = menit nyata sejak berangkat
+  const go=(k,c,p,e,t)=>{if(c<(best.get(k)??1e9)){best.set(k,c);jam.set(k,t);prev.set(k,[p,e]);h.push([c,k])}};
+  best.set('p'+from,0);jam.set('p'+from,0);h.push([0,'p'+from]);
   while(h.a.length){
     const[c,k]=h.pop();if(c>best.get(k))continue;
-    if(k==='p'+to)break;
+    if(k==='p'+to)break;const T=jam.get(k);
     if(k[0]==='p'){const p=+k.slice(1);
-      for(const[i,s]of ADJ.served[p])if(opt.allow(L[i].m))go(i+':'+s,c+L[i].w/120+opt.pen,k,['board',i,s]);
-      for(const[j,m]of ADJ.walk[p])go('p'+j,c+m*1.5,k,['walk',p,j,m]);
+      for(const[i,s]of ADJ.served[p])if(opt.allow(L[i].m)){const x=berikut(L[i],s,mulai+T,dow);if(x)go(i+':'+s,c+x.wait+opt.pen,k,['board',i,s,x],T+x.wait)}
+      for(const[j,m]of ADJ.walk[p])go('p'+j,c+m*1.5,k,['walk',p,j,m],T+m);
     }else{const[i,s]=k.split(':').map(Number),l=L[i];
-      if(s>0)go('p'+l.s[s],c,k,['alight',i,s]);
-      if(s<l.s.length-1)go(i+':'+(s+1),c+(l.t[s+1]-l.t[s])/60,k,['ride',i,s]);
+      if(s>0)go('p'+l.s[s],c,k,['alight',i,s],T);
+      if(s<l.s.length-1){const m=(l.t[s+1]-l.t[s])/60;go(i+':'+(s+1),c+m,k,['ride',i,s],T+m)}
     }
   }
   if(!best.has('p'+to))return null;
@@ -98,7 +120,7 @@ function search(from,to,opt){
   ev.reverse();
   const legs=[];let cur=null,clock=0,walkMin=0;
   for(const e of ev){
-    if(e[0]==='board'){const l=L[e[1]];const wait=l.w/120;clock+=wait;cur={line:e[1],a:e[2],m:l.m,r:l.r,h:l.h,wait,start:clock}}
+    if(e[0]==='board'){const l=L[e[1]];const x=e[3];clock+=x.wait;cur={line:e[1],a:e[2],m:l.m,r:l.r,h:l.h,wait:x.wait,start:clock,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,e[2],x.hari,dow),nanti:susul(l,e[2],x.naik,dow)}}
     else if(e[0]==='ride'){const l=L[e[1]];clock+=(l.t[e[2]+1]-l.t[e[2]])/60}
     else if(e[0]==='walk'){clock+=e[3];walkMin+=e[3]}
     else{const l=L[cur.line];cur.b=e[2];if(cur.b>cur.a){cur.min=(l.t[cur.b]-l.t[cur.a])/60;cur.km=Math.max(0,l.d[cur.b]-l.d[cur.a])/1000;cur.stops=l.s.slice(cur.a,cur.b+1);legs.push(cur)}cur=null}
@@ -106,14 +128,15 @@ function search(from,to,opt){
   if(!legs.length)return{legs,min:clock,walkMin,walkOnly:true};
   return{legs,min:clock,walkMin};
 }
-function options(from,to,date){
+function options(from,to,date,mulai=600){
+  const dow=hariKe(date);
   const all=()=>true;
   const tries=[['Tercepat',{pen:4,allow:all}],['Hanya moda integrasi',{pen:6,allow:m=>!LUAR.includes(m)}],['Paling sedikit ganti',{pen:30,allow:all}],['Tanpa MRT/LRT',{pen:8,allow:m=>!rail(m)&&!LUAR.includes(m)}],['Utamakan MRT/LRT',{pen:6,allow:m=>rail(m)||LUAR.includes(m)||m==='mikro'||m==='brt'}]];
   const keBandara=[from,to].some(i=>DATA.places[i][0]==='Stasiun KA Bandara Soekarno-Hatta');
   const out=[],seen=new Set();
-  for(const[tag,o]of tries){const boleh=o.allow;const r=search(from,to,{pen:o.pen,allow:m=>m==='bandara'?keBandara:boleh(m)});if(!r||r.walkOnly)continue;
+  for(const[tag,o]of tries){const boleh=o.allow;const r=search(from,to,{mulai,dow,pen:o.pen,allow:m=>m==='bandara'?keBandara:boleh(m)});if(!r||r.walkOnly)continue;
     const key=r.legs.map(l=>l.r+l.a+'-'+l.b).join('|');if(seen.has(key))continue;seen.add(key);
-    r.tag=tag;r.fare=fare(r.legs,date);out.push(r);}
+    r.tag=tag;r.mulai=mulai;r.fare=fare(r.legs,date);out.push(r);}
   return out;
 }
-if(typeof module!=='undefined')module.exports={fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
+if(typeof module!=='undefined')module.exports={berikut,susul,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};

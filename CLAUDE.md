@@ -15,7 +15,8 @@ Jawab pemilik proyek dalam Bahasa Indonesia.
 - `src/server.gs` Google Apps Script; pasang mengikuti `PANDUAN-SERVER.md`
 
 ## Jangan jalankan sembarangan
-`src/build.py` butuh data mentah yang tidak ada di repo, dan akan menimpa `data.json` (hilang: LRT Jabodebek, KRL, KA Bandara, lintasan, wilayah).
+`src/build.py` butuh data mentah yang tidak ada di repo, dan akan menimpa `data.json` (hilang: LRT Jabodebek, KRL, KA Bandara, lintasan, wilayah, jam operasi).
+`jadwal.py` aman dijalankan ulang (hanya mengisi kolom `j`), tetapi butuh unduhan `routes-index.js` dan folder `routes` dari tije-live-tracker.
 `lrtjabodebek.py`, `krl.py`, `bandara.py`, `region.py`, `wilayah.py` juga butuh unduhan batas wilayah; hanya untuk menambah data.
 
 ## Belum selesai
