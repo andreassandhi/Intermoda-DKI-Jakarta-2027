@@ -334,7 +334,7 @@ function bukaKartu(){const D=$('#d-kartu'),aktif=!!PG.kartu,main=!aktif||ktUlang
  if(main&&innerWidth<=560)D.querySelector('.kt-main').scrollIntoView({block:'start'})}   // HP: teks langkah dan layar ponsel terlihat bersamaan
 document.addEventListener('click',e=>{if(e.target.closest('[data-kartu]'))bukaKartu()});
 function bukaProgres(){const D=$('#d-progres'),n=lv(),r=runtunKini(),naikM=modaNaik();
- D.innerHTML=`<h2 id="pg-judul">Level ${n+1} · ${LEVEL[n][1]}</h2><div class="gulir"><div class="angka4">${[['⭐',skor.toLocaleString('id-ID'),'poin'],['🚍',PG.jalan,'perjalanan'],['🎯',PG.terbaik,'tebakan tepat beruntun'],['🔥',r,'hari bermain']].map(x=>`<div><b>${x[0]} ${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
+ D.innerHTML=`<h2 id="pg-judul">${namaSaya?esc(namaSaya)+' · ':''}Level ${n+1} · ${LEVEL[n][1]}</h2><div class="gulir"><div class="angka4">${[['⭐',skor.toLocaleString('id-ID'),'poin'],['🚍',PG.jalan,'perjalanan'],['🎯',PG.terbaik,'tebakan tepat beruntun'],['🔥',r,'hari bermain']].map(x=>`<div><b>${x[0]} ${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
  <h3>Kartu & cashback</h3><p class="row"><span>${PG.kartu?'Kartu aktif':'Kartu belum aktif'}, cashback terkumpul <b>${rp(PG.cb)}</b></span><button data-kartu>${PG.kartu?'Lihat cashback':'Aktifkan kartu'}</button></p>
  <h3>Koleksi angkutan</h3><div class="koleksi">${Object.keys(MODE).map(m=>{const ada=PG.rute.filter(k=>k.startsWith(m+'|')).length,z=[...uniqRoutes.values()].filter(l=>l.m===m).length;return`<div class="${naikM.has(m)?'':'belum'}">${veh(m)}<b>${MODE[m][0]}</b><small>${ada}/${z} rute</small></div>`}).join('')}</div>
  <h3>Lencana (${lencanaPunya().length}/${LENCANA.length})</h3><div class="koleksi">${LENCANA.map(x=>{const[a,z]=x[2]();return`<div class="${a>=z?'':'belum'}"><span class="ikon">${x[0]}</span><b>${x[1]}</b><small>${a>=z?'✅ didapat':`${a}/${z}`}</small></div>`}).join('')}</div>
@@ -1206,21 +1206,31 @@ let jempolSaya=muat('intermoda-jempol');if(Array.isArray(jempolSaya))jempolSaya=
 const masukanSaya=new Set(muat('intermoda-masukan-saya'));
 const catatMasukan=(baru,lama,nilai,rute)=>{const kenal=new Set((lama||[]).map(x=>x.id)),x=(baru||[]).find(x=>!kenal.has(x.id)&&x.nilai===(+nilai[0]||0)&&x.rute===rute);if(x){masukanSaya.add(x.id);simpan('intermoda-masukan-saya',[...masukanSaya].slice(-200))}};
 let saringM={urut:'',nilai:'',rute:''},balasKe='';   // id masukan yang sedang dibalas
-const namaTampil=v=>{try{if(v===undefined)return localStorage.getItem('intermoda-nama')||'';localStorage.setItem('intermoda-nama',v)}catch(e){}return''};
+// masuk dengan nama, tanpa kata sandi: sekali dipilih, nama terkunci di browser ini
+let namaSaya='',balasTunda='';try{namaSaya=localStorage.getItem('intermoda-nama-kunci')||''}catch(e){}
+function formNama(){let lama='',yakin='';try{lama=localStorage.getItem('intermoda-nama')||''}catch(e){}
+ $('#samping').innerHTML=`<form class="card" id="masuk"><h2>Masuk dengan nama</h2><p class="mute">Nama ini tampil di masukan dan balasan Anda. Tanpa kata sandi, email, atau nomor telepon. Membaca masukan tidak perlu masuk.</p>
+ <label for="n-nama">Nama tampilan</label><input id="n-nama" maxlength="30" autocomplete="nickname" value="${esc(lama)}"><p class="row actions"><button class="pri" id="n-masuk">Masuk</button></p><div id="n-hasil" role="status"></div></form>`;
+ const h=(t,k='no')=>$('#n-hasil').innerHTML=`<p class="${k}">${t}</p>`;$('#n-nama').oninput=()=>{yakin='';$('#n-masuk').textContent='Masuk';$('#n-hasil').innerHTML=''};
+ $('#masuk').onsubmit=e=>{e.preventDefault();const n=$('#n-nama').value.trim().replace(/\s+/g,' ');if((n.match(/[\p{L}\p{N}]/gu)||[]).length<2)return h('Isi nama, minimal 2 huruf.');if(/\d{8,}|@/.test(n))return h('Jangan pakai nomor telepon atau email sebagai nama.');
+  if(yakin!==n){yakin=n;$('#n-masuk').textContent=`Ya, pakai nama ini`;return h(`Setelah masuk, nama <b>${esc(n)}</b> tidak bisa diganti. Sudah benar?`,'')}
+  namaSaya=n;try{localStorage.setItem('intermoda-nama-kunci',n);localStorage.removeItem('intermoda-nama')}catch(x){}
+  const ke=balasTunda;balasTunda='';masukan();if(ke&&!masukanSaya.has(ke)){balasKe=ke;isiMasukan();$('#b-pesan')?.focus()}else $('#f-nilai').focus()}}
 function isiMasukan(){const L=$('#m-list');if(!L)return;const S=saringM,semua=daftarMasukan,rute=[...new Set([...(semua||[]).map(x=>x.rute),S.rute])].filter(Boolean).sort((a,b)=>a.localeCompare(b,'id',{numeric:true}));
  $('#m-rute').innerHTML='<option value="">Semua rute</option>'+rute.map(x=>`<option ${x===S.rute?'selected':''}>${esc(x)}</option>`).join('');
  const d=semua&&semua.filter(x=>(!S.nilai||x.nilai===+S.nilai)&&(!S.rute||x.rute===S.rute));const bobot=x=>S.urut==='suka'?(+x.suka||0)-(+x.tidak||0):x.balasan?.length||0;if(d&&S.urut)d.sort((a,b)=>bobot(b)-bobot(a));
- const n=(d||[]).filter(x=>x.nilai),draf=L.querySelector('#b-pesan')?.value||'',drafNama=L.querySelector('#b-nama')?.value;
+ const n=(d||[]).filter(x=>x.nilai),draf=L.querySelector('#b-pesan')?.value||'';
  $('#m-jml').textContent=d?.length?`${n.length?`Rata-rata ${(n.reduce((s,x)=>s+x.nilai,0)/n.length).toFixed(1).replace('.',',')} dari 5, `:''}${d.length}${d.length<semua.length?` dari ${semua.length}`:''} masukan`:'';
  const satu=(x,anak)=>{const b=Math.min(5,Math.max(0,+x.nilai||0)),t=/^\d{4}-\d\d-\d\d$/.test(x.tanggal)?x.tanggal:'',id=esc(x.id);
   return`<li><b>${esc(x.nama||'Pemain')}</b>${t?`<time datetime="${t}">${t===hariWIB()?'Hari ini':tglID(t).replace(/^\S+, /,'')}</time>`:''}${b?`<div><span class="bintang" role="img" aria-label="${b} dari 5">${'★'.repeat(b)}<i>${'★'.repeat(5-b)}</i></span></div>`:''}${x.rute?`<small>${esc(x.rute)}</small>`:''}${x.pesan?`<p>${esc(x.pesan)}</p>`:''}
    <div class="m-aksi">${[[1,'👍','Setuju',x.suka],[-1,'👎','Tidak setuju',x.tidak]].map(([v,g,t,j])=>`<button class="jempol" data-jempol="${v}" data-id="${id}" aria-pressed="${jempolSaya[x.id]===v}" aria-label="${t}, ${+j||0} orang">${g} ${+j||0}</button>`).join('')}${anak?'':masukanSaya.has(x.id)?`<span class="mute">Masukan Anda${x.balasan?.length?`, ${x.balasan.length} balasan`:''}</span>`:`<button data-balas="${id}">Balas${x.balasan?.length?` (${x.balasan.length})`:''}</button>`}<button class="lapor" data-lapor="${id}">Laporkan</button></div>
    ${x.balasan?.length?`<ul>${x.balasan.map(y=>satu(y,true)).join('')}</ul>`:''}
-   ${!anak&&balasKe===x.id?`<div class="m-balas"><label for="b-nama">Nama tampilan (boleh kosong)</label><input id="b-nama" maxlength="40" autocomplete="nickname" value="${esc(namaTampil())}"><label for="b-pesan">Balasan untuk ${esc(x.nama||'Pemain')}</label><textarea id="b-pesan" rows="3" maxlength="600"></textarea><p class="row"><button class="pri" data-kirim>Kirim balasan</button><button data-batal>Batal</button></p><div id="b-hasil" role="status"></div></div>`:''}</li>`};
+   ${!anak&&balasKe===x.id?`<div class="m-balas"><label for="b-pesan">Balasan untuk ${esc(x.nama||'Pemain')}, sebagai ${esc(namaSaya)}</label><textarea id="b-pesan" rows="3" maxlength="600"></textarea><p class="row"><button class="pri" data-kirim>Kirim balasan</button><button data-batal>Batal</button></p><div id="b-hasil" role="status"></div></div>`:''}</li>`};
  L.innerHTML=!d?masukanGagal?'<li>Masukan belum bisa dimuat. Buka lagi halaman ini sebentar lagi.</li>':'<li><div class="jalur" aria-hidden="true"><i></i><i></i><i></i><u></u></div>Memuat masukan…</li>'
   :d.map(x=>satu(x)).join('')||(semua.length?'<li>Tidak ada masukan yang cocok. Ubah pilihan di atas.</li>':'<li>Belum ada masukan. Jadilah yang pertama lewat formulir ini.</li>');
- if($('#b-pesan')){$('#b-pesan').value=draf;if(drafNama!==undefined)$('#b-nama').value=drafNama}
+ if($('#b-pesan'))$('#b-pesan').value=draf;
  L.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.balas&&!namaSaya){balasTunda=b.dataset.balas;$('#n-hasil').innerHTML='<p>Masuk dengan nama dulu untuk membalas.</p>';$('#masuk').scrollIntoView({block:'nearest'});return $('#n-nama').focus()}
   if(b.dataset.balas){const sama=balasKe===b.dataset.balas;if($('#b-pesan'))$('#b-pesan').value='';balasKe=sama?'':b.dataset.balas;isiMasukan();$('#b-pesan')?.focus();return}
   if(b.dataset.jempol){const id=b.dataset.id,lama=jempolSaya[id]||0,v=+b.dataset.jempol,nilai=lama===v?0:v;b.parentElement.querySelectorAll('.jempol').forEach(x=>x.disabled=true);
    const j=await kirimServer({jenis:'jempol',id,nilai,lama}).catch(()=>({}));if(j.ok){if(nilai)jempolSaya[id]=nilai;else delete jempolSaya[id];simpan('intermoda-jempol',jempolSaya);
@@ -1228,15 +1238,15 @@ function isiMasukan(){const L=$('#m-list');if(!L)return;const S=saringM,semua=da
    isiMasukan();return document.querySelector(`#m-list [data-id="${CSS.escape(id)}"][data-jempol="${v}"]`)?.focus({preventScroll:true})}
   if('batal'in b.dataset){balasKe='';return isiMasukan()}
   if(b.dataset.lapor){b.disabled=true;return kirimServer({jenis:'lapor',id:b.dataset.lapor,nama:'masukan'}).then(()=>b.textContent='Laporan terkirim',()=>{b.disabled=false})}
-  if('kirim'in b.dataset){const pesan=$('#b-pesan').value.trim(),nama=$('#b-nama').value.trim(),h=t=>$('#b-hasil').innerHTML=`<p class="no">${esc(t)}</p>`;if(!pesan)return h('Tulis balasannya dulu.');namaTampil(nama);b.disabled=true;
+  if('kirim'in b.dataset){const pesan=$('#b-pesan').value.trim(),nama=namaSaya,h=t=>$('#b-hasil').innerHTML=`<p class="no">${esc(t)}</p>`;if(!pesan)return h('Tulis balasannya dulu.');b.disabled=true;
    try{const j=await kirimServer({jenis:'masukan',balas:balasKe,pesan,nama});if(!j.ok){b.disabled=false;return h(j.pesan||'Balasan ditolak.')}$('#b-pesan').value='';balasKe='';daftarMasukan=j.masukan;isiMasukan()}catch(x){b.disabled=false;h('Gagal mengirim, coba lagi.')}}}}
 // percakapan diperbarui tiap menit selama halamannya dibuka; tidak mengganggu yang sedang menulis balasan
 setInterval(()=>{if(KONTAK.server&&panel==='masukan'&&!balasKe&&!document.hidden)muatMasukan()},60000);
 const muatMasukan=()=>fetch(KONTAK.server+'?masukan=1').then(r=>r.json()).then(j=>{if(!Array.isArray(j.masukan))throw 0;daftarMasukan=j.masukan;masukanGagal=false},()=>{throw 0}).catch(()=>{masukanGagal=true}).then(isiMasukan);
 function masukan(){
  const rute=[...uniqRoutes].map(([k,l])=>`${labelRute([l])} · ${l.n}`);
- $('#samping').innerHTML=`<div class="card"><h2>Kirim masukan</h2><p class="mute">${KONTAK.server?'Masukan Anda langsung tampil dan bisa dibalas pemain lain, tetapi tidak oleh Anda sendiri. Jangan tulis nomor telepon, alamat, atau data pribadi.':'Masukan hanya dikirim ke pengelola game.'}</p>
- ${KONTAK.server?`<label for="f-nama">Nama tampilan (boleh kosong)</label><input id="f-nama" maxlength="40" autocomplete="nickname" value="${esc(namaTampil())}">`:''}
+ const perluNama=KONTAK.server&&!namaSaya;if(perluNama)formNama();else $('#samping').innerHTML=`<div class="card"><h2>Kirim masukan</h2><p class="mute">${KONTAK.server?'Masukan Anda langsung tampil dan bisa dibalas pemain lain, tetapi tidak oleh Anda sendiri. Jangan tulis nomor telepon, alamat, atau data pribadi.':'Masukan hanya dikirim ke pengelola game.'}</p>
+ ${KONTAK.server?`<p>Masuk sebagai <b>${esc(namaSaya)}</b></p>`:''}
  <label for="f-nilai">Penilaian</label><select id="f-nilai"><option value="">Pilih</option>${['5 · Sangat membantu','4 · Membantu','3 · Cukup','2 · Membingungkan','1 · Datanya salah'].map(v=>`<option>${v}</option>`).join('')}</select>
  <label for="f-rute">Rute yang dikomentari (boleh kosong)</label><select id="f-rute"><option value="">Umum</option>${ruteTerakhir?`<option selected>${esc(ruteTerakhir)}</option>`:''}${rute.map(r=>`<option>${esc(r)}</option>`).join('')}</select>
  <label for="f-pesan">Masukan (halte salah, tarif beda, usulan)</label><textarea id="f-pesan" rows="5" maxlength="600"></textarea>
@@ -1245,9 +1255,9 @@ function masukan(){
  $('#panel').innerHTML=`${KONTAK.server?`<section class="m-daftar card isian" aria-labelledby="m-judul"><div class="m-kepala"><h2 id="m-judul">Masukan pemain</h2><span id="m-jml"></span></div>
   <div class="saringan" id="m-saring"><div><label for="m-urut">Urutkan</label><select id="m-urut"><option value="">Terbaru</option><option value="suka">Paling didukung</option><option value="ramai">Paling banyak dibalas</option></select></div><div><label for="m-nilai">Penilaian</label><select id="m-nilai"><option value="">Semua penilaian</option>${[5,4,3,2,1].map(n=>`<option value="${n}">${n} bintang</option>`).join('')}</select></div><div><label for="m-rute">Rute</label><select id="m-rute"><option value="">Semua rute</option></select></div></div><ol id="m-list" tabindex="0" aria-label="Daftar masukan pemain"></ol></section>`:''}`;
  if(KONTAK.server){balasKe='';saringM={urut:'',nilai:'',rute:''};$('#m-saring').onchange=e=>{saringM[e.target.id.slice(2)]=e.target.value;balasKe='';isiMasukan();$('#m-list').scrollTop=0};isiMasukan();muatMasukan()}
- $('#f-kirim').onclick=async e=>{const v=id=>$('#'+id).value.trim(),h=$('#h-masukan'),btn=e.target;
+ if(!perluNama)$('#f-kirim').onclick=async e=>{const v=id=>$('#'+id).value.trim(),h=$('#h-masukan'),btn=e.target;
   if(!v('f-pesan')&&!v('f-nilai')){h.innerHTML='<p class="no">Isi penilaian atau masukan dulu.</p>';return}
-  if(KONTAK.server){btn.disabled=true;namaTampil(v('f-nama'));try{const j=await kirimServer({jenis:'masukan',rute:v('f-rute'),nilai:v('f-nilai'),pesan:v('f-pesan'),nama:v('f-nama')});if(!j.ok)h.innerHTML=`<p class="no">${esc(j.pesan||'Masukan ditolak.')}</p>`;else{h.innerHTML='<p class="ok">✅ Terima kasih, masukan sudah tampil.</p>';catatMasukan(j.masukan,daftarMasukan,v('f-nilai'),v('f-rute'));$('#f-pesan').value=$('#f-nilai').value='';daftarMasukan=j.masukan||daftarMasukan;saringM={urut:'',nilai:'',rute:''};$('#m-urut').value=$('#m-nilai').value='';isiMasukan();$('#m-list').scrollTop=0}}
+  if(KONTAK.server){btn.disabled=true;try{const j=await kirimServer({jenis:'masukan',rute:v('f-rute'),nilai:v('f-nilai'),pesan:v('f-pesan'),nama:namaSaya});if(!j.ok)h.innerHTML=`<p class="no">${esc(j.pesan||'Masukan ditolak.')}</p>`;else{h.innerHTML='<p class="ok">✅ Terima kasih, masukan sudah tampil.</p>';catatMasukan(j.masukan,daftarMasukan,v('f-nilai'),v('f-rute'));$('#f-pesan').value=$('#f-nilai').value='';daftarMasukan=j.masukan||daftarMasukan;saringM={urut:'',nilai:'',rute:''};$('#m-urut').value=$('#m-nilai').value='';isiMasukan();$('#m-list').scrollTop=0}}
    catch(x){h.innerHTML='<p class="no">Gagal mengirim, coba lagi.</p>'}btn.disabled=false;return}
   const judul='Masukan game Integrasi Intermoda DKI 2027',teks=[judul,`Rute: ${v('f-rute')||'Umum'}`,`Penilaian: ${v('f-nilai')||'-'}`,`Masukan: ${v('f-pesan')||'-'}`].join('\n');
   if(KONTAK.whatsapp){open(`https://wa.me/${KONTAK.whatsapp}?text=${encodeURIComponent(teks)}`,'_blank','noopener');return}
