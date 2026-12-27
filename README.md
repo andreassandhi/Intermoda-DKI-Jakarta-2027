@@ -24,7 +24,12 @@ Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung 
 Termasuk: Mikrotrans, TransJakarta, Transjabodetabek, MRT, LRT Jakarta. Di luar (bayar terpisah): LRT Jabodebek (asumsi), KRL, dan KA Bandara.
 
 ## Iklan self-service & masukan
-Iklan dipasang pemain dari bawah peta (saat rute dipilih) lalu tayang setelah lolos kurasi pemilik game di Google Sheet. Masukan ada di tab sendiri.
+Halaman **Iklan** menggantikan peta di sebelah kanan: daftar iklan dengan saringan kategori, trayek (berhenti dalam 800 m dari toko), kota, dan kecamatan, dengan form pasang iklan di sebelahnya. Iklan tayang setelah lolos kurasi pemilik game di Google Sheet. Halaman **Masukan** juga menggantikan peta; panel perjalanan di kiri tetap ada.
+
+- Iklan dibuka satu per satu di jendela tersendiri; harus ditutup sebelum membuka yang lain.
+- Gambar: JPG/PNG/WebP, maksimal 15 MB, minimal 400×300. Otomatis menjadi 800×600 (4:3) di perangkat pemasang: rasio yang mirip dipotong tipis, yang lain ditampilkan utuh di atas latar buram. Disimpan di lembar `gambar`.
+- Link hanya diterima dari `shopee.co.id`, `shope.ee`, dan `shp.ee`.
+- Daftar kategori ada di `src/page.html` dan `src/server.gs`; keduanya harus sama (diperiksa `src/test-server.js`).
 
 **Agar terlihat oleh semua pemain:** pasang `src/server.gs` di Google Sheet Anda (petunjuk di kepala file), isi URL `/exec` ke `server` di `src/kontak.json`, lalu `python3 src/assemble.py`. Tanpa itu iklan hanya tersimpan di perangkat pembuatnya.
 

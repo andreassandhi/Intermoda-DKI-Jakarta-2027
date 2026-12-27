@@ -16,10 +16,10 @@
 - [ ] Tombol Laporkan; muncul di sheet `lapor`.
 
 ## Kurasi harian
-Email ringkasan dikirim sekitar pukul 07.00 (zona waktu proyek Apps Script) bila ada iklan menunggu, laporan, atau masukan baru. Di sheet `iklan`, kolom `status`: **Layak tayang** = tampil untuk semua pemain, **Tidak layak** = tidak tampil. Iklan `Menunggu` tidak pernah tampil. Periksa: penipuan, judi, pinjaman ilegal, konten dewasa, nomor atau alamat milik orang lain. Ragu berarti `Tidak layak`.
+Email ringkasan dikirim sekitar pukul 07.00 (zona waktu proyek Apps Script) bila ada iklan menunggu, laporan, atau masukan baru. Di sheet `iklan`, kolom `status`: **Layak tayang** = tampil untuk semua pemain, **Tidak layak** = tidak tampil. Iklan `Menunggu` tidak pernah tampil. Klik tautan di kolom `pratinjau` untuk melihat iklan dan gambarnya persis seperti di game (jangan sebarkan tautan ini; isinya kode rahasia iklan). Periksa juga gambar dan link Shopee. Yang harus ditolak: penipuan, judi, pinjaman ilegal, konten dewasa, nomor atau alamat milik orang lain. Ragu berarti `Tidak layak`.
 
 ## Jika skrip diubah
-**Deploy → Manage deployments → Edit → Version: New version**, supaya URL tetap sama. Jangan membuat deployment baru.
+Jalankan `node src/test-server.js`, tempel isi baru ke Apps Script, simpan, jalankan `siapkan` sekali lagi (memperbarui judul kolom), lalu **Deploy → Manage deployments → Edit → Version: New version**, supaya URL tetap sama. Jangan membuat deployment baru.
 
 ## Sebelum disebarkan ke publik
 - [ ] Cek ke sumber resmi: tarif KA Bandara, KRL, LRT Jabodebek, dan status integrasi LRT Jabodebek.
