@@ -136,14 +136,16 @@ nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:
  .card.peta{position:relative;margin:0;height:100%;min-height:0;border-radius:0}#leaflet{height:100%}
  .ket-peta{position:absolute;z-index:800;top:12px;right:12px;max-width:min(520px,55%);background:#fff;border-radius:6px;box-shadow:0 2px 10px #13202e40}
  .mode-iklan.lihat-peta #ke-etalase{position:absolute;z-index:801;top:12px;left:60px;width:auto;margin:0}
- #etalase{margin:0;border-radius:0;min-height:0;overflow-y:auto;scrollbar-width:thin}#etalase .ke-form{display:none}#d-iklan{flex:1;min-height:0}.toko .muka{aspect-ratio:auto;flex:1}
+ #etalase{margin:0;border-radius:0;min-height:0;overflow-y:auto;scrollbar-width:thin}
+ .form-buka #etalase .ke-form{display:none}#d-iklan{flex:1;min-height:0}.toko .muka{aspect-ratio:auto;flex:1}
  #panel{min-height:0;overflow-y:auto;scrollbar-width:thin;padding:14px 16px}
  .sendiri main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.sendiri main>div{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--garis);padding:8px 6px}.sendiri main>div>nav{flex:1;margin:0}.sendiri main>div>.saldo{flex:0 0 min(420px,36%);margin:0 10px 0 auto}
- .mode-iklan.sendiri main{grid-template-columns:minmax(0,1fr) 360px}.mode-iklan.sendiri main>div{grid-column:1/-1}.mode-iklan.sendiri #panel{padding:0;border-left:1px solid var(--garis)}.sendiri #panel:has(#masukan){padding:0}.sendiri #panel>#masukan{max-width:none;height:100%;margin:0;border-radius:0;padding:16px 20px;display:grid;grid-template-columns:clamp(300px,27vw,440px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 24px}.m-pesan{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-height:240px}.m-pesan textarea{flex:1;resize:none}
+ .form-buka.mode-iklan.sendiri main{grid-template-columns:minmax(0,1fr) 360px}.mode-iklan.sendiri:not(.form-buka) #panel{display:none}.mode-iklan.sendiri main>div{grid-column:1/-1}.mode-iklan.sendiri #panel{padding:0;border-left:1px solid var(--garis)}.sendiri #panel:has(#masukan){padding:0}.sendiri #panel>#masukan{max-width:none;height:100%;margin:0;border-radius:0;padding:16px 20px;display:grid;grid-template-columns:clamp(300px,27vw,440px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 24px}.m-pesan{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-height:240px}.m-pesan textarea{flex:1;resize:none}
  .mode-iklan.sendiri #panel>.card{border-radius:0;margin:0}
 }
 /* laptop berlayar pendek: dirapatkan supaya pencarian rute muat tanpa digulir */
 @media(min-width:960px) and (max-height:800px){header{padding:4px 16px}main>div{padding-top:6px}main>div>nav{margin-bottom:4px}nav button{font-size:11.5px}main>div>.saldo{padding:5px 12px 7px}.saldo .lv small{display:none}#view .card{padding:5px 0}#view .card h2{margin-bottom:2px}#cari-rute .actions{margin:2px 0}#kotak-cari .field input{padding-top:8px;padding-bottom:8px}#kotak-cari .x{top:0}#cari-rute .slot .field input,#cari-rute .jamrow input,#cari-rute .jamrow button{padding-top:6px;padding-bottom:6px}.slots{margin-top:0}.slots>button{height:36px}.slot .x{top:0}#cari-rute .actions button{min-height:38px;padding:6px 10px}.jamrow{margin:2px 0}.geser button{min-height:30px}.dates button{padding:4px;line-height:1.3}.lipat>summary{min-height:30px}}
+#aturan>h2{margin-bottom:4px}#aturan>details{border-top:1px solid var(--garis)}#aturan>details>summary{min-height:52px}#aturan>details>summary:hover h3{color:var(--r)}#aturan>details>.kisi{padding:2px 0 16px}
 .wa{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;margin:4px 0;border-radius:6px;background:#0b7a45;color:#fff;font-weight:700;text-decoration:none}
 </style></head><body>
 <div id="muat" role="status"><div><b>Integrasi Intermoda</b><div class="jalur"><i></i><i></i><i></i><i></i><i></i><u></u></div><span>Menyiapkan peta dan jadwal…</span></div></div>
@@ -513,7 +515,6 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
 // ===== HALAMAN ATURAN & PROMO (di tengah, menggantikan peta) =====
 const DIBUAT='27 Desember 2026',DIPERBARUI='__TANGGAL__',REPO='https://github.com/andreassandhi/Intermoda-DKI-Jakarta-2027';
 const luarSitus=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
-let bab='main';
 const BAB={main:['Cara bermain',()=>`<div class="kisi">
 <div><h3>Langkah bermain</h3><ol><li>Cari tempat, lalu pasang sebagai <b>Berangkat dari</b> dan <b>Tujuan</b>. Bisa juga tekan Misi acak.</li><li>Pilih tanggal dan jam berangkat, lalu tekan <b>Cari rute</b>.</li><li>Pilih satu rute dari pilihan yang muncul.</li><li>Tebak total biaya perjalanan itu. Hanya ingin tahu biayanya? Tekan <b>Tampilkan ongkos</b> di hasil pencarian.</li><li>Tap kartu di setiap kendaraan sampai tujuan.</li><li>Buka tempat menarik (🚩) di sepanjang rute untuk mendapat voucher.</li></ol></div>
 <div><h3>Skor</h3><table><tr><th>Tebakan biaya tepat</th><td>+50</td></tr><tr><th>Sampai tujuan</th><td>+50</td></tr><tr><th>Tebakan tepat beruntun</th><td>bonus +10 sampai +50</td></tr><tr><th>Tantangan hari ini</th><td>+50 tiap tantangan, +100 bila ketiganya selesai</td></tr><tr><th>Klaim cashback (bila ada)</th><td>+25</td></tr></table><p>Ketuk baris saldo & poin untuk melihat level, koleksi angkutan, dan lencana. Progres hanya tersimpan di perangkat ini.</p><h3 style="margin-top:12px">Saldo</h3><p>Mulai dari Rp50.000. Bila kurang, terisi otomatis Rp50.000. Ini uang permainan, bukan uang asli.</p></div>
@@ -530,7 +531,7 @@ tarif:['Tarif & integrasi',()=>`<div class="kisi">
 <div><h3>Yang dibayar terpisah</h3><p><b>LRT Jabodebek:</b> Rp5.000 km pertama + Rp700 per km. Maksimal Rp20.000 pada jam sibuk hari kerja (06.00–08.59 dan 16.00–19.59), selain itu maksimal Rp10.000, termasuk akhir pekan dan libur nasional. Jam sibuk dihitung dari jam naik pertama. Rumus dan jarak dari ${luarSitus('https://www.kemenhub.go.id/index.php/post/read/pemerintah-beri-subsidi-tarif-lrt-jabodebek','Kementerian Perhubungan')}.</p><p><b>KRL:</b> Rp3.000 untuk 25 km pertama + Rp1.000 per 10 km berikutnya. Kementerian Perhubungan menyatakan tidak ada kenaikan (Juni 2026). Jarak dihitung dari peta, jadi bisa berbeda Rp1.000 di batas jarak.</p><p><b>KA Bandara</b> (dicek 27 Desember 2026 di ${luarSitus('https://airport-train.kci.id/','situs pemesanan resmi')}): ke/dari bandara Bogor & Depok Baru Rp85.000 (harga promo, bisa berakhir sewaktu-waktu), Manggarai & BNI City Rp85.000, Duri Rp70.000, Rawa Buaya Rp40.000, Batu Ceper Rp35.000. Hanya ditawarkan bila asal atau tujuan adalah bandara.</p></div>
 <div><h3>Tarif sebelumnya</h3><p>TransJakarta Rp3.500 (pindah antar-BRT tanpa keluar halte gratis), Mikrotrans gratis, LRT Jakarta Rp5.000, MRT Rp3.000–14.000.</p><h3>Asumsi hitungan</h3><p class="mute">MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek digenapkan ke Rp10.000; tarif khusus jam pagi dan golongan gratis belum dihitung.</p></div></div>`],
 iklan:['Pasang iklan',()=>`<div class="kisi">
-<div><h3>Cara memasang</h3><ol><li>Buka tab <b>Iklan</b> dan isi formulir Pasang iklan.</li><li>Tandai lokasi toko pada peta kecil.</li><li>Baca dan setujui Syarat dan Ketentuan.</li><li>Kirim. Iklan langsung tayang untuk semua pemain.</li></ol><p>Pemasangan iklan <b>gratis</b>. Iklan tayang hingga <b>30 hari</b> sejak dikirim. Pengelola dapat menurunkan iklan yang melanggar ketentuan.</p><p class="row"><button class="pri" data-ke-iklan>Pasang iklan</button><button data-bab="syarat">Baca Syarat dan Ketentuan</button></p></div>
+<div><h3>Cara memasang</h3><ol><li>Buka tab <b>Iklan</b>, tekan <b>Pasang iklan</b>, lalu isi formulirnya.</li><li>Tandai lokasi toko pada peta kecil.</li><li>Baca dan setujui Syarat dan Ketentuan.</li><li>Kirim. Iklan langsung tayang untuk semua pemain.</li></ol><p>Pemasangan iklan <b>gratis</b>. Iklan tayang hingga <b>30 hari</b> sejak dikirim. Pengelola dapat menurunkan iklan yang melanggar ketentuan.</p><p class="row"><button class="pri" data-ke-iklan>Pasang iklan</button><button data-bab="syarat">Baca Syarat dan Ketentuan</button></p></div>
 <div><h3>Gambar</h3><ul><li>JPG, PNG, atau WebP. Maksimal 15 MB, minimal 400×300 piksel.</li><li>Paling bagus mendatar 4:3. Ukuran lain otomatis disesuaikan menjadi 800×600.</li><li>Pakai foto milik sendiri atau yang Anda punya izinnya.</li></ul></div>
 <div><h3>Isi & tautan</h3><ul><li>Pilih satu kategori: ${KATEGORI.map(esc).join(', ')}.</li><li>Tautan belanja hanya dari Shopee (shopee.co.id, shope.ee, shp.ee).</li><li>Nama toko, alamat, nomor WhatsApp, dan kontak akan terlihat publik.</li><li>Jam buka, daftar produk atau menu beserta harga, dan informasi lain boleh diisi. Semuanya tampil di samping peta saat iklan diketuk.</li><li>Terima voucher pemain selama masih berlaku.</li></ul></div>
 <div><h3>Tidak boleh</h3><ul><li>Judi, konten dewasa, narkoba, dan pinjaman online.</li><li>Penipuan, atau mengaku sebagai pihak lain.</li><li>Data pribadi orang lain.</li></ul><p>Iklan yang melanggar akan diturunkan. Pemain dapat menekan <b>Laporkan</b> di setiap iklan.</p></div></div>`],
@@ -556,14 +557,16 @@ data:['Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana data
 <tr><th>Tarif & promo</th><td>transjakarta.co.id, infografik haijakarta.id, dan pemberitaan Desember 2026. Teks Pergub 31/2026 belum diperiksa</td></tr></table></div></div>
 <div><h3>Yang belum ada</h3><ul><li>Rute 10C dan JAK110B, Royaltrans, rusun, dan bus wisata belum bisa dipilih.</li><li>Jam sibuk bus, macet, libur nasional, dan perpanjangan jam malam Tahun Baru.</li></ul></div>
 <div><h3>Sebelum bepergian</h3><p>Data rute bus per 30 Oktober 2026${selang('2026-10-30',hariWIB())>120?' dan <b>sudah lebih dari 4 bulan</b>':''}. Data bisa berubah atau keliru. Periksa jadwal dan tarif di aplikasi resmi Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI.</p><p>Menemukan yang salah? Tulis di tab <b>Masukan</b>.</p></div></div>`],
-hak:['©️ Hak cipta',()=>`<div class="kisi">
+hak:['Hak cipta',()=>`<div class="kisi">
 <div><h3>Tentang permainan ini</h3><table><tr><th>Nama</th><td>Integrasi Intermoda DKI Jakarta 2027</td></tr><tr><th>Pembuat</th><td>${luarSitus(REPO,'andreassandhi (GitHub)')}</td></tr><tr><th>Dibuat</th><td><b>${DIBUAT}</b></td></tr><tr><th>Terakhir diperbarui</th><td>${DIPERBARUI}</td></tr></table></div>
 <div><h3>Hak cipta permainan</h3><p><b>© 2026 andreassandhi.</b> Rancangan permainan, tulisan, kode, dan gambar kendaraan dibuat untuk permainan ini.</p><p>Gambar kendaraan adalah ilustrasi sendiri, bukan logo atau aset resmi operator.</p></div>
 <div><h3>Hak cipta data</h3><ul><li>Data bus: © PT Transjakarta, lisensi ${luarSitus('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}, telah diolah untuk permainan ini.</li><li>Peta, batas wilayah, dan lintasan kereta: © kontributor OpenStreetMap, lisensi ${luarSitus('https://opendatacommons.org/licenses/odbl/','ODbL')}. Data turunannya mengikuti lisensi yang sama.</li><li>Peta interaktif: Leaflet 1.9.4 (BSD-2-Clause).</li><li>Foto dan isi iklan milik masing-masing pemasang.</li></ul></div>
 <div><h3>Bukan aplikasi resmi</h3><p>Permainan edukasi ini tidak dibuat atau disahkan oleh Pemprov DKI Jakarta, Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI. Nama layanan dan merek milik pemiliknya masing-masing.</p></div></div>`]};
+// semua bagian tertutup; ketuk judulnya untuk membuka, dan hanya satu yang terbuka
 function rules(){const box=$('#panel');
- box.innerHTML=`<div class="card lembar"><h2>Aturan & informasi</h2><div class="bab" role="group" aria-label="Bagian aturan">${Object.entries(BAB).map(([k,v])=>`<button data-bab="${k}" class="${bab===k?'on':''}" aria-pressed="${bab===k}">${v[0]}</button>`).join('')}</div>${BAB[bab][1]()}</div>`;
- box.onclick=e=>{const k=e.target.dataset.bab;if(k){bab=k;rules();$(`[data-bab="${k}"]`).focus({preventScroll:true})}else if('keIklan'in e.target.dataset)bukaPanel('iklan')}}
+ box.innerHTML=`<div class="card lembar" id="aturan"><h2>Aturan & informasi</h2>${Object.entries(BAB).map(([k,v])=>`<details class="lipat" name="aturan" data-bab="${k}"><summary><h3>${v[0]}</h3></summary>${v[1]()}</details>`).join('')}</div>`;
+ box.querySelectorAll('[data-bab]').forEach(d=>d.ontoggle=()=>{if(d.open)d.scrollIntoView({block:'nearest'})});
+ box.onclick=e=>{if('keIklan'in e.target.dataset){bukaPanel('iklan',true);bukaForm()}}}
 // info intermoda + acara, belanja, dan jalan ditutup akhir tahun (src/info.json); iklan toko hanya ada di tab Iklan
 const JENIS={semua:'Semua',acara:'Acara',jalan:'Jalan',angkutan:'Angkutan',belanja:'Sale di mal',wisata:'Wisata'};
 let jenis='semua',berita=null,beritaJam='',beritaMuat=0;
@@ -989,7 +992,7 @@ function halamanIklan(){
  $('#d-urut').onchange=ubah(v=>urutTurun=!!v);$('#d-kat').onchange=ubah(v=>fk=v);$('#d-tra').onchange=ubah(v=>ft=v);
  $('#d-lok').onchange=ubah(v=>{fl=v;fc=''});$('#d-kec').onchange=ubah(v=>fc=v);$('#d-reset').onclick=ubah(()=>{fq=fk=fl=fc=ft='';C.value=''});
  $('#d-prev').onclick=pindah(-1);$('#d-next').onclick=pindah(1);
- $('#d-form').onclick=()=>formIklan.scrollIntoView({behavior:'smooth'});
+ $('#d-form').onclick=()=>bukaForm();
  gambarIklan();
  if(formIklan)$('#panel').replaceChildren(formIklan);else{$('#panel').innerHTML='';buatForm()}   // form dipakai ulang supaya isian tidak hilang saat pindah halaman
  petaForm.invalidateSize();
@@ -1008,18 +1011,22 @@ function setForm(rute,stops,kunci=''){const box=$('#isian');
  if(rute===isianRute)return;isianRute=rute;if(rute)ruteTerakhir=rute;
  if(!rute){box.innerHTML='';return}
  box.innerHTML='<p class="row actions"><button id="ke-iklan">Lihat atau pasang iklan di rute ini</button></p>';
- $('#ke-iklan').onclick=()=>{fq=fk=fl=fc='';ft=kunci;bukaPanel('iklan');gambarIklan();
+ $('#ke-iklan').onclick=()=>{fq=fk=fl=fc='';ft=kunci;bukaPanel('iklan',true);bukaForm(false);gambarIklan();
   titikRute.clearLayers();const h=[...new Set(stops)];
   h.forEach(i=>L.circleMarker([P[i][1],P[i][2]],{radius:6,color:'#0a4b8c',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(name(i)).on('click',e=>{L.DomEvent.stopPropagation(e);pilihTitik([P[i][1],P[i][2]],labelOf.get(i))}).addTo(titikRute));
-  petaForm.fitBounds(L.latLngBounds(h.map(i=>[P[i][1],P[i][2]])),{padding:[20,20],maxZoom:16});formIklan.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+  petaForm.fitBounds(L.latLngBounds(h.map(i=>[P[i][1],P[i][2]])),{padding:[20,20],maxZoom:16});setTimeout(()=>formIklan.scrollIntoView(),60)}}
 // slot kosong diketuk = langsung ke formulir, lokasinya sudah terisi halte itu
-function pasangDi(i){bukaPanel('iklan',true);if(i!==undefined)pilihTitik([P[i][1],P[i][2]],labelOf.get(i));setTimeout(()=>formIklan.scrollIntoView(),60)}
+// formulir pasang iklan tertutup sampai diminta; di laptop etalase memakai seluruh lebar selama formulir tertutup
+function aturForm(buka){if(document.body.classList.contains('form-buka')===buka)return;document.body.classList.toggle('form-buka',buka);if(buka)petaForm.invalidateSize();if(panel==='iklan')isiDaftar()}
+function bukaForm(gulir=true){formIklan.open=true;aturForm(true);if(gulir)setTimeout(()=>formIklan.scrollIntoView(),60)}
+function pasangDi(i){bukaPanel('iklan',true);bukaForm(false);if(i!==undefined)pilihTitik([P[i][1],P[i][2]],labelOf.get(i));setTimeout(()=>formIklan.scrollIntoView(),60)}
 function pilihTitik(pos,halte=''){titik=pos;$('#i-halte').value=halte;info('i-halte');
  pinForm?pinForm.setLatLng(pos):pinForm=L.marker(pos,{icon:L.divIcon({className:'flag',html:'📍',iconSize:[34,34],iconAnchor:[17,34]}),interactive:false});pinForm.addTo(petaForm);
  petaForm.setView(pos,Math.max(petaForm.getZoom(),15));$('#i-pos').textContent=`✅ Titik ditandai, dekat ${P[halteTerdekat(...pos)][0]}`}
 function buatForm(){
- formIklan=document.createElement('div');formIklan.className='card isian';$('#panel').appendChild(formIklan);
- formIklan.innerHTML=`<h2>Pasang iklan</h2><p class="mute">${KONTAK.server?'Pemasangan iklan gratis. Iklan langsung tayang untuk semua pemain hingga 30 hari sejak dikirim. Nama usaha, alamat, dan nomor WhatsApp Anda akan terlihat oleh publik.':'⚠️ Server iklan belum dipasang pemilik game: iklan langsung tayang, tetapi <b>hanya terlihat di perangkat ini</b>.'}</p>
+ formIklan=document.createElement('details');formIklan.className='card isian lipat';formIklan.id='form-iklan';
+ formIklan.addEventListener('toggle',()=>aturForm(formIklan.open));$('#panel').appendChild(formIklan);
+ formIklan.innerHTML=`<summary><h2>Pasang iklan</h2></summary><p class="mute">${KONTAK.server?'Pemasangan iklan gratis. Iklan langsung tayang untuk semua pemain hingga 30 hari sejak dikirim. Nama usaha, alamat, dan nomor WhatsApp Anda akan terlihat oleh publik.':'⚠️ Server iklan belum dipasang pemilik game: iklan langsung tayang, tetapi <b>hanya terlihat di perangkat ini</b>.'}</p>
   ${isi('i-usaha','Nama usaha',60)}${isi('i-promo','Produk / promo',100)}${isi('i-alamat','Alamat toko (tempat tukar voucher)',150)}<label for="i-wa">Nomor WhatsApp (tampil publik, pembeli bisa langsung chat)</label><input id="i-wa" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="mis. 0812 3456 7890">${isi('i-kontak','Kontak lain, mis. Instagram atau telepon (boleh kosong bila WhatsApp diisi)',35)}
   <label for="i-kat">Kategori</label><select id="i-kat"><option value="">Pilih kategori</option>${KATEGORI.map(k=>`<option>${esc(k)}</option>`).join('')}</select>
   <label for="i-hari">Hari & jam buka (boleh kosong)</label><select id="i-hari"><option value="">Tidak diisi</option>${Object.keys(HARI_BUKA).map(h=>`<option>${h}</option>`).join('')}</select>
