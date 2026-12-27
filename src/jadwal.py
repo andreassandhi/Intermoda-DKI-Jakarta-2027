@@ -35,6 +35,7 @@ BDRM={True:[w(TIAP,'06.00','23.00',30)],False:[w(TIAP,'05.00','21.30',30)]}     
 D['lines']=[L for L in D['lines'] if not(L['m']=='bandara' and 'Manggarai' in L['n'])]
 for L in D['lines']:
     a,m=P[L['s'][0]][0],L['m']
+    if L['r'] in('10C','JAK.110B'): continue   # jadwalnya dari tambahan.py
     if m=='mrt': L['j']=MRT
     elif m=='lrt': L['j']=LRT
     elif m=='lrtj': L['j']=JBD('22.55' if L['r']=='CB' else '22.50')

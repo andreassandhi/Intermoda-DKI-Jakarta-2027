@@ -7,7 +7,7 @@ Buka `index.html` di browser. Daftar rute, nomor rute, dan titik henti per daera
 ## Data dan status verifikasi (27 Desember 2026)
 | Data | Sumber | Status |
 |---|---|---|
-| Halte dan jadwal bus | GTFS PT Transjakarta (CC BY 4.0), feed 30 Okt 2026, lewat olahan [fikrizki/tije-live-tracker](https://github.com/fikrizki/tije-live-tracker) | Kode rute dicocokkan ke situs resmi; 10C dan JAK110B belum ada. Urutan halte belum diverifikasi |
+| Halte dan jadwal bus | GTFS PT Transjakarta (CC BY 4.0), feed 30 Okt 2026, lewat olahan [fikrizki/tije-live-tracker](https://github.com/fikrizki/tije-live-tracker) | Kode rute dicocokkan ke situs resmi. Royaltrans, rusun, dan bus wisata dari GTFS resmi feed 20 Nov 2026 (`src/tambahan.py`); jarak antar-bus 10C dan JAK110B serta sebagian titik JAK110B adalah perkiraan. Urutan halte belum diverifikasi |
 | Nomor dan nama rute | [transjakarta.co.id/rute](https://transjakarta.co.id/rute) | Sesuai situs |
 | Stasiun LRT Jakarta | [lrtjakarta.co.id](https://www.lrtjakarta.co.id) | Nama dan urutan sesuai; titik dan lintasan dari OpenStreetMap, waktu perkiraan |
 | Stasiun MRT Jakarta | Disusun manual | **Belum diverifikasi** |
@@ -24,7 +24,7 @@ Titik stasiun KRL, KA Bandara, dan LRT memakai node stasiun OpenStreetMap (`src/
 Stasiun dan lintasan lin Bogor, Cikarang, Rangkasbitung, Tangerang, dan Tanjung Priok dari relasi OpenStreetMap (`src/krl.py`); waktu tempuh perkiraan. KA Bandara Soekarno-Hatta (`src/bandara.py`) hanya ditawarkan untuk perjalanan ke/dari bandara; tarif ketujuh stasiun dicek 27 Desember 2026 di airport-train.kci.id (Bogor dan Depok Baru masih harga promo). Rumus tarif KRL: Kemenhub PM 21/2020 (sudah diganti) dan pernyataan Kemenhub Juni 2026 bahwa tarif tidak naik; tabel per stasiun KAI Commuter belum bisa dibuka.
 
 ## Jam operasi
-Tiap jalur di `data.json` punya kolom `j` (hari, jam mulai, jam selesai, jarak antar-kendaraan), dibuat `src/jadwal.py`. Bus: `frequencies.txt` GTFS lewat tije-live-tracker; satu angka jarak per pola, jadi tidak ada jam sibuk atau macet. Kereta: diketik di `src/jadwal.py` dari pemberitaan; yang bertanda `~` di sana perkiraan sendiri. Waktu tunggu = setengah jarak antar-kendaraan, paling lama 60 menit. Belum ada: pola khusus subuh/malam yang urutan haltenya berbeda, libur nasional, dan perpanjangan jam malam Tahun Baru.
+Tiap jalur di `data.json` punya kolom `j` (hari, jam mulai, jam selesai, jarak antar-kendaraan), dibuat `src/jadwal.py`. Bus: `frequencies.txt` GTFS lewat tije-live-tracker; satu angka jarak per pola. Jam macet, libur nasional, dan perpanjangan jam malam Tahun Baru dihitung di `src/engine.js` (`macet`, `hariLayanan`, `tambahanMalam`): hari kerja 06.00–08.00 dan 17.00–20.00 semua bus 2 kali lebih lama, kereta tetap. Kereta: diketik di `src/jadwal.py` dari pemberitaan; yang bertanda `~` di sana perkiraan sendiri. Waktu tunggu = setengah jarak antar-kendaraan, paling lama 60 menit. Belum ada: pola khusus subuh/malam yang urutan haltenya berbeda, libur nasional, dan perpanjangan jam malam Tahun Baru.
 
 ## Integrasi atau tidak
 Termasuk: Mikrotrans, TransJakarta, Transjabodetabek, MRT, LRT Jakarta. Di luar (bayar terpisah): LRT Jabodebek (asumsi), KRL, dan KA Bandara.
@@ -67,6 +67,8 @@ MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak
 ## Pengembangan
 - Ubah tampilan (`src/page.html`) atau aturan tarif (`src/engine.js`), lalu `python3 src/assemble.py`.
 - Tes tarif dan rute: `node src/test.js`.
+- Tantangan level: daftar `TAHAP` di `src/engine.js`. Satu level terbuka per hari setelah 3 tantangan hari itu selesai dan level sebelumnya berhasil (`bukaLevel` di `src/page.html`). Tes memastikan setiap target bisa dicapai.
+- Keamanan: `assemble.py` memasang Content-Security-Policy dengan sidik tiap skrip. Mengubah `index.html` langsung akan membuat permainan tidak berjalan; selalu ubah `src/` lalu rakit ulang. Alamat server atau gambar baru harus ditambahkan di `assemble.py`.
 - `extract.py`, `build.py`, `region.py`, `official.py`, `shapes.py` mencatat cara data dibuat. Skrip ini butuh unduhan mentah yang tidak disertakan dan path-nya perlu disesuaikan.
 
 ## Kartu, cashback, dan Transbandara

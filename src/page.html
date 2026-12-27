@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="__CSP__"><meta name="referrer" content="strict-origin-when-cross-origin">
 <style>__LEAFLET_CSS__</style>
 <title>Integrasi Intermoda DKI Jakarta 2027</title>
 <meta name="claude:search" content="Game edukasi tarif integrasi angkutan umum Jakarta 2027. Pemain memilih asal dan tujuan, menebak tarif, lalu menempuh rute di peta dengan Mikrotrans, TransJakarta, MRT dan LRT. Bukan aplikasi resmi.">
 <style>
 :root{--r:#0a4b8c;--bahaya:#b3261e;--marka:#ffc72c;--garis:#d3dae0;--bg:#e8ecef;--ink:#13202e;--card:#fff;--mute:#54606b;--papan:Bahnschrift,"DIN Alternate","Roboto Condensed",sans-serif-condensed,system-ui,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--r);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}header small{opacity:.85}
+header{background:var(--r);color:#fff;padding:14px 16px}header h1{margin:0;font-size:20px}.tagline{display:block;color:var(--marka);font-weight:600;font-size:14px}.card.tahap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.card.tahap>div:first-child{flex:1 1 180px}.card.tahap small{display:block;color:var(--mute)}.card.tahap .row{margin:0;flex:none}.daftar-tahap{list-style:none;margin:0;padding:0}.daftar-tahap li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #d3dae0}.daftar-tahap li>div{flex:1;min-width:0}.daftar-tahap small{display:block;color:var(--mute)}.daftar-tahap .kunci{color:var(--mute)}.no-th{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--r);color:#fff;font-weight:700}.kunci .no-th{background:#64717d}.bintang{color:#a16207;letter-spacing:1px}.bintang i{color:#c3ccd4;font-style:normal}.macet{color:#9a3412;background:#fff1e6;border-left:4px solid #ea580c;border-radius:4px;padding:6px 10px;margin:6px 0}header small{opacity:.85}
 main{max-width:680px;margin:0 auto;padding:12px}
 .peta{margin-bottom:10px}
 #leaflet{height:65vh;border-radius:12px;background:#eef0ea;z-index:0}
@@ -95,7 +96,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;b
 .hp-lembar{position:absolute;inset:auto 0 0;display:grid;gap:10px;padding:16px 14px;background:#fff;color:var(--ink);border-radius:16px 16px 0 0}.hp-lembar button:not(.biru){border:1px solid #c9d2dc;border-radius:8px}.hp-lembar.pesan{inset:auto 10px 60px;border-radius:12px;text-align:center}.hp-peta{flex:1;padding:12px;background:#dcefe3;color:var(--ink);border-radius:10px}.hp-nav{display:flex;justify-content:space-between;align-items:center;margin:0 -12px -12px;padding:8px 5px;background:#fff;color:#555;font-size:10.5px}.hp-nav button{padding:4px 9px}
 .hp.loket{background:#e8ecf0;color:var(--ink);border-color:#8a96a3;border-radius:10px}.bct{display:grid;gap:10px;padding:12px;background:var(--ink);color:#fff;border-radius:10px;text-align:center}.bct-layar{display:grid;place-items:center;min-height:62px;padding:6px;background:#cfe8d4;color:#12331d;border-radius:4px;font-weight:700}.bct-tap{padding:20px 6px;border:2px dashed #ffc400;border-radius:8px}
 @media(max-width:560px){.kt-main{grid-template-columns:1fr;gap:10px}.kt-main>div:last-child{order:-1}.kt-main .kt{display:none}.hp{width:230px;height:290px;justify-self:center}}
-#d-progres,#d-info,#d-kartu{width:min(94vw,640px);max-height:88vh;border:0;border-radius:14px;padding:18px;color:var(--ink)}#d-progres::backdrop,#d-info::backdrop,#d-kartu::backdrop{background:#0008}#d-progres h2,#d-info h2,#d-kartu h2{margin:0 0 10px}#d-progres h3{margin:14px 0 6px;font-size:16px}#d-progres .gulir,#d-info .gulir{max-height:66vh;overflow:auto}.angka4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.angka4>div{background:#f2f5f7;border-radius:10px;padding:8px 10px}.angka4 b,.angka4 small{display:block}.angka4 b{font-size:18px}.koleksi{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.koleksi>div{border:1px solid #d3dae0;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}.koleksi .veh{width:72px;margin:0 auto 4px}.koleksi b,.koleksi small{display:block}.koleksi small{color:var(--mute)}.koleksi .ikon{font-size:26px;line-height:34px}.belum .veh,.belum .ikon{filter:grayscale(1);opacity:.4}
+#d-progres,#d-info,#d-kartu,#d-tahap{width:min(94vw,640px);max-height:88vh;border:0;border-radius:14px;padding:18px;color:var(--ink)}#d-progres::backdrop,#d-info::backdrop,#d-kartu::backdrop,#d-tahap::backdrop{background:#0008}#d-progres h2,#d-info h2,#d-kartu h2,#d-tahap h2{margin:0 0 10px}#d-progres h3{margin:14px 0 6px;font-size:16px}#d-progres .gulir,#d-info .gulir,#d-tahap .gulir{max-height:66vh;overflow:auto}.angka4{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.angka4>div{background:#f2f5f7;border-radius:10px;padding:8px 10px}.angka4 b,.angka4 small{display:block}.angka4 b{font-size:18px}.koleksi{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.koleksi>div{border:1px solid #d3dae0;border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}.koleksi .veh{width:72px;margin:0 auto 4px}.koleksi b,.koleksi small{display:block}.koleksi small{color:var(--mute)}.koleksi .ikon{font-size:26px;line-height:34px}.belum .veh,.belum .ikon{filter:grayscale(1);opacity:.4}
 .pesta{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2000}.pesta i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:jatuh 1.9s ease-in forwards}@keyframes jatuh{to{transform:translateY(105vh) rotate(620deg);opacity:.2}}
 /* HP: menu selalu terjangkau jempol di bawah layar */
 @media(max-width:959px){nav{position:fixed;left:0;right:0;bottom:0;z-index:1500;margin:0;gap:0;flex-wrap:nowrap;background:#fff;box-shadow:0 -2px 10px #0003;padding-bottom:env(safe-area-inset-bottom)}nav button{flex:1 1 0;min-width:0;height:60px;border:0;border-radius:0;padding:5px 2px 0;background:none;font-size:11px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:2px}nav button i{font-size:20px;line-height:24px}nav button.on{background:#e6eff8;color:var(--r);box-shadow:inset 0 3px var(--r)}body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#view:has(#hasil:not(:empty)) #cari-rute{bottom:calc(60px + env(safe-area-inset-bottom))}}
@@ -162,7 +163,7 @@ nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:
 </style></head><body>
 <div id="muat" role="status"><div><b>Integrasi Intermoda</b><div class="jalur"><i></i><i></i><i></i><i></i><i></i><u></u></div><span>Menyiapkan peta dan jadwal…</span></div></div>
 <script>addEventListener('load',()=>setTimeout(()=>document.getElementById('muat')?.remove(),1500))</script>
-<header><h1>Integrasi Intermoda DKI Jakarta 2027</h1><small>Game edukasi tarif integrasi 2027 · bukan aplikasi resmi Pemprov DKI</small><div id="tamu" aria-label="Jumlah pengunjung" hidden></div></header>
+<header><h1>Integrasi Intermoda DKI Jakarta 2027</h1><b class="tagline">Dari Warga Jakarta untuk Warga Jakarta</b><small>Game edukasi tarif integrasi 2027 · bukan aplikasi resmi Pemprov DKI</small><div id="tamu" aria-label="Jumlah pengunjung" hidden></div></header>
 <main>
 <div>
 <nav id="nav"></nav>
@@ -181,6 +182,7 @@ nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:
 </main>
 <dialog id="d-info" aria-label="Info dan kurasi"></dialog>
 <dialog id="d-progres" aria-labelledby="pg-judul"></dialog>
+<dialog id="d-tahap" aria-labelledby="th-judul"></dialog>
 <dialog id="d-kartu" aria-labelledby="kt-judul"></dialog>
 <dialog id="jendela" aria-labelledby="j-nama"></dialog>
 <script>__LEAFLET_JS__</script>
@@ -242,7 +244,7 @@ let saldo=50000,skor=0,date=awalTarif(),jam=480,tab='main',trip=null,panel='peta
 // ===== PROGRES: level, hari main, tantangan harian, koleksi. Hanya disimpan di perangkat ini =====
 const SITUS='https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/';
 const LEVEL=[[0,'Penumpang Baru'],[300,'Komuter'],[800,'Pelanggan Setia'],[1600,'Penjelajah Kota'],[3000,'Ahli Transit'],[5000,'Pakar Integrasi'],[8000,'Legenda Intermoda']];
-const PG={skor:0,saldo:50000,jalan:0,beruntun:0,terbaik:0,hari:'',runtun:0,runtunMaks:0,rute:[],daerah:[],rahasia:[],misi:{},kartu:0,cb:0};   // kartu: 1 = aktif untuk cashback; cb = cashback terkumpul (Rp)
+const PG={skor:0,saldo:50000,jalan:0,beruntun:0,terbaik:0,hari:'',runtun:0,runtunMaks:0,rute:[],daerah:[],rahasia:[],misi:{},kartu:0,cb:0,tahap:{},buka:0,bukaTgl:''};   // kartu: 1 = aktif untuk cashback; cb = cashback terkumpul (Rp)
 try{const x=JSON.parse(localStorage.getItem('intermoda-progres'))||{};for(const k in PG)if(typeof x[k]===typeof PG[k]&&Array.isArray(x[k])===Array.isArray(PG[k])&&x[k]!==null)PG[k]=x[k]}catch(e){}
 saldo=PG.saldo;skor=PG.skor;
 function simpanPG(){PG.saldo=saldo;PG.skor=skor;try{localStorage.setItem('intermoda-progres',JSON.stringify(PG))}catch(e){}}
@@ -254,7 +256,7 @@ function hud(){$('#saldo').textContent=rp(saldo);$('#skor').textContent=skor.toL
 const modaNaik=()=>new Set(PG.rute.map(k=>k.split('|')[0]));
 const LENCANA=[['🎫','Perjalanan pertama',()=>[PG.jalan,1]],['🚌','10 perjalanan',()=>[PG.jalan,10]],['🚄','50 perjalanan',()=>[PG.jalan,50]],['🎯','5 tebakan tepat beruntun',()=>[PG.terbaik,5]],['🏹','10 tebakan tepat beruntun',()=>[PG.terbaik,10]],
  ['🔗','Naik semua angkutan integrasi',()=>[[...modaNaik()].filter(m=>!LUAR.includes(m)).length,Object.keys(MODE).length-LUAR.length]],['🌐','Naik semua jenis angkutan',()=>[modaNaik().size,Object.keys(MODE).length]],
- ['🧭','25 rute berbeda',()=>[PG.rute.length,25]],['🗺️','100 rute berbeda',()=>[PG.rute.length,100]],['🏙️','Lewati 5 kota di Jakarta',()=>[PG.daerah.filter(d=>d.startsWith('Jakarta')).length,5]],['🔥','Main 3 hari',()=>[PG.runtunMaks,3]],['☀️','Main 7 hari',()=>[PG.runtunMaks,7]],['🕵️','Temukan 2 jalur rahasia',()=>[PG.rahasia.length,2]]];
+ ['🧭','25 rute berbeda',()=>[PG.rute.length,25]],['🗺️','100 rute berbeda',()=>[PG.rute.length,100]],['🏙️','Lewati 5 kota di Jakarta',()=>[PG.daerah.filter(d=>d.startsWith('Jakarta')).length,5]],['🔥','Main 3 hari',()=>[PG.runtunMaks,3]],['☀️','Main 7 hari',()=>[PG.runtunMaks,7]],['🕵️','Temukan 2 jalur rahasia',()=>[PG.rahasia.length,2]],['🏆','Tamatkan semua tantangan level',()=>[tahapLulus(),TAHAP.length]]];
 const lencanaPunya=()=>LENCANA.filter(x=>{const[a,z]=x[2]();return a>=z});
 // jalur rahasia ke Ampera, dari pengalaman pemain: naik koridor 13 sebelum Velbak. Titik: 7441 Velbak, 2602 Kebayoran, 2930 Lebak Bulus, 7229 Tegal Mampang, 7470 Warung Buncit
 const RAHASIA=[{ke:41,nama:'lewat Lebak Bulus',langkah:a=>[['13','brt',a,7441],['8','brt',2602,2930],['6H','nonbrt',2930,41]],info:'Ampera 1 dilewati 6H dari Lebak Bulus ke arah Senen.'},
@@ -277,8 +279,30 @@ function tantangan(){const tgl=hariWIB();if(harian?.tgl!==tgl){const r=acakTgl(t
   do{a=PLACES[r()*PLACES.length|0];b=PLACES[r()*PLACES.length|0]}while((a===b||!options(a,b,awalTarif(),480).length)&&++n<40);
   harian={tgl,a,b,misi:[['rute',`${P[a][0]} → ${P[b][0]}`,1,t=>+(t.a===a&&t.b===b)],...MISI.map(x=>x[r()*x.length|0])]}}
  if(PG.misi.tgl!==tgl)PG.misi={tgl,n:{},semua:false};return harian}
+// ===== TANTANGAN BERLEVEL (daftarnya di engine.js). PG.tahap[i] = bintang yang sudah didapat: bit 1 target, 2 tebakan tepat, 4 tanpa mengulang =====
+let tahap=null;   // nomor tantangan yang sedang dimainkan
+const BINTANG=[['Target tercapai',1],['Tebakan biaya tepat',2],['Langsung berhasil di percobaan pertama',4]];
+const bintang=i=>[1,2,4].filter(b=>PG.tahap[i]&b).length,tahapLulus=()=>TAHAP.filter((x,i)=>PG.tahap[i]&1).length,tahapBuka=i=>i<PG.buka;
+// satu level terbuka per hari: ketiga tantangan hari ini selesai, dan level yang sudah terbuka sudah berhasil
+function bukaLevel(kabar){const t=hariWIB();if(!PG.misi.semua||PG.bukaTgl===t||PG.buka>=TAHAP.length||tahapLulus()<PG.buka)return;PG.bukaTgl=t;PG.buka++;kabar.unshift(`🔓 Tantangan level ${PG.buka} terbuka: ${TAHAP[PG.buka-1].n}`)}
+const syaratBuka=()=>{const b=harian.misi.filter(m=>(PG.misi.n[m[0]]||0)>=m[2]).length;return PG.misi.semua?'Terbuka besok, setelah 3 tantangan hari itu selesai':`Terbuka setelah 3 tantangan hari ini selesai (${b}/3)`};
+const tahapKini=()=>{const i=TAHAP.findIndex((x,i)=>!(PG.tahap[i]&1));return i<0?TAHAP.length-1:i};
+const gambarBintang=i=>`<span class="bintang" role="img" aria-label="${bintang(i)} dari 3 bintang">${'★'.repeat(bintang(i))}<i>${'★'.repeat(3-bintang(i))}</i></span>`;
+function kartuTahap(){tantangan();const i=tahapKini(),x=TAHAP[i],tamat=tahapLulus()===TAHAP.length,b=TAHAP.reduce((a,x,n)=>a+bintang(n),0);
+ return`<div class="card tahap"><div><b>${tamat?'🏆 Semua level tamat':`${tahapBuka(i)?'🏆':'🔒'} Tantangan level ${i+1}: ${x.n}`}</b><small>${tamat?`${b} dari ${TAHAP.length*3} bintang terkumpul`:tahapBuka(i)?x.t:syaratBuka()}</small></div><div class="row">${tamat||!tahapBuka(i)?'':`<button class="pri" data-tahap="${i}">Main</button>`}<button data-semua-tahap>Semua level</button></div></div>`}
+function bukaTahap(){tantangan();const D=$('#d-tahap');
+ D.innerHTML=`<h2 id="th-judul">Tantangan level</h2><div class="gulir"><p>Satu level baru terbuka setiap hari, setelah 3 tantangan hari itu selesai dan level sebelumnya berhasil. Setiap bintang baru +30 poin: ${BINTANG.map(x=>x[0].toLowerCase()).join(', ')}.</p><ol class="daftar-tahap">${TAHAP.map((x,i)=>tahapBuka(i)?`<li><span class="no-th">${i+1}</span><div><b>${x.n}</b> ${gambarBintang(i)}<small>${x.dari} → ${x.ke}. ${x.t}.</small></div><button ${i===tahapKini()?'class="pri" autofocus':''} data-tahap="${i}">${PG.tahap[i]&1?'Ulangi':'Main'}</button></li>`:`<li class="kunci"><span class="no-th">${i+1}</span><div><b>${x.n}</b><small>${i>PG.buka||tahapLulus()<PG.buka?`Terkunci. Selesaikan level ${i} dulu.`:syaratBuka()+'.'}</small></div><span aria-hidden="true">🔒</span></li>`).join('')}</ol></div><p class="row"><button id="th-tutup" ${tahapBuka(tahapKini())?'':'autofocus'}>Tutup</button></p>`;
+ $('#th-tutup').onclick=()=>D.close();if(!D.open)D.showModal();D.querySelector('[autofocus]')?.scrollIntoView({block:'center'})}
+function mulaiTahap(i){const x=TAHAP[i],a=byLabel.get(x.dari),b=byLabel.get(x.ke);if(!tahapBuka(i)||a===undefined||b===undefined)return;$('#d-tahap').close();if(panel!=='peta')tutupPanel();tab='main';nav();
+ date=x.d;jam=x.j;home(true);pasang('dari',x.dari);pasang('ke',x.ke);tahap={i,a,b,d:x.d};find(a,b);keAtas()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-semua-tahap]'))return bukaTahap();const k=e.target.closest('[data-tahap]');if(k)mulaiTahap(+k.dataset.tahap)});
+function catatTahap(t,kabar){if(!t.tahap)return;const i=t.tahap.i,x=TAHAP[i],lama=PG.tahap[i]||0,ok=x.cek(t.o);t.lulus=ok;
+ let baru=0;if(ok)baru|=1|(lama&8?0:4)|(t.guess===t.o.fare.paid?2:0);
+ const dapat=[1,2,4].filter(b=>baru&b&&!(lama&b)).length;PG.tahap[i]=lama|baru|8;skor+=30*dapat;t.poin+=30*dapat;   // bit 8 = sudah pernah dicoba
+ kabar.unshift(ok?`🏆 Tantangan level ${i+1} berhasil: ${x.t}. ${bintang(i)} dari 3 bintang${dapat?` (+${30*dapat})`:''}`:`Target tantangan level ${i+1} belum tercapai: ${x.t}. Coba pilih rute lain.`);
+ if(ok&&!(lama&1))pesta()}
 function kartuHarian(){const h=tantangan(),n=k=>PG.misi.n[k]||0,beres=h.misi.filter(m=>n(m[0])>=m[2]).length;
- return`<details class="card lipat" id="harian" ${(setelan('tantangan')??(innerWidth<960||innerHeight>=880?'1':'0'))==='0'?'':'open'}><summary><h2>Tantangan hari ini</h2><b>${beres}/3</b></summary>${h.misi.map((m,i)=>{const ok=n(m[0])>=m[2];return`<div class="misi ${ok?'beres':''}"><span>${ok?'✅':i?'<i class="kotak"></i>':'🚩'} ${esc(m[1])}${m[2]>1&&!ok?` <small>${n(m[0])}/${m[2]}</small>`:''}</span>${i||ok?`<small>${ok?'selesai':'+50'}</small>`:'<button class="pri" id="main-harian">Main</button>'}</div>`}).join('')}<p class="mute">${PG.misi.semua?'Semua selesai. Tantangan baru muncul besok.':'Tiap tantangan +50 poin. Selesaikan ketiganya: tambahan +100.'}</p></details>`}
+ return`<details class="card lipat" id="harian" ${(setelan('tantangan')??(innerWidth<960||innerHeight>=880?'1':'0'))==='0'?'':'open'}><summary><h2>Tantangan hari ini</h2><b>${beres}/3</b></summary>${h.misi.map((m,i)=>{const ok=n(m[0])>=m[2];return`<div class="misi ${ok?'beres':''}"><span>${ok?'✅':i?'<i class="kotak"></i>':'🚩'} ${esc(m[1])}${m[2]>1&&!ok?` <small>${n(m[0])}/${m[2]}</small>`:''}</span>${i||ok?`<small>${ok?'selesai':'+50'}</small>`:'<button class="pri" id="main-harian">Main</button>'}</div>`}).join('')}<p class="mute">${PG.misi.semua?'Semua selesai. Besok ada tantangan baru untuk membuka level berikutnya.':'Tiap tantangan +50 poin. Selesaikan ketiganya: tambahan +100 dan level baru terbuka.'}</p></details>`}
 function misiHarian(){const h=tantangan();date=awalTarif();jam=480;home();pasang('dari',labelOf.get(h.a));pasang('ke',labelOf.get(h.b));find(h.a,h.b)}
 function misiAcak(){for(let n=0;n<20;n++){const a=PLACES[Math.random()*PLACES.length|0],b=PLACES[Math.random()*PLACES.length|0];
  if(a!==b&&options(a,b,date,jam).length){if(!$('#dari'))home();pasang('dari',labelOf.get(a));pasang('ke',labelOf.get(b));find(a,b);return}}}
@@ -292,6 +316,7 @@ function catat(t){tantangan();const lama=t.mulaiLv,punya=new Set(lencanaPunya().
  if(!PG.misi.semua&&harian.misi.every(m=>PG.misi.n[m[0]]>=m[2])){PG.misi.semua=true;skor+=100;t.poin+=100;kabar.push('Semua tantangan hari ini selesai (+100)')}
  const rh=jalurRahasia(t);if(rh){if(!PG.rahasia.includes(rh.ke)){PG.rahasia.push(rh.ke);skor+=100;t.poin+=100;kabar.push(`Jalur rahasia ditemukan: ${P[rh.ke][0]} ${rh.nama} (+100)`)}kabar.push(`${rh.info}`)}
  lencanaPunya().filter(x=>!punya.has(x[1])).forEach(x=>kabar.push(`${x[0]} Lencana baru: ${x[1]}`));
+ catatTahap(t,kabar);bukaLevel(kabar);
  if(lv()>lama)kabar.unshift(`Naik ke level ${lv()+1}: ${LEVEL[lv()][1]}`);
  t.kabar=kabar.map(esc);simpanPG();if(t.guess===t.o.fare.paid||lv()>lama)pesta()}
 function pesta(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='pesta';d.setAttribute('aria-hidden','true');
@@ -355,13 +380,15 @@ function bukaPanel(p,diam){const lama=panel;panel=p;if(tab!=='main'){tab='main';
  const ik=p==='iklan',B=document.body.classList;B.toggle('mode-iklan',ik);B.toggle('tanpapeta',!ik);B.add('sendiri');B.remove('lihat-peta');$('#panel').hidden=ik;$('#etalase').hidden=!ik;const S=$('#samping');if(lama!==p)S.onclick=$('#panel').onclick=null;
  if(!ik)({masukan,rules,promo})[p]();else if(lama!==p)halamanIklan();else isiDaftar();
  if(lama!==p){S.scrollTop=0;halus(S,$(ik?'#etalase':'#panel'))}$('#panel').scrollTop=0;if(!diam&&innerWidth<960)(S.offsetHeight?S:$('#panel')).scrollIntoView({behavior:'smooth'})}
-function banner(){return PROMO.includes(date)?'<div class="card promo"><b>Promo aktif: tarif Rp1</b> Transjakarta (termasuk Transjabodetabek), MRT, LRT Jakarta.</div>':date<NEWDATE?'<div class="card promo">Tanggal ini masih <b>tarif lama</b>. Aturan baru mulai 2 Januari 2027.</div>':''}
+function banner(){return bannerHari()+(PROMO.includes(date)?'<div class="card promo"><b>Promo aktif: tarif Rp1</b> Transjakarta (termasuk Transjabodetabek), MRT, LRT Jakarta.</div>':date<NEWDATE?'<div class="card promo">Tanggal ini masih <b>tarif lama</b>. Aturan baru mulai 2 Januari 2027.</div>':'')}
+function bannerHari(){return date==='2026-12-31'?'<div class="card promo"><b>Malam Tahun Baru:</b> MRT, LRT Jakarta, dan 14 rute Transjakarta sampai pukul 02.00. Pilih 1 Januari pukul 00.00–02.00 untuk pulang.</div>':LIBUR.includes(date)?'<div class="card promo"><b>Libur nasional:</b> memakai jadwal hari Minggu dan tidak ada macet.</div>':hariLayanan(date)<5?'<div class="mute">🚦 Hari kerja: macet pukul 06.00–08.00 dan 17.00–20.00. Bus 2 kali lebih lama, kereta tetap lancar.</div>':''}
 // menit sejak 00.00 -> "07.05"; lewat tengah malam diberi tanda
 const pukul=m=>{m=Math.round(m);const n=(m%1440+1440)%1440;return String(n/60|0).padStart(2,'0')+'.'+String(n%60).padStart(2,'0')+(m>=1440?' (besok)':'')};
 const pasti=l=>!l.tiap;   // jam dari jadwal resmi, bukan perkiraan frekuensi
 // kalimat jadwal: jam beroperasi di halte itu, dari kendaraan pertama sampai terakhir
 const seringText=l=>l.akhir===null?'Beroperasi 24 jam.':`Beroperasi pukul ${pukul(l.awal)} sampai ${pukul(l.akhir)}.`;
-const jadwalRow=(legs,mulai,tiba)=>`<ol class="jadwal"><li><b>${pukul(mulai)}</b><span>Berangkat</span></li>${legs.map(l=>`<li><b>${pukul(l.naik)}</b><span>Naik ${chip(l)}<small>${seringText(l)}${mepet(l)}</small></span></li>`).join('')}<li><b>${pukul(tiba)}</b><span>Tiba di tujuan</span></li></ol>`;
+const macetRow=legs=>{const n=legs.reduce((a,l)=>a+(l.macet||0),0);return n>=1?`<p class="macet"><b>🚦 Kena macet: +${Math.round(n)} menit.</b> Pada jam sibuk hari kerja, bus dan Mikrotrans 2 kali lebih lama. Kereta tidak terkena macet.</p>`:''};
+const jadwalRow=(legs,mulai,tiba)=>`<ol class="jadwal"><li><b>${pukul(mulai)}</b><span>Berangkat</span></li>${legs.map(l=>`<li><b>${pukul(l.naik)}</b><span>Naik ${chip(l)}<small>${seringText(l)}${l.macet>=1?` 🚦 Macet +${Math.round(l.macet)} menit.`:''}${mepet(l)}</small></span></li>`).join('')}<li><b>${pukul(tiba)}</b><span>Tiba di tujuan</span></li></ol>`;
 const mepet=l=>!pasti(l)&&l.akhir!==null&&l.akhir-l.naik<45?' <b class="no">⚠️ Sebentar lagi habis, jangan sampai terlewat.</b>':'';
 // tanggal naik satu kendaraan: bisa keesokan harinya bila lewat tengah malam
 const tglNaik=l=>tambahHari(date,Math.floor(l.naik/1440));
@@ -415,8 +442,8 @@ function setupCari(){
  isiHasil();
 }
 const slot=(id,t)=>`<div class="slot"><label for="${id}">${t}</label><div class="field"><input id="${id}" readonly placeholder="belum dipilih"><button class="x" data-kosong="${id}" aria-label="Kosongkan ${t}">✕</button></div><div class="mute" id="i-wil-${id}"></div></div>`;
-function home(){trip=null;document.body.classList.remove('ada-rute');if(mapReady)showNetwork();
- V.innerHTML=`<div id="res"></div>${kartuHarian()}<div class="card" id="kotak-cari"><label for="cari-tempat">Cari tempat: halte, stasiun, jalan, atau kecamatan</label><div class="field"><input id="cari-tempat" autocomplete="off" placeholder="ketik min. 2 huruf"><button class="x" id="hapus-kata" aria-label="Hapus kata kunci">✕</button></div>
+function home(main){trip=tahap=null;if(main!==true&&date<hariWIB())date=awalTarif();document.body.classList.remove('ada-rute');if(mapReady)showNetwork();
+ V.innerHTML=`<div id="res"></div>${kartuTahap()}${kartuHarian()}<div class="card" id="kotak-cari"><label for="cari-tempat">Cari tempat: halte, stasiun, jalan, atau kecamatan</label><div class="field"><input id="cari-tempat" autocomplete="off" placeholder="ketik min. 2 huruf"><button class="x" id="hapus-kata" aria-label="Hapus kata kunci">✕</button></div>
  <div id="hasil"></div></div>
  <div class="card" id="cari-rute"><h2>Mau pergi ke mana?</h2>
  <div class="slots">${slot('dari','Berangkat dari')}<button id="swap" aria-label="Tukar asal dan tujuan" title="Tukar asal dan tujuan">⇅</button>${slot('ke','Tujuan')}</div>
@@ -460,15 +487,15 @@ function ubah(){$('#res').innerHTML='';document.body.classList.remove('ada-rute'
 // ongkos langsung: untuk yang hanya ingin tahu biaya. Rute yang ongkosnya sudah dilihat dimainkan tanpa tebakan
 const terlihat=new Set(),kunciLihat=(a,b)=>[a,b,date].join('|'),ongkosTampil=()=>setelan('ongkos')==='1';
 const ongkos=x=>{const f=x.fare;return`<div class="ongkos"><span>Ongkos</span> <b>${rp(f.paid)}</b><ul>${x.legs.map((l,i)=>`<li>${chip(l)} ${rp(f.charges[i])}</li>`).join('')}</ul>${f.cashback?`<small>Cashback ${rp(f.cashback)} bila kartu aktif, jadi <b>${rp(f.net)}</b></small>`:''}<small>${skemaTarif(date)}, per orang</small></div>`};
-function find(a,b,pindah){const buka=ongkosTampil();if(buka)terlihat.add(kunciLihat(a,b));const o=options(a,b,date,jam),rh=cariRahasia(a,b),ada=RAHASIA.findIndex(x=>x.ke===b),R=$('#res');$('#err').textContent='';document.body.classList.add('ada-rute');   // hasil di paling atas panel
+function find(a,b,pindah){if(tahap&&(tahap.a!==a||tahap.b!==b||tahap.d!==date))tahap=null;const th=tahap,buka=!th&&ongkosTampil();if(buka)terlihat.add(kunciLihat(a,b));const o=options(a,b,date,jam),rh=cariRahasia(a,b),ada=RAHASIA.findIndex(x=>x.ke===b),R=$('#res');$('#err').textContent='';document.body.classList.add('ada-rute');   // hasil di paling atas panel
  if(rh){const k=x=>x.legs.map(l=>l.r+l.stops[0]+'-'+l.stops.at(-1)).join(),s=o.findIndex(x=>k(x)===k(rh));if(s>=0)o.splice(s,1);o.unshift(rh)}
  if(!sudahJalan(o)){const m=jamBuka(a,b),asal=jam;if(m!==null){jam=m;$('#jam').value=m;return find(a,b,asal)}}
  if(!o.length){R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><p>Tidak ditemukan rute naik kendaraan pada tanggal ini. Mungkin cukup jalan kaki, atau coba tanggal lain.</p><p class="row"><button data-ubah>Ubah pencarian</button></p></div>`;
   R.onclick=e=>{if('ubah'in e.target.dataset)ubah()};R.scrollIntoView();return}
- R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${pindah!==undefined?`<b>Pukul ${pukul(pindah)} belum ada angkutan yang beroperasi, jadi dipilihkan jam terdekat.</b> `:''}${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>Sekitar <b>${Math.round(x.min)} menit</b>, ${x.legs.length} kendaraan</p>${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai,x.mulai+x.min)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div></div>`).join('');
+ R.innerHTML=`${th?`<div class="card promo"><b>🏆 Tantangan level ${th.i+1}: ${TAHAP[th.i].n}</b><br>${TAHAP[th.i].c}<br>Target: <b>${TAHAP[th.i].t}</b></div>`:''}<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${pindah!==undefined?`<b>Pukul ${pukul(pindah)} belum ada angkutan yang beroperasi, jadi dipilihkan jam terdekat.</b> `:''}${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button ${th?'hidden':''} data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>Sekitar <b>${Math.round(x.min)} menit</b>, ${x.legs.length} kendaraan</p>${macetRow(x.legs)}${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai,x.mulai+x.min)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${!th&&terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div></div>`).join('');
  showTrip(a,b,o[0].legs);R.scrollIntoView();
  R.onclick=e=>{if('ubah'in e.target.dataset)return ubah();if('ongkos'in e.target.dataset){setelan('ongkos',buka?'0':'1');return find(a,b)}
-  const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:'smooth',block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined){const t={a,b,o:o[i]};if(!terlihat.has(kunciLihat(a,b)))return quiz(t);trip=Object.assign(t,{guess:null,step:0,poin:0,bonus:0,mulaiLv:lv()});ride()}};
+  const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:'smooth',block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined){const t={a,b,o:o[i],tahap:th};if(th||!terlihat.has(kunciLihat(a,b)))return quiz(t);trip=Object.assign(t,{guess:null,step:0,poin:0,bonus:0,mulaiLv:lv()});ride()}};
 }
 function quiz(t){trip=t;delete t.guess;showTrip(t.a,t.b,t.o.legs);const net=t.o.fare.paid;
  let c=new Set([net]);for(const v of[...(PROMO.includes(date)?[2,3,5000,3500]:[3500,5000,10000,2000,7000,8500,13500])]){if(c.size>=4)break;c.add(v)}
@@ -483,12 +510,12 @@ function quiz(t){trip=t;delete t.guess;showTrip(t.a,t.b,t.o.legs);const net=t.o.
 }
 // ===== SUARA KENDARAAN: dibuat di browser (Web Audio), tanpa berkas audio =====
 // bus: d = nada mesin (Hz), makin besar kendaraannya makin rendah; rem = desis rem angin. rel: dengung = nada motor listrik dari-ke (Hz), roda = jeda bunyi sambungan rel (detik)
-const BUNYI={mikro:{d:98,tapis:1100,k:.075},nonbrt:{d:66,tapis:680,k:.095,rem:.04},tjd:{d:54,tapis:560,k:.105,rem:.05},brt:{d:44,tapis:480,k:.125,rem:.07},
+const BUNYI={mikro:{d:98,tapis:1100,k:.075},nonbrt:{d:66,tapis:680,k:.095,rem:.04},tjd:{d:54,tapis:560,k:.105,rem:.05},brt:{d:44,tapis:480,k:.125,rem:.07},royal:{d:58,tapis:600,k:.09,rem:.05},wisata:{d:62,tapis:640,k:.09,rem:.04},
  lrt:{dengung:[260,620],desis:1500,k:.075,roda:.62,ketuk:.12,bel:[784,988]},lrtj:{dengung:[420,1050],desis:2100,k:.06,bel:[659,784,1047]},mrt:{dengung:[150,430],desis:800,k:.13,bel:[523,659]},
  krl:{dengung:[95,210],desis:420,k:.16,roda:.42,ketuk:.45,klakson:[311,370]},bandara:{dengung:[120,330],desis:600,k:.13,roda:.8,ketuk:.2,bel:[1047,784,880,659]}};
 let suara=true,henti=null,acx=null;try{suara=localStorage.getItem('intermoda-suara')!=='0'}catch(e){}
 const EKOR=1.8;   // detik: suara masih memudar setelah kendaraan tiba
-function rakitBunyi(ac,m,T){const b=BUNYI[m],t0=ac.currentTime+.02,tiba=t0+T,akhir=tiba+EKOR,out=ac.createGain(),simpul=[];out.connect(ac.destination);
+function rakitBunyi(ac,m,T,macet){const b=BUNYI[m],t0=ac.currentTime+.02,tiba=t0+T,akhir=tiba+EKOR,out=ac.createGain(),simpul=[];out.connect(ac.destination);
  out.gain.setValueAtTime(0,t0);out.gain.linearRampToValueAtTime(1,t0+.25);out.gain.setValueAtTime(1,Math.max(t0+.3,tiba-.9));out.gain.linearRampToValueAtTime(.5,tiba+.2);out.gain.linearRampToValueAtTime(.16,tiba+1);out.gain.linearRampToValueAtTime(0,akhir);
  const lepas=(n,a=t0,z=akhir)=>{n.start(a);n.stop(z);simpul.push(n);return n},vol=(v,ke=out)=>{const g=ac.createGain();g.gain.value=v;g.connect(ke);return g};
  const osil=(jenis,f,ke)=>{const o=ac.createOscillator();o.type=jenis;o.frequency.value=f;o.connect(ke);return o};
@@ -499,6 +526,7 @@ function rakitBunyi(ac,m,T){const b=BUNYI[m],t0=ac.currentTime+.02,tiba=t0+T,akh
  if(b.d){const q=ac.createBiquadFilter();q.type='lowpass';q.frequency.value=b.tapis;const g=vol(b.k);q.connect(g);
   for(const[jenis,kali]of[['sawtooth',1],['square',.5],['sawtooth',2.01]]){const o=osil(jenis,b.d*kali,q);laju(o.frequency,b.d*kali*.75,b.d*kali*1.35);lepas(o)}
   const l=osil('sine',b.d/5,vol(b.k*.35,g.gain));lepas(l);lepas(desis('lowpass',b.tapis,vol(b.k*.35)));
+  if(macet)for(let u=t0+.5;u<tiba-.5;u+=.9+Math.random()*1.3){const f=330+Math.random()*180;nada(f,u,.28,.035,'square');if(Math.random()<.5)nada(f,u+.33,.22,.03,'square')}   // klakson di kemacetan
   if(b.rem){const r=ac.createGain();r.gain.setValueAtTime(0,tiba-.7);r.gain.linearRampToValueAtTime(b.rem,tiba-.4);r.gain.linearRampToValueAtTime(0,tiba+.8);r.connect(out);lepas(desis('highpass',2500,r),tiba-.7)}
  }else{const[a,z]=b.dengung;for(const[jenis,kali,v]of[['triangle',1,1],['sine',2,.5],['sine',3.02,.25]]){const o=osil(jenis,a*kali,vol(b.k*v));laju(o.frequency,a*kali,z*kali);lepas(o)}
   const g=vol(b.k);laju(g.gain,b.k*.4,b.k*1.6);lepas(desis('bandpass',b.desis,g));
@@ -506,14 +534,14 @@ function rakitBunyi(ac,m,T){const b=BUNYI[m],t0=ac.currentTime+.02,tiba=t0+T,akh
   (b.bel||[]).forEach((f,i)=>nada(f,t0+.05+i*.2,.5,.07));(b.klakson||[]).forEach(f=>nada(f,t0+.05,.7,.05,'square'))}
  return halus=>{const n=ac.currentTime,v=out.gain.value;if(n>=akhir)return;out.gain.cancelScheduledValues(n);out.gain.setValueAtTime(v,n);out.gain.setTargetAtTime(0,n,halus?.35:.05);simpul.forEach(s=>{try{s.stop(n+(halus?EKOR:.3))}catch(e){}})}}
 const hentikan=halus=>{henti?.(halus);henti=null};
-function bunyikan(m,T){hentikan();if(!suara)return;try{acx??=new(window.AudioContext||window.webkitAudioContext)();acx.resume();henti=rakitBunyi(acx,m,T)}catch(e){}}   // tanpa suara pun permainan tetap jalan
+function bunyikan(m,T,macet){hentikan();if(!suara)return;try{acx??=new(window.AudioContext||window.webkitAudioContext)();acx.resume();henti=rakitBunyi(acx,m,T,macet)}catch(e){}}   // tanpa suara pun permainan tetap jalan
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hentikan()});
 function ride(){const t=trip,legs=t.o.legs,f=t.o.fare;
  if(t.step>=legs.length)return receipt();
  const l=legs[t.step],c=f.charges[t.step];
  V.innerHTML=`<div class="card">${batang(`<b>${t.step+1}/${legs.length}</b> ${chip(l)} turun di <b>${name(l.stops.at(-1))}</b>`,`<button class="pri" id="tap">Tap ${rp(c)} & berangkat</button><button id="suara" class="suara" aria-label="Suara kendaraan" aria-pressed="${suara}">${suara?'🔊':'🔇'}</button>`)}<div class="hero">${veh(l.m)}</div><h3>Kendaraan ${t.step+1} dari ${legs.length}: ${chip(l)}</h3><p><b>Nomor rute ${esc(l.r)}</b> · ${esc(DATA.lines[l.line].n)}</p>
  <div>Naik di <b>${name(l.stops[0])}</b>, arah ${esc(l.h)}<br>${panah(sudut([P[l.stops[0]][1],P[l.stops[0]][2]],[P[l.stops[1]][1],P[l.stops[1]][2]]))} Berikutnya <b>${pendekNama(l.stops[1])}</b><br>Turun di <b>${name(l.stops.at(-1))}</b><br><span class="mute">${l.stops.length-1} pemberhentian, ${l.km.toFixed(1).replace('.',',')} km. Di kendaraan sekitar ${Math.round(l.min)} menit${Math.round(l.wait)?`, menunggu sekitar ${Math.round(l.wait)} menit`:''}.</span></div>
- <p>${tglID(tglNaik(l))}<br>Naik pukul <b>${pukul(l.naik)}</b>. ${seringText(l)}<br><span class="mute">Jam ini perkiraan dari jadwal, bukan GPS.</span>${mepet(l)}</p>
+ <p>${tglID(tglNaik(l))}<br>Naik pukul <b>${pukul(l.naik)}</b>. ${seringText(l)}<br><span class="mute">Jam ini perkiraan dari jadwal, bukan GPS.</span>${mepet(l)}</p>${macetRow([l])}
  ${walks(t.a,t.b,legs)}${areaText([l])}<p>Potongan saldo di perjalanan ini: <b>${rp(c)}</b>. <span class="mute">Di dunia nyata, tap lagi saat turun: saldo dipotong saat tap out.</span></p></div>`;
  showTrip(t.a,t.b,legs,t.step);tampakkan();$('#tap').focus({preventScroll:true});
  $('#suara').onclick=e=>{suara=!suara;try{localStorage.setItem('intermoda-suara',suara?'1':'0')}catch(x){}e.currentTarget.textContent=suara?'🔊':'🔇';e.currentTarget.setAttribute('aria-pressed',suara);if(!suara)hentikan()};
@@ -522,10 +550,11 @@ function ride(){const t=trip,legs=t.o.legs,f=t.o.fare;
   // kecepatan mengikuti jarak sebenarnya, melaju pelan di awal dan mengerem di akhir
   const rute=legPath(l),jarak=[0];for(let i=1;i<rute.length;i++)jarak.push(jarak[i-1]+Math.hypot((rute[i][0]-rute[i-1][0])*110500,(rute[i][1]-rute[i-1][1])*110600));
   const bus=L.marker(rute[0],{icon:busIcon(l.m,rute.at(-1)[1]<rute[0][1]),zIndexOffset:1000}).addTo(overlay);
-  const T=matchMedia('(prefers-reduced-motion:reduce)').matches?1200:Math.min(9000,Math.max(5000,4500+l.km*250)),mulai=performance.now();let j=0,lompat=false;
-  bunyikan(l.m,T/1000);tb.onclick=()=>{if(performance.now()-mulai>400)lompat=true};
+  const T=matchMedia('(prefers-reduced-motion:reduce)').matches?1200:Math.min(9000,Math.max(5000,4500+l.km*250))*(l.macet>=1?1.4:1),mulai=performance.now();let j=0,lompat=false;
+  bunyikan(l.m,T/1000,l.macet>=1);tb.onclick=()=>{if(performance.now()-mulai>400)lompat=true};
   const move=now=>{if(trip!==t){hentikan();return}
-   const x=lompat?1:Math.min(1,Math.max(0,(now-mulai)/T)),d=(x<.2?x*x/.4:x>.8?.8-(1-x)**2/.4:x-.1)/.8*jarak.at(-1);
+   const x=lompat?1:Math.min(1,Math.max(0,(now-mulai)/T)),y=l.macet>=1&&x<1?x+Math.sin(x*Math.PI*10)*.028:x,d=(y<.2?y*y/.4:y>.8?.8-(1-y)**2/.4:y-.1)/.8*jarak.at(-1);   // macet: tersendat, tidak pernah mundur
+
    while(j<rute.length-2&&jarak[j+1]<d)j++;const w=Math.min(1,(d-jarak[j])/(jarak[j+1]-jarak[j]||1));
    bus.setLatLng([rute[j][0]+(rute[j+1][0]-rute[j][0])*w,rute[j][1]+(rute[j+1][1]-rute[j][1])*w]);
    if(x<1)requestAnimationFrame(move);else{if(lompat)hentikan(true);tb.disabled=true;t.step++;setTimeout(()=>{if(trip===t)ride()},450)}};requestAnimationFrame(move)};
@@ -538,14 +567,14 @@ function receipt(){const t=trip,f=t.o.fare,legs=t.o.legs;
  <p>${name(t.a)} → ${name(t.b)}, <b>${rp(f.paid)}</b>, ${legs.length} kendaraan, sekitar ${Math.round(t.o.min)} menit.</p>
  <p>${t.guess===null?'<span class="mute">Dijalankan tanpa tebakan karena ongkosnya sudah ditampilkan.</span>':t.guess===f.paid?`<b class="ok">Tebakanmu tepat (+${50+t.bonus})</b>`:`<b class="no">Tebakanmu ${rp(t.guess)}, seharusnya ${rp(f.paid)}</b>`}</p>
  ${t.kabar.length?`<ul class="kabar">${t.kabar.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
- <div class="aksi"><button class="pri" id="again">Main lagi</button><button id="lanjut">Lanjut dari sini</button><button id="beranda">Pilih sendiri</button><button id="bagi">Bagikan</button></div>
+ <div class="aksi">${t.tahap?`${t.lulus&&!tahapBuka(t.tahap.i+1)?'':`<button class="pri" data-tahap="${t.lulus?t.tahap.i+1:t.tahap.i}">${t.lulus?`Main level ${t.tahap.i+2}`:'Ulangi level ini'}</button>`}<button data-semua-tahap>Semua level</button>`:''}<button class="${t.tahap&&!(t.lulus&&!tahapBuka(t.tahap.i+1))?'':'pri'}" id="again">Main lagi</button><button id="lanjut">Lanjut dari sini</button><button id="beranda">Pilih sendiri</button><button id="bagi">Bagikan</button></div>
  <details class="struk"><summary>Rincian perjalanan & biaya</summary><table><tr><th>Dari → ke</th><td>${name(t.a)} → ${name(t.b)}</td></tr>
  <tr><th>Transit di</th><td>${transit.join('<br>')||'Tanpa transit'}</td></tr>
  <tr><th>Jalan kaki</th><td>${walks(t.a,t.b,legs)||'Tidak perlu di awal/akhir'}</td></tr>
  <tr><th>Melewati daerah</th><td>${areas(legs).join(' → ')}</td></tr>
  <tr><th>Jumlah angkutan</th><td>${legs.length} (ganti ${legs.length-1}×)${vehicleRow(legs)}${legs.map(l=>`${esc(l.r)}. ${esc(DATA.lines[l.line].n)}`).join('<br>')}</td></tr>
  <tr><th>Jam</th><td>${tglID(date)}, berangkat ${pukul(t.o.mulai)} → tiba sekitar ${pukul(t.o.mulai+t.o.min)}</td></tr>
- <tr><th>Waktu tempuh</th><td>Sekitar ${Math.round(t.o.min)} menit, sudah termasuk menunggu${t.o.walkMin?' dan jalan kaki '+Math.round(t.o.walkMin)+' menit':''}</td></tr>
+ <tr><th>Waktu tempuh</th><td>Sekitar ${Math.round(t.o.min)} menit, sudah termasuk menunggu${legs.some(l=>l.macet>=1)?`, macet ${Math.round(legs.reduce((a,l)=>a+(l.macet||0),0))} menit`:''}${t.o.walkMin?' dan jalan kaki '+Math.round(t.o.walkMin)+' menit':''}</td></tr>
  <tr><th>Total biaya</th><td><span class="big">${rp(f.paid)}</span> <span class="mute">(${f.charges.map(rp).join(' + ')})</span></td></tr>
  ${f.luar?`<tr><th>✅ Integrasi</th><td>${rp(f.paid-f.luar)}</td></tr><tr><th>❌ Di luar integrasi</th><td>${rp(f.luar)} <span class="mute">(${[...new Set(legs.filter(diLuar).map(l=>transbandara(l)?'Transbandara':MODE[l.m][0]))].join(', ')}, dibayar terpisah)</span></td></tr>`:''}
  ${f.cashback?`<tr><th>Setelah cashback</th><td>${rp(f.net)}</td></tr>`:''}</table>
@@ -561,23 +590,23 @@ const DIBUAT='27 Desember 2026',DIPERBARUI='__TANGGAL__',REPO='https://github.co
 const luarSitus=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const BAB={main:['Cara bermain',()=>`<div class="kisi">
 <div><h3>Langkah bermain</h3><ol><li>Cari tempat, lalu pasang sebagai <b>Berangkat dari</b> dan <b>Tujuan</b>. Bisa juga tekan Misi acak.</li><li>Pilih tanggal dan jam berangkat, lalu tekan <b>Cari rute</b>.</li><li>Pilih satu rute dari pilihan yang muncul.</li><li>Tebak total biaya perjalanan itu. Hanya ingin tahu biayanya? Tekan <b>Tampilkan ongkos</b> di hasil pencarian.</li><li>Tap kartu di setiap kendaraan sampai tujuan.</li><li>Buka lokasi UMKM (🚩) di sepanjang rute untuk mendapat voucher.</li></ol></div>
-<div><h3>Skor</h3><table><tr><th>Tebakan biaya tepat</th><td>+50</td></tr><tr><th>Sampai tujuan</th><td>+50</td></tr><tr><th>Tebakan tepat beruntun</th><td>bonus +10 sampai +50</td></tr><tr><th>Tantangan hari ini</th><td>+50 tiap tantangan, +100 bila ketiganya selesai</td></tr><tr><th>Aktifkan kartu (sekali)</th><td>+50</td></tr><tr><th>Cairkan cashback</th><td>+25</td></tr></table><p>Ketuk baris saldo & poin untuk melihat level, koleksi angkutan, dan lencana. Progres hanya tersimpan di perangkat ini.</p><h3 style="margin-top:12px">Saldo</h3><p>Mulai dari Rp50.000. Bila kurang, terisi otomatis Rp50.000. Ini uang permainan, bukan uang asli.</p></div>
+<div><h3>Skor</h3><table><tr><th>Tebakan biaya tepat</th><td>+50</td></tr><tr><th>Sampai tujuan</th><td>+50</td></tr><tr><th>Tebakan tepat beruntun</th><td>bonus +10 sampai +50</td></tr><tr><th>Tantangan level</th><td>+30 tiap bintang, 3 bintang per level. Satu level terbuka per hari setelah 3 tantangan hari itu selesai</td></tr><tr><th>Tantangan hari ini</th><td>+50 tiap tantangan, +100 bila ketiganya selesai</td></tr><tr><th>Aktifkan kartu (sekali)</th><td>+50</td></tr><tr><th>Cairkan cashback</th><td>+25</td></tr></table><p>Ketuk baris saldo & poin untuk melihat level, koleksi angkutan, dan lencana. Progres hanya tersimpan di perangkat ini.</p><h3 style="margin-top:12px">Saldo</h3><p>Mulai dari Rp50.000. Bila kurang, terisi otomatis Rp50.000. Ini uang permainan, bukan uang asli.</p></div>
 <div><h3>Lokasi UMKM & voucher</h3><ul><li>Ada sampai 3 lokasi UMKM (🚩) di sepanjang rute setelah kamu sampai.</li><li>Lokasi dibuka satu per satu.</li><li>Diskon paling besar 20%: tebakan tepat, dan kartu sudah aktif bila perjalanannya mendapat cashback.</li><li>Voucher berlaku 24–72 jam, tersimpan di perangkat ini saja, dan disahkan oleh toko.</li></ul></div>
-<div><h3>Jam kendaraan</h3><p>Jam berangkat dipilih per 30 menit. Bila belum ada angkutan pada jam itu, permainan memilih jam operasi terdekat. Jam naik dihitung dari jadwal, <b>bukan GPS</b>. Macet dan jam sibuk bus tidak dihitung.</p></div></div>`],
+<div><h3>Jam kendaraan</h3><p>Jam berangkat dipilih per 30 menit. Bila belum ada angkutan pada jam itu, permainan memilih jam operasi terdekat. Jam naik dihitung dari jadwal, <b>bukan GPS</b>. </p><h3 style="margin-top:12px">Jam macet</h3><p>Pada hari kerja pukul <b>06.00–08.00</b> dan <b>17.00–20.00</b>, bus dan Mikrotrans berjalan 2 kali lebih lama. MRT, LRT, dan KRL tidak terkena. Perjalanan yang jadi lebih dari 3 jam dihitung ulang tarifnya. Ini simulasi permainan, bukan data lalu lintas asli.</p><h3 style="margin-top:12px">Libur & malam Tahun Baru</h3><p>Libur nasional memakai jadwal hari Minggu dan bebas macet. Pada malam 31 Desember 2026, MRT, LRT Jakarta, dan 14 rute Transjakarta berjalan sampai pukul 02.00, LRT Jabodebek sampai sekitar 01.00, dan ada KRL tambahan (jamnya perkiraan).</p></div></div>`],
 kartu:['Kartu & cashback',()=>`<div class="kisi">
 <div><h3>Aturan cashback di permainan</h3><ul><li>Cashback muncul bila kamu membayar lebih mahal daripada tarif integrasi, misalnya naik MRT dulu baru pindah ke bus.</li><li>Cashback terkumpul otomatis setiap kali sampai tujuan, walau kartu belum aktif.</li><li>Untuk mencairkannya, kartu harus <b>aktif</b> dan cashback terkumpul minimal <b>Rp10.000</b>.</li><li>Kartu cukup diaktifkan sekali: +50 poin. Setiap pencairan: +25 poin, dan uangnya masuk ke saldo.</li></ul><p class="row"><button class="pri" data-kartu>${PG.kartu?'Lihat cashback':'Aktifkan kartu'}</button></p></div>
 <div><h3>Contoh hitungan</h3><table><tr><th>MRT Lebak Bulus → Bundaran HI, 15 km</th><td>Bayar Rp14.000</td></tr><tr><th>Lanjut TransJakarta, 2 km</th><td>Bayar Rp0</td></tr><tr><th>Tarif integrasi 17 km</th><td>Rp2.500 + 17 × Rp250 = Rp6.750</td></tr><tr><th>Cashback</th><td><b>Rp14.000 − Rp6.750 = Rp7.250</b></td></tr></table><p>Bila urutannya dibalik (TransJakarta dulu Rp5.000, lalu MRT), kamu hanya menambah Rp1.750 dan tidak ada cashback.</p></div>
 <div><h3>Cara mengaktifkan kartu asli</h3><ol>${LANGKAH_KARTU.map(x=>`<li><b>${x[0]}.</b> ${x[1]}</li>`).join('')}</ol></div>
 <div><h3>Yang perlu diketahui</h3><ul><li>Kartu uang elektronik langsung mendapat tarif integrasi mulai 2 Januari 2027 <b>tanpa aktivasi</b>. Pendaftaran di aplikasi JakLingko hanya wajib untuk menerima cashback (${luarSitus('https://news.detik.com/berita/d-8815139/yang-diketahui-soal-tarif-baru-transjakarta-berlaku-tahun-depan','Dirut JakLingko, detikcom')}).</li><li>Pendaftaran cukup sekali per kartu dan boleh dilakukan setelah perjalanan. Cashback asli dicairkan mulai Rp10.000.</li><li>Kartu yang disebut bisa dipakai: Flazz BCA, e-money Mandiri, Brizzi BRI, TapCash BNI, dan JakCard Bank Jakarta.</li><li>Langkah tap di mesin BCT berasal dari petunjuk di aplikasi JakLingko dan pengalaman pengguna per 27 Desember 2026. Tampilannya bisa berubah.</li><li>Lupa tap out? Biaya perjalanan itu dipotong pada perjalanan berikutnya (${luarSitus('https://news.detik.com/berita/d-8814643/jaklingko-ungkap-risiko-lupa-tap-out-di-sistem-tarif-integrasi','detikcom')}).</li></ul></div></div>`],
 tarif:['Tarif & integrasi',()=>`<div class="kisi">
-<div><h3>Mana yang ikut integrasi?</h3><div class="grup in">✅ Termasuk tarif integrasi</div><p>Mikrotrans, TransJakarta BRT & Non-BRT, Transjabodetabek, MRT Jakarta, LRT Jakarta.</p><div class="grup out">❌ Di luar integrasi, bayar terpisah</div><p>LRT Jabodebek, KRL Commuter Line, KA Bandara Soekarno-Hatta, dan Transbandara (bus Blok M – Bandara).</p><p class="mute">Status LRT Jabodebek adalah asumsi: tidak ditemukan sumber yang menyebutnya ikut integrasi DKI.</p></div>
+<div><h3>Mana yang ikut integrasi?</h3><div class="grup in">✅ Termasuk tarif integrasi</div><p>Mikrotrans, TransJakarta BRT & Non-BRT, Transjabodetabek, MRT Jakarta, LRT Jakarta.</p><div class="grup out">❌ Di luar integrasi, bayar terpisah</div><p>LRT Jabodebek, KRL Commuter Line, KA Bandara Soekarno-Hatta, Transbandara (bus Blok M – Bandara), dan Royaltrans. Bus wisata gratis.</p><p class="mute">Status LRT Jabodebek adalah asumsi: tidak ditemukan sumber yang menyebutnya ikut integrasi DKI.</p></div>
 <div><h3>Tarif mulai 2 Januari 2027 (berlaku 3 jam)</h3><table>
 <tr><th>Hanya Mikrotrans</th><td>Rp2.000, bebas ganti armada</td></tr>
 <tr><th>TransJakarta (BRT / Non-BRT)</th><td>Total Rp5.000. Dari Mikrotrans cukup tambah Rp3.000</td></tr>
 <tr><th>Transjabodetabek</th><td>Rp10.000, sudah termasuk pindah ke TransJakarta, MRT, atau LRT Jakarta. Naik dan turun di halte BRT: Rp5.000</td></tr>
 <tr><th>Ganti moda dengan MRT/LRT</th><td>Rp2.500 + Rp250 × km (semua moda), maksimal Rp10.000</td></tr>
 <tr><th>Sudah bayar lebih dulu</th><td>Hanya bayar selisih. Jika terlanjur lebih mahal (mis. MRT dulu), selisihnya menjadi cashback</td></tr><tr><th>Langganan bulanan (pilihan)</th><td>Rp200.000 untuk layanan TransJakarta, Rp400.000 untuk antarmoda. Belum ada di permainan</td></tr></table><p class="mute">Waktu 3 jam dihitung sejak tap pertama.</p></div>
-<div><h3>Yang dibayar terpisah</h3><p><b>LRT Jabodebek:</b> Rp5.000 km pertama + Rp700 per km. Maksimal Rp20.000 pada jam sibuk hari kerja (06.00–08.59 dan 16.00–19.59), selain itu maksimal Rp10.000, termasuk akhir pekan dan libur nasional. Jam sibuk dihitung dari jam naik pertama. Rumus dan jarak dari ${luarSitus('https://www.kemenhub.go.id/index.php/post/read/pemerintah-beri-subsidi-tarif-lrt-jabodebek','Kementerian Perhubungan')}.</p><p><b>KRL:</b> Rp3.000 untuk 25 km pertama + Rp1.000 per 10 km berikutnya. Kementerian Perhubungan menyatakan tidak ada kenaikan (Juni 2026). Jarak dihitung dari peta, jadi bisa berbeda Rp1.000 di batas jarak.</p><p><b>KA Bandara</b> (dicek 27 Desember 2026 di ${luarSitus('https://airport-train.kci.id/','situs pemesanan resmi')}): ke/dari bandara Bogor & Depok Baru Rp85.000 (harga promo, bisa berakhir sewaktu-waktu), Manggarai & BNI City Rp85.000, Duri Rp70.000, Rawa Buaya Rp40.000, Batu Ceper Rp35.000. Hanya ditawarkan bila asal atau tujuan adalah bandara.</p><p><b>Transbandara</b> (bus Blok M – Bandara, nomor SH2): Rp15.000 sejak 1 September 2026 (${luarSitus('https://news.detik.com/berita/d-8605314/fix-tj-blok-m-soetta-dinamai-transbandara-tarif-rp-15-ribu-mulai-1-september','detikcom')}).</p></div>
+<div><h3>Yang dibayar terpisah</h3><p><b>LRT Jabodebek:</b> Rp5.000 km pertama + Rp700 per km. Maksimal Rp20.000 pada jam sibuk hari kerja (06.00–08.59 dan 16.00–19.59), selain itu maksimal Rp10.000, termasuk akhir pekan dan libur nasional. Jam sibuk dihitung dari jam naik pertama. Rumus dan jarak dari ${luarSitus('https://www.kemenhub.go.id/index.php/post/read/pemerintah-beri-subsidi-tarif-lrt-jabodebek','Kementerian Perhubungan')}.</p><p><b>KRL:</b> Rp3.000 untuk 25 km pertama + Rp1.000 per 10 km berikutnya. Kementerian Perhubungan menyatakan tidak ada kenaikan (Juni 2026). Jarak dihitung dari peta, jadi bisa berbeda Rp1.000 di batas jarak.</p><p><b>KA Bandara</b> (dicek 27 Desember 2026 di ${luarSitus('https://airport-train.kci.id/','situs pemesanan resmi')}): ke/dari bandara Bogor & Depok Baru Rp85.000 (harga promo, bisa berakhir sewaktu-waktu), Manggarai & BNI City Rp85.000, Duri Rp70.000, Rawa Buaya Rp40.000, Batu Ceper Rp35.000. Hanya ditawarkan bila asal atau tujuan adalah bandara.</p><p><b>Transbandara</b> (bus Blok M – Bandara, nomor SH2): Rp15.000 sejak 1 September 2026 (${luarSitus('https://news.detik.com/berita/d-8605314/fix-tj-blok-m-soetta-dinamai-transbandara-tarif-rp-15-ribu-mulai-1-september','detikcom')}).</p><p><b>Royaltrans:</b> Rp20.000, khusus S14 Rp35.000 (data Transjakarta November 2026). Tidak ditemukan sumber bahwa tarifnya berubah atau ikut integrasi.</p><p><b>Bus wisata:</b> gratis. <b>Bus rusun</b> dihitung sama dengan TransJakarta Non-BRT.</p></div>
 <div><h3>Tarif sebelumnya</h3><p>TransJakarta Rp3.500 (pindah antar-BRT tanpa keluar halte gratis), Mikrotrans gratis, LRT Jakarta Rp5.000, MRT Rp3.000–14.000.</p><h3>Asumsi hitungan</h3><p class="mute">MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek digenapkan ke Rp10.000; bus SH1 Kalideres – Bandara dihitung sebagai Transjabodetabek; Transbandara tetap Rp15.000 pada hari promo Rp1; tarif khusus jam pagi dan golongan gratis belum dihitung.</p></div></div>`],
 iklan:['Pasang iklan',()=>`<div class="kisi">
 <div><h3>Cara memasang</h3><ol><li>Buka tab <b>Iklan</b>, tekan <b>Pasang iklan</b>, lalu isi formulirnya.</li><li>Tandai lokasi toko pada peta kecil.</li><li>Baca dan setujui Syarat dan Ketentuan.</li><li>Kirim. Iklan langsung tayang untuk semua pemain.</li></ol><p>Pemasangan iklan <b>gratis</b>. Iklan tayang hingga <b>30 hari</b> sejak dikirim. Pengelola dapat menurunkan iklan yang melanggar ketentuan.</p><p class="row"><button class="pri" data-ke-iklan>Pasang iklan</button><button data-ke-bab="syarat">Baca Syarat dan Ketentuan</button></p></div>
@@ -604,7 +633,7 @@ data:['Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana data
 <tr><th>Jam KRL & KA Bandara</th><td>Pemberitaan jadwal kereta (Gapeka) 1 Desember 2026. Sebagian jam terakhir dan jarak antar-kereta perkiraan</td></tr>
 <tr><th>Peta & batas wilayah</th><td>${luarSitus('https://www.openstreetmap.org/copyright','© kontributor OpenStreetMap')} (ODbL)</td></tr>
 <tr><th>Tarif & promo</th><td>transjakarta.co.id, infografik haijakarta.id, paparan "Rincian Tarif Integrasi" Pemprov DKI, dan pemberitaan Desember 2026. Teks Pergub 31/2026 belum diperiksa</td></tr></table></div></div>
-<div><h3>Yang belum ada</h3><ul><li>Rute 10C dan JAK110B, Royaltrans, rusun, dan bus wisata belum bisa dipilih.</li><li>Jam sibuk bus, macet, libur nasional, dan perpanjangan jam malam Tahun Baru.</li></ul></div>
+<div><h3>Yang belum ada</h3><ul><li>Kemacetan sebenarnya per jalan. Jam macet di permainan adalah simulasi.</li><li>Pengalihan rute saat jalan ditutup.</li><li>Cuti bersama dan jadwal khusus Ramadan.</li></ul><h3 style="margin-top:12px">Masih perkiraan</h3><ul><li>10C hanya berjalan 18 Desember 2026 – 6 Januari 2027 mengikuti kedatangan kapal; jaraknya antar-bus dianggap 30 menit.</li><li>JAK110B: letak sebagian titik dari busway.id, tiga titik arah pulang dilewati, waktu dan jarak antar-kendaraan perkiraan.</li></ul></div>
 <div><h3>Sebelum bepergian</h3><p>Data rute bus per 30 Oktober 2026${selang('2026-10-30',hariWIB())>120?' dan <b>sudah lebih dari 4 bulan</b>':''}. Data bisa berubah atau keliru. Periksa jadwal dan tarif di aplikasi resmi Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI.</p><p>Menemukan yang salah? Tulis di tab <b>Masukan</b>.</p></div></div>`],
 hak:['Hak cipta',()=>`<div class="kisi">
 <div><h3>Tentang permainan ini</h3><table><tr><th>Nama</th><td>Integrasi Intermoda DKI Jakarta 2027</td></tr><tr><th>Pembuat</th><td>${luarSitus(REPO,'andreassandhi (GitHub)')}</td></tr><tr><th>Dibuat</th><td><b>${DIBUAT}</b></td></tr><tr><th>Terakhir diperbarui</th><td>${DIPERBARUI}</td></tr></table></div>
@@ -780,9 +809,9 @@ function showAds(t){
  draw();
 }
 let mapReady=false,halte='',sorot='';   // sorot = rute yang sedang ditampilkan di peta, 'moda|nomor'
-const on={bandara:false,krl:false,lrtj:false,brt:false,mrt:false,lrt:false,nonbrt:false,mikro:false,tjd:false};
-const URUT=['brt','nonbrt','tjd','mikro','mrt','lrt','lrtj','krl','bandara'];
-const ORDER=['mikro','nonbrt','tjd','brt','krl','bandara','lrtj','lrt','mrt'];
+const on={bandara:false,krl:false,lrtj:false,brt:false,mrt:false,lrt:false,nonbrt:false,mikro:false,tjd:false,royal:false,wisata:false};
+const URUT=['brt','nonbrt','tjd','mikro','royal','wisata','mrt','lrt','lrtj','krl','bandara'];
+const ORDER=['wisata','royal','mikro','nonbrt','tjd','brt','krl','bandara','lrtj','lrt','mrt'];
 // potongan garis untuk satu perjalanan (dari halte naik sampai halte turun)
 const legPath=leg=>{const l=DATA.lines[leg.line];return l.g?l.g.slice(l.gi[leg.a],l.gi[leg.b]+1):leg.stops.map(i=>[P[i][1],P[i][2]])};
 const fit=pts=>{if(pts.length)map.fitBounds(L.latLngBounds(pts),{paddingTopLeft:[30,innerWidth<960?30:120],paddingBottomRight:[30,30],maxZoom:16})};
@@ -818,7 +847,7 @@ function stopMarker(i,m,r,warna){
 function showNetwork(){
  document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();sorot=halte=dariHalte='';setForm(null);tandai();
  ORDER.filter(m=>on[m]).forEach(m=>DATA.lines.forEach((l,n)=>{if(l.m!==m)return;
-  stroke(m,linePath(l),m==='mrt'||m==='lrt'||LUAR.includes(m)?6:m==='brt'?3.5:2,m==='mikro'?.7:.85,warnaLin(l)).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
+  stroke(m,linePath(l),m==='mrt'||m==='lrt'||REL.includes(m)?6:m==='brt'?3.5:2,m==='mikro'?.7:.85,warnaLin(l)).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
  const stn=new Map();DATA.lines.forEach(l=>{if(on[l.m]&&LIN[kunciLin(l)])l.s.forEach(i=>stn.set(i,warnaLin(l)))});stn.forEach((w,i)=>titikStn(i,w));if(stn.size)rapikanLabel();
  $('#ket').textContent=Object.values(on).some(Boolean)?'Ketuk garis untuk menyorot satu rute. Cubit atau pakai tombol +/− untuk zoom.':'';
 }
@@ -1190,7 +1219,7 @@ function buatForm(){
   if(!depanIsi)return gagal('Tambahkan foto depan toko dulu.');
   if(!pos)return gagal('Tentukan titik toko: ketuk peta, atau pilih halte dari saran.');
   if(!$('#i-setuju').checked)return gagal('Mohon baca dan setujui Syarat dan Ketentuan terlebih dahulu.');
-  const acak=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+  const acak=kunciBaru;
   const iklan={id:acak(),nama:v('i-usaha'),promo:v('i-promo'),alamat:v('i-alamat'),kontak:[wa&&'WhatsApp +'+wa,v('i-kontak')].filter(Boolean).join(', '),jam:+v('i-jam'),lat:pos[0],lon:pos[1],ikon:v('i-ikon'),kategori:v('i-kat'),shopee,buka:v('i-hari')&&`${v('i-hari')} ${v('i-buka').replace(':','.')}–${v('i-tutup').replace(':','.')}`,menu:v('i-menu'),info:v('i-info'),gambar:gambarIsi,depan:depanIsi,asal:asalTitik},token=acak();
   if(!rapikan(iklan))return gagal('Titik di luar wilayah Jabodetabek.');
   btn.disabled=true;

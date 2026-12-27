@@ -31,7 +31,7 @@ function teks(v,n){v=String(v==null?'':v).trim().slice(0,n);return v?"'"+v:v}
 
 // Jalankan SEKALI dari editor Apps Script: buat semua lembar + email ringkasan harian + pencarian berita tiap 6 jam
 // ===== EMAIL KURASI: dikirim saat ada kiriman baru, berisi tautan untuk membiarkan tayang atau menurunkan =====
-var MAKS_EMAIL = 30, LAPOR_TURUN = 3;   // email langsung per hari; sisanya masuk ringkasan pagi
+var MAKS_EMAIL = 30, LAPOR_TURUN = 3, MAKS_LAPOR = 20;   // email langsung per hari; sisanya masuk ringkasan pagi
 function rahasia(){var p=PropertiesService.getScriptProperties(),r=p.getProperty('rahasia');if(!r){r=Utilities.getUuid()+Utilities.getUuid();p.setProperty('rahasia',r)}return r}
 function tandaKurasi(jenis,id){return Utilities.computeHmacSha256Signature(jenis+'|'+id,rahasia()).map(function(x){return ('0'+(x&255).toString(16)).slice(-2)}).join('').slice(0,32)}
 function linkKurasi(jenis,id){return GAME+'#kurasi='+jenis+'.'+id+'.'+tandaKurasi(jenis,id)}
@@ -292,7 +292,11 @@ function doPost(e){
     if(d.jenis==='info')return json(kirimInfo(d));
     if(d.jenis==='kelola')return json(kelola(d));
     if(d.jenis==='kurasi')return json(kurasi(d));
-    if(d.jenis==='lapor'){sheet('lapor').appendRow([now,teks(d.id,40),teks(d.nama,80)]);
+    if(d.jenis==='lapor'){   // hanya kiriman yang ada; laporan berlebihan tidak disimpan supaya sheet tidak bisa dibanjiri
+      var lapor=baris('lapor'),kode=String(d.id||'');
+      if(!kode||!baris('iklan').concat(baris('masukan')).some(function(x){return String(x.id)===kode}))return json({ok:true});
+      if(lapor.filter(function(x){return String(x.id)===kode}).length>=MAKS_LAPOR||lapor.filter(function(x){return now-new Date(x.waktu)<36e5}).length>=MAKS_PER_JAM*2)return json({ok:true});
+      sheet('lapor').appendRow([now,teks(d.id,40),teks(d.nama,80)]);
       // pengelola tidak selalu berjaga: iklan yang belum diperiksa diturunkan sementara setelah beberapa laporan; yang sudah "Layak tayang" tidak
       var kena=baris('iklan'),k=kena.map(function(x){return String(x.id)}).indexOf(String(d.id)),jml=baris('lapor').filter(function(x){return String(x.id)===String(d.id)}).length;
       if(k>=0&&kena[k].status===OTOMATIS){var turun=jml>=LAPOR_TURUN;if(turun)sheet('iklan').getRange(k+2,KOL_STATUS).setValue(MENUNGGU);

@@ -54,6 +54,20 @@ for(const x of[satu,dua]){const o=E.rangkai(x,'2027-01-04',480);assert.equal(o.l
 assert.equal(E.rangkai([['6H','nonbrt',2930,42]],'2027-01-04',480),null);assert(E.rangkai([['6H','nonbrt',7470,41]],'2027-01-04',480).legs[0].stops.includes(2930)); // Ampera 1 baru dilewati setelah berputar di Lebak Bulus
 {const D=E.data(),brt=new Set(D.lines.filter(l=>l.m==='brt').flatMap(l=>l.s)),L=D.lines.find(l=>l.r==='S61'&&l.s.filter(p=>brt.has(p)).length>2),h=L.s.filter(p=>brt.has(p)),luar=L.s.find(p=>!brt.has(p)),t=(a,b,d='2027-01-02')=>E.fare([{m:'tjd',r:'S61',km:9,stops:[a,b]}],d).net;
 assert.equal(t(h[0],h[2]),5000);assert.equal(t(luar,h[0]),10000);assert.equal(t(h[0],h[2],'2026-12-27'),3500)} // Transjabodetabek antarhalte BRT = tarif BRT
+// macet: hanya hari kerja, hanya angkutan jalan raya, 2 kali lebih lama
+assert.deepEqual([359,360,479,480,1019,1020,1199,1200].map(m=>E.macet('2027-01-04',m)),[false,true,true,false,false,true,true,false]);
+assert(!E.macet('2027-01-02',420));assert(!E.macet('2027-01-01',420));assert(E.macet('2027-01-03',1440+420));   // Sabtu, libur nasional, lewat tengah malam ke Senin
+{const L=m=>({m,t:[0,1200]}),k=E.konteks('2027-01-04'),z=(m,p)=>Math.round(E.lamaRuas(L(m),0,p,k)*10)/10;
+assert.deepEqual([z('brt',600),z('brt',400),z('mikro',1100),z('mrt',400),z('krl',400),z('brt',470),z('brt',350)],[20,40,40,20,20,25,30])}   // keluar/masuk jam macet di tengah ruas
+{const D=E.data(),l=(r,m)=>D.lines.find(x=>x.r===r&&x.m===m),n=(x,s,m,d)=>E.berikut(x,s,m,E.konteks(d))?.naik;
+assert(n(l('6A','brt')||l('1A','nonbrt'),0,600,'2027-01-01'));assert.equal(n(l('1K','royal'),0,400,'2027-01-01'),undefined);assert(n(l('1K','royal'),0,400,'2027-01-04'));      // libur: Royaltrans tidak jalan
+assert(n(l('1A','nonbrt'),0,60,'2027-01-01'));assert.equal(n(l('1A','nonbrt'),0,60,'2027-01-02'),undefined);assert(n(l('M','mrt'),0,60,'2027-01-01'));assert.equal(n(l('M','mrt'),0,150,'2027-01-01'),undefined);   // malam Tahun Baru sampai 02.00
+assert(n(l('10C','nonbrt'),0,600,'2027-01-06'));assert.equal(n(l('10C','nonbrt'),0,600,'2027-01-07'),undefined);
+assert.equal(new Set(D.lines.filter(x=>['royal','wisata'].includes(x.m)).map(x=>x.r)).size,13);assert(l('JAK.110B','mikro')&&l('11B','nonbrt'))}
+assert.deepEqual(f([['brt',5],['wisata',3],['brt',5]]).charges,[5000,0,0]);assert.equal(E.fare([{m:'royal',r:'S14',km:9},{m:'royal',r:'1K',km:9}],'2026-12-31').net,55000);
+// tantangan berlevel: tempatnya ada, targetnya bisa dicapai, dan mulai level 2 ada pilihan yang gagal
+{const D=E.data(),ada=new Set(D.lines.flatMap(l=>l.s)),cari=n=>D.places.findIndex((p,i)=>p[0]===n&&ada.has(i));
+E.TAHAP.slice(0,-1).forEach((x,i)=>{const a=cari(x.dari),b=cari(x.ke);assert(a>=0&&b>=0,x.n);const o=E.options(a,b,x.d,x.j),y=o.map(x.cek);assert(y.includes(true),x.n);assert(!i||y.includes(false),x.n+' tanpa pilihan')})}
 console.log('tarif OK');
 // info akhir tahun: isian lengkap, tautan https, dan halte benar-benar dilayani
 {const I=require('./info.json').butir,D=require('./data.json'),ada=new Set(D.lines.flatMap(l=>l.s).map(i=>D.places[i][0]));

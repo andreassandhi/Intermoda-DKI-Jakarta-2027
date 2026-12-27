@@ -52,7 +52,7 @@ assert(post({jenis:'masukan',pesan:'halo',nama:'Budi'}).masuk);assert(post({jeni
  const k=surat.at(-1).i.match(/#kurasi=(\w+)\.(\w+)\.(\w+)/).slice(1);assert.equal(k[0],'masukan');assert(!post({jenis:'kurasi',apa:k[0],id:k[1],kunci:'0'.repeat(32),putusan:'tolak'}).ok);
  assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'layak'}).status,'Layak tayang');assert.equal(msk().length,1);assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'tolak'}).status,'Sembunyi');assert.deepEqual(msk(),[]);assert(post({jenis:'masukan',kunci:K('a'),pesan:'slot gacor'}).pesan.includes('terlarang'))}
 assert(!post({jenis:'masukan'}).ok);
-assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);
+assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);assert.equal((S.lapor||[]).slice(1).filter(r=>String(r[1]).replace(/^'/,'')==='a').length,0);   // laporan untuk kiriman yang tidak ada tidak disimpan
 // tautan afiliasi pengelola
 {const ref=()=>JSON.parse(c.doGet()).ref,g='https://down-id.img.susercontent.com/file/id-1_a';assert.deepEqual(ref(),[]);
  S.referal.push(['https://s.shopee.co.id/a','Tas',118300,'Toko A','Fashion','Bandung',g,''],['https://jahat.com/a','X','','','','','',''],['https://s.shopee.co.id/b','Topi','Rp5.000','','','','https://jahat.com/file/x','Tayang'],['https://s.shopee.co.id/c','Baju','','','','','','Sembunyi']);

@@ -1,6 +1,8 @@
 // ===== MESIN TARIF & RUTE =====
-const MODE={mikro:['Mikrotrans','#38bdf8','#04263a'],nonbrt:['TJ Non-BRT','#f59e0b','#2b1a00'],brt:['TransJakarta BRT','#0b2e6f'],tjd:['Transjabodetabek','#7c3aed'],mrt:['MRT Jakarta','#15803d'],lrt:['LRT Jakarta','#dc2626'],lrtj:['LRT Jabodebek','#db2777'],krl:['KRL Commuter Line','#92400e'],bandara:['KA Bandara Soetta','#0d9488']};
-const LUAR=['lrtj','krl','bandara']; // di luar tarif integrasi, dibayar terpisah
+const MODE={mikro:['Mikrotrans','#38bdf8','#04263a'],nonbrt:['TJ Non-BRT','#f59e0b','#2b1a00'],brt:['TransJakarta BRT','#0b2e6f'],tjd:['Transjabodetabek','#7c3aed'],mrt:['MRT Jakarta','#15803d'],lrt:['LRT Jakarta','#dc2626'],lrtj:['LRT Jabodebek','#db2777'],krl:['KRL Commuter Line','#92400e'],bandara:['KA Bandara Soetta','#0d9488'],royal:['Royaltrans','#86198f'],wisata:['Bus Wisata','#be185d']};
+const REL=['lrtj','krl','bandara'],LUAR=[...REL,'royal','wisata']; // di luar tarif integrasi, dibayar terpisah
+// Royaltrans (GTFS Transjakarta, November 2026): Rp20.000, S14 Rp35.000. Tidak ditemukan sumber bahwa ia ikut integrasi atau promo Rp1. Bus wisata gratis
+const royalFare=l=>l.r==='S14'?35000:20000;
 // Transbandara (nomor SH2, Blok M - Bandara) tidak ikut tarif integrasi (paparan Pemprov DKI Desember 2026); Rp15.000 sejak 1 September 2026 (Kepgub 685/2026).
 // Belum ada sumber apakah ikut promo Rp1, jadi tetap Rp15.000
 const TRANSBANDARA=15000,transbandara=l=>l.m==='tjd'&&l.r==='SH2',diLuar=l=>LUAR.includes(l.m)||transbandara(l);
@@ -36,6 +38,8 @@ function fare(legs,date,tglLuar=date){
   const lain=core(legs.filter(l=>!diLuar(l)),date);let j=0,extra=0,prev='',km=0,bayar=0,awal=0;
   const charges=legs.map(l=>{if(!diLuar(l)){prev='';return lain.charges[j++]}
     if(transbandara(l)){prev='';extra+=TRANSBANDARA;return TRANSBANDARA}
+    if(l.m==='wisata'){prev='';return 0}
+    if(l.m==='royal'){prev='';const c=royalFare(l);extra+=c;return c}
     // pindah lin pada operator yang sama tanpa keluar stasiun = satu perjalanan
     if(l.m==='bandara'){prev='';const c=bandaraFare(l);extra+=c;return c}
     if(prev!==l.m){km=0;bayar=0;awal=l}prev=l.m;km+=l.km;   // jam sibuk dihitung dari jam naik pertama
@@ -96,27 +100,50 @@ class Heap{constructor(){this.a=[]}push(x){const a=this.a;let i=a.push(x)-1;whil
 // ===== JADWAL =====  l.j = [[hari (bit Senin=1..Minggu=64), mulai, selesai, jarak]] dalam detik dari halte pertama; jarak 0 = satu keberangkatan pasti
 const hariKe=tgl=>(new Date(tgl+'T00:00:00Z').getUTCDay()+6)%7;
 const TUNGGU_MAKS=60; // menit; lebih lama dari ini dianggap tidak ada angkutan
+// ===== HARI LIBUR, MACET, MALAM TAHUN BARU =====
+const geserTgl=(tgl,n)=>{const t=new Date(tgl+'T00:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+const hariLayanan=tgl=>LIBUR.includes(tgl)?6:hariKe(tgl);   // libur nasional memakai jadwal hari Minggu
+// keterangan tanggal perjalanan untuk pencarian: hari layanan kemarin, hari ini, besok
+const konteks=tgl=>{const t=[-1,0,1].map(n=>geserTgl(tgl,n));return{tgl:t,hari:t.map(hariLayanan)}};
+// simulasi macet: bus dan Mikrotrans 2 kali lebih lama pada hari kerja pukul 06.00-08.00 dan 17.00-20.00; kereta tidak terpengaruh
+const JAM_MACET=[[360,480],[1020,1200]],MACET=2,dijalan=m=>!rail(m)&&!REL.includes(m);
+const macet=(tgl,menit)=>{const m=(Math.floor(menit)%1440+1440)%1440;return JAM_MACET.some(([a,b])=>m>=a&&m<b)&&hariLayanan(geserTgl(tgl,Math.floor(menit/1440)))<5};
+// lama satu ruas (menit) bila dilewati mulai menit `pada`; yang keluar dari jam macet di tengah ruas kembali normal
+function lamaRuas(l,s,pada,k){const n=(l.t[s+1]-l.t[s])/60;if(!k.tgl||!dijalan(l.m))return n;
+  let sisa=n,t=pada;for(let i=0;i<4&&sisa>0;i++){const x=macet(k.tgl[1],t),h=((t%1440)+1440)%1440,batas=[...JAM_MACET.flat(),1440].find(b=>b>h)-h,f=x?MACET:1,bisa=batas/f;if(sisa<=bisa){t+=sisa*f;sisa=0}else{t+=batas;sisa-=bisa}}
+  return t-pada+sisa}
+// malam Tahun Baru: keberangkatan tambahan setelah jadwal biasa, dari pengumuman operator (src/info.json). [jam terakhir, jarak detik]; KRL dan jarak antar-kendaraan perkiraan
+const SAMPAI2=['1A','1W','2A','3F','3H','4B','4K','5C','6M','7B','7D','9C','9D','9H'],SEMALAM=['JAK.36','JAK.47','JAK.52','JAK.75'];
+function tambahanMalam(l,tgl){
+  if(l.m==='lrt'&&['2026-12-29','2026-12-31','2027-01-01'].includes(tgl))return[26,600];
+  if(tgl!=='2026-12-31')return null;
+  return l.m==='mrt'?[26,600]:l.m==='lrtj'?[25,960]:l.m==='krl'?[26,3600]:SEMALAM.includes(l.r)?[29,1200]:(l.m==='brt'||l.m==='nonbrt')&&SAMPAI2.includes(l.r)?[26,1200]:null}
+// jadwal satu jalur pada hari layanan `n` (-1 kemarin, 0 hari ini, 1 besok). k = konteks(tanggal), atau nomor hari 0=Senin
+function jadwalHari(l,n,k){
+  const hari=k.hari?k.hari[n+1]:(k+n+7)%7,tgl=k.tgl?.[n+1];
+  if(l.tgl&&tgl&&(tgl<l.tgl[0]||tgl>l.tgl[1]))return[];
+  const j=l.j.filter(x=>x[0]>>hari&1),x=tgl&&j.length?tambahanMalam(l,tgl):null;if(!x)return j;
+  const z=Math.max(...j.map(y=>y[2]));return z>=86000||x[0]*3600<=z?j:[...j,[127,z,x[0]*3600,x[1]]]}
 // kendaraan berikutnya di halte ke-s untuk penumpang yang tiba pada menit `now` (sejak 00.00 tanggal perjalanan)
 // -> {naik, wait, tiap, akhir} dalam menit, atau null. Tunggu rata-rata = setengah jarak antar-kendaraan.
-function berikut(l,s,now,dow){let best=null;
-  for(const hari of[-1,0,1])for(const[mask,a,b,h]of l.j){
-    if(!(mask>>((dow+hari+7)%7)&1))continue;
+function berikut(l,s,now,k){let best=null;
+  for(const hari of[-1,0,1])for(const[,a,b,h]of jadwalHari(l,hari,k)){
     const geser=hari*1440+l.t[s]/60,awal=a/60+geser,akhir=b/60+geser;
     if(now>akhir)continue;
     const naik=now<=awal?awal:Math.min(now+h/120,akhir);
     if(naik-now<=TUNGGU_MAKS&&(!best||naik<best.naik))best={naik,wait:naik-now,tiap:h/60,akhir,hari};}
   return best}
 // kendaraan terakhir di halte ke-s pada hari layanan `hari` (dari berikut()); null = jalan 24 jam
-function terakhir(l,s,hari,dow){let z=0;
-  for(const[mask,a,b]of l.j)if(mask>>((dow+hari+7)%7)&1){if(b-a>86000)return null;z=Math.max(z,b/60+hari*1440+l.t[s]/60)}
+function terakhir(l,s,hari,k){let z=0;
+  for(const[,a,b]of jadwalHari(l,hari,k)){if(b-a>86000)return null;z=Math.max(z,b/60+hari*1440+l.t[s]/60)}
   return z}
 // kendaraan pertama di halte ke-s pada hari layanan itu
-function pertama(l,s,hari,dow){let z=1e9;
-  for(const[mask,a]of l.j)if(mask>>((dow+hari+7)%7)&1)z=Math.min(z,a/60+hari*1440+l.t[s]/60);
+function pertama(l,s,hari,k){let z=1e9;
+  for(const[,a]of jadwalHari(l,hari,k))z=Math.min(z,a/60+hari*1440+l.t[s]/60);
   return z}
-// opt: {pen: penalti naik (menit), allow: fungsi mode, mulai: menit sejak 00.00, dow: 0=Senin}
+// opt: {pen: penalti naik (menit), allow: fungsi mode, mulai: menit sejak 00.00, k: konteks(tanggal)}
 function search(from,to,opt){
-  const L=DATA.lines,best=new Map(),prev=new Map(),jam=new Map(),h=new Heap(),mulai=opt.mulai??600,dow=opt.dow??0;
+  const L=DATA.lines,best=new Map(),prev=new Map(),jam=new Map(),h=new Heap(),mulai=opt.mulai??600,k0=opt.k;
   // c = biaya (termasuk penalti), t = menit nyata sejak berangkat
   const go=(k,c,p,e,t)=>{if(c<(best.get(k)??1e9)){best.set(k,c);jam.set(k,t);prev.set(k,[p,e]);h.push([c,k])}};
   best.set('p'+from,0);jam.set('p'+from,0);h.push([0,'p'+from]);
@@ -124,11 +151,11 @@ function search(from,to,opt){
     const[c,k]=h.pop();if(c>best.get(k))continue;
     if(k==='p'+to)break;const T=jam.get(k);
     if(k[0]==='p'){const p=+k.slice(1);
-      for(const[i,s]of ADJ.served[p])if(opt.allow(L[i].m,L[i])){const x=berikut(L[i],s,mulai+T,dow);if(x)go(i+':'+s,c+x.wait+opt.pen,k,['board',i,s,x],T+x.wait)}
+      for(const[i,s]of ADJ.served[p])if(opt.allow(L[i].m,L[i])){const x=berikut(L[i],s,mulai+T,k0);if(x)go(i+':'+s,c+x.wait+opt.pen,k,['board',i,s,x],T+x.wait)}
       for(const[j,m]of ADJ.walk[p])go('p'+j,c+m*1.5,k,['walk',p,j,m],T+m);
     }else{const[i,s]=k.split(':').map(Number),l=L[i];
       if(s>0)go('p'+l.s[s],c,k,['alight',i,s],T);
-      if(s<l.s.length-1){const m=(l.t[s+1]-l.t[s])/60;go(i+':'+(s+1),c+m,k,['ride',i,s],T+m)}
+      if(s<l.s.length-1){const m=lamaRuas(l,s,mulai+T,k0);go(i+':'+(s+1),c+m,k,['ride',i,s],T+m)}
     }
   }
   if(!best.has('p'+to))return null;
@@ -136,37 +163,53 @@ function search(from,to,opt){
   ev.reverse();
   const legs=[];let cur=null,clock=0,walkMin=0;
   for(const e of ev){
-    if(e[0]==='board'){const l=L[e[1]];const x=e[3];clock+=x.wait;cur={line:e[1],a:e[2],m:l.m,r:l.r,h:l.h,wait:x.wait,start:clock,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,e[2],x.hari,dow),awal:pertama(l,e[2],x.hari,dow)}}
-    else if(e[0]==='ride'){const l=L[e[1]];clock+=(l.t[e[2]+1]-l.t[e[2]])/60}
+    if(e[0]==='board'){const l=L[e[1]];const x=e[3];clock+=x.wait;cur={line:e[1],a:e[2],m:l.m,r:l.r,h:l.h,wait:x.wait,start:clock,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,e[2],x.hari,k0),awal:pertama(l,e[2],x.hari,k0),min:0}}
+    else if(e[0]==='ride'){const m=lamaRuas(L[e[1]],e[2],mulai+clock,k0);clock+=m;cur.min+=m}
     else if(e[0]==='walk'){clock+=e[3];walkMin+=e[3]}
-    else{const l=L[cur.line];cur.b=e[2];if(cur.b>cur.a){cur.min=(l.t[cur.b]-l.t[cur.a])/60;cur.km=Math.max(0,l.d[cur.b]-l.d[cur.a])/1000;cur.stops=l.s.slice(cur.a,cur.b+1);legs.push(cur)}cur=null}
+    else{const l=L[cur.line];cur.b=e[2];if(cur.b>cur.a){cur.macet=Math.max(0,cur.min-(l.t[cur.b]-l.t[cur.a])/60);cur.km=Math.max(0,l.d[cur.b]-l.d[cur.a])/1000;cur.stops=l.s.slice(cur.a,cur.b+1);legs.push(cur)}cur=null}
   }
   if(!legs.length)return{legs,min:clock,walkMin,walkOnly:true};
   return{legs,min:clock,walkMin};
 }
 function options(from,to,date,mulai=600){
-  const dow=hariKe(date);
+  const k=konteks(date);
   const all=()=>true;
-  const tries=[['Tercepat',{pen:4,allow:all}],['Hanya moda integrasi',{pen:6,allow:(m,l)=>!diLuar(l)}],['Paling sedikit ganti',{pen:30,allow:all}],['Tanpa MRT/LRT',{pen:8,allow:m=>!rail(m)&&!LUAR.includes(m)}],['Utamakan MRT/LRT',{pen:6,allow:m=>rail(m)||LUAR.includes(m)||m==='mikro'||m==='brt'}]];
+  const tries=[['Tercepat',{pen:4,allow:all}],['Hanya moda integrasi',{pen:6,allow:(m,l)=>!diLuar(l)}],['Paling sedikit ganti',{pen:30,allow:all}],['Tanpa MRT/LRT',{pen:8,allow:m=>!rail(m)&&!REL.includes(m)}],['Utamakan MRT/LRT',{pen:6,allow:m=>rail(m)||REL.includes(m)||m==='mikro'||m==='brt'}]];
   const keBandara=[from,to].some(i=>DATA.places[i][0]==='Stasiun KA Bandara Soekarno-Hatta');
   const out=[],seen=new Set();
-  for(const[tag,o]of tries){const boleh=o.allow;const r=search(from,to,{mulai,dow,pen:o.pen,allow:(m,l)=>m==='bandara'?keBandara:boleh(m,l)});if(!r||r.walkOnly)continue;
+  for(const[tag,o]of tries){const boleh=o.allow;const r=search(from,to,{mulai,k,pen:o.pen,allow:(m,l)=>m==='bandara'?keBandara:boleh(m,l)});if(!r||r.walkOnly)continue;
+    if(r.min>360)continue;   // berjam-jam menunggu di tengah malam: bukan rute yang masuk akal
     const key=r.legs.map(l=>l.r+l.a+'-'+l.b).join('|');if(seen.has(key))continue;seen.add(key);
     r.tag=tag;r.mulai=mulai;r.fare=fare(r.legs,date);out.push(r);}
   return out;
 }
 // perjalanan dengan urutan rute yang sudah ditentukan. langkah: [[nomor rute, mode, titik naik, titik turun], ...]
 function rangkai(langkah,date,mulai=600){
-  const dow=hariKe(date),legs=[];let clock=0,walkMin=0,di=null;
+  const k=konteks(date),legs=[];let clock=0,walkMin=0,di=null;
   for(const[r,m,dari,ke]of langkah){
     if(di!==null&&di!==dari){const w=dist(DATA.places[di],DATA.places[dari])/70+2;clock+=w;walkMin+=w}
     let best=null;
     DATA.lines.forEach((l,i)=>{if(l.r!==r||l.m!==m)return;
       l.s.forEach((p,a)=>{if(p!==dari)return;const b=l.s.indexOf(ke,a+1);if(b<0)return;
-        const x=berikut(l,a,mulai+clock,dow);if(!x)return;const min=(l.t[b]-l.t[a])/60,tiba=clock+x.wait+min;
-        if(!best||tiba<best.tiba)best={tiba,leg:{line:i,a,b,m,r,h:l.h,wait:x.wait,start:clock+x.wait,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,a,x.hari,dow),awal:pertama(l,a,x.hari,dow),min,km:Math.max(0,l.d[b]-l.d[a])/1000,stops:l.s.slice(a,b+1)}}})});
+        const x=berikut(l,a,mulai+clock,k);if(!x)return;let min=0;for(let s=a;s<b;s++)min+=lamaRuas(l,s,x.naik+min,k);const tiba=clock+x.wait+min;
+        if(!best||tiba<best.tiba)best={tiba,leg:{line:i,a,b,m,r,h:l.h,wait:x.wait,start:clock+x.wait,naik:x.naik,tiap:x.tiap,akhir:terakhir(l,a,x.hari,k),awal:pertama(l,a,x.hari,k),min,macet:Math.max(0,min-(l.t[b]-l.t[a])/60),km:Math.max(0,l.d[b]-l.d[a])/1000,stops:l.s.slice(a,b+1)}}})});
     if(!best)return null;legs.push(best.leg);clock=best.tiba;di=ke;
   }
   return{legs,min:clock,walkMin,mulai,fare:fare(legs,date)};
 }
-if(typeof module!=='undefined')module.exports={data:()=>DATA,rangkai,sibuk,jbdKm,berikut,pertama,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
+// ===== TANTANGAN BERLEVEL: n nama, c cerita, dari/ke nama tempat, d tanggal, j jam (menit), t target, cek(rute) =====
+const kenaMacet=o=>o.legs.reduce((a,l)=>a+(l.macet||0),0);
+const TAHAP=[
+ {n:'Perjalanan pertama',c:'Akhir pekan santai dari Blok M ke Kota Tua.',dari:'Blok M',ke:'Kota',d:'2027-01-02',j:600,t:'Bayar paling banyak Rp5.000',cek:o=>o.fare.paid<=5000},
+ {n:'Tetap di jalur integrasi',c:'KRL memang cepat, tetapi dibayar terpisah.',dari:'Juanda',ke:'Kota',d:'2027-01-03',j:660,t:'Hanya naik angkutan yang ikut integrasi',cek:o=>o.legs.every(l=>!diLuar(l))},
+ {n:'Berburu cashback',c:'Kadang urutan naik kendaraan membuat uangmu kembali.',dari:'Stasiun MRT Lebak Bulus',ke:'Monumen Nasional',d:'2027-01-02',j:540,t:'Dapatkan cashback',cek:o=>o.fare.cashback>0},
+ {n:'Kejar waktu',c:'Janji temu di Kuningan pukul 10.15.',dari:'Term. Depok',ke:'Kuningan',d:'2027-01-02',j:540,t:'Tiba sebelum pukul 10.15',cek:o=>o.mulai+o.min<615},
+ {n:'Anti macet',c:'Senin pagi, jalanan padat. Cari yang tidak lewat jalan raya.',dari:'Term. Kampung Rambutan',ke:'Kota',d:'2027-01-04',j:390,t:'Tidak kena macet sama sekali',cek:o=>kenaMacet(o)<1},
+ {n:'Naik kelas',c:'Sekali-sekali duduk nyaman ke kantor.',dari:'Cibubur Junction',ke:'Blok M',d:'2027-01-04',j:390,t:'Naik Royaltrans',cek:o=>o.legs.some(l=>l.m==='royal')},
+ {n:'Komuter hemat',c:'Dari Bekasi saat jam macet, dompet harus tetap aman.',dari:'Bekasi Barat',ke:'Blok M',d:'2027-01-04',j:420,t:'Bayar paling banyak Rp10.000',cek:o=>o.fare.paid<=10000},
+ {n:'Lintas kota lima ribu',c:'Dari selatan ke utara. Waktumu banyak, uangmu sedikit.',dari:'Lebak Bulus',ke:'Stasiun LRT Kelapa Gading',d:'2027-01-02',j:540,t:'Bayar paling banyak Rp5.000',cek:o=>o.fare.paid<=5000},
+ {n:'Pulang malam Tahun Baru',c:'Pukul 01.00, kembang api sudah selesai. Tarif Rp1 masih berlaku.',dari:'Kota',ke:'Term. Kampung Rambutan',d:'2027-01-01',j:60,t:'Bayar hanya Rp1',cek:o=>o.fare.paid===1},
+ {n:'Dari rusun ke Monas',c:'Berangkat dari Marunda saat jam macet pagi.',dari:'Rusun Marunda',ke:'Monumen Nasional',d:'2027-01-04',j:420,t:'Bayar paling banyak Rp5.000',cek:o=>o.fare.paid<=5000},
+ {n:'Mengejar kapal',c:'Kapal berangkat malam ini dan jalanan mulai macet.',dari:'Blok M',ke:'Pelabuhan Tanjung Priok',d:'2027-01-04',j:1020,t:'Tiba sebelum pukul 19.30 dan bayar paling banyak Rp8.000',cek:o=>o.mulai+o.min<1170&&o.fare.paid<=8000},
+ {n:'Jalur rahasia',c:'Hanya sedikit orang yang tahu jalan ini ke Ampera.',dari:'Puri Beta 2',ke:'Ampera 1',d:'2027-01-04',j:600,t:'Lewat jalur rahasia 13 › 8 › 6H',cek:o=>o.legs.map(l=>l.r).join()==='13,8,6H'}];
+if(typeof module!=='undefined')module.exports={TAHAP,data:()=>DATA,rangkai,sibuk,macet,lamaRuas,konteks,jadwalHari,jbdKm,berikut,pertama,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
