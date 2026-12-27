@@ -399,7 +399,7 @@ const walks=(a,b,legs)=>{const s=legs[0].stops[0],e=legs.at(-1).stops.at(-1),w=[
  if(s!==a)w.push(`Awal: jalan kaki dari ${name(a)} ke ${name(s)} (sekitar ${Math.round(dist(P[a],P[s]))} m)`);
  if(e!==b)w.push(`Akhir: turun di ${name(e)}, jalan kaki ke ${name(b)} (sekitar ${Math.round(dist(P[e],P[b]))} m)`);
  return w.length?`<p class="mute">${w.join('<br>')}</p>`:''};
-// gambar kendaraan dari src/kendaraan: <moda>.webp menghadap kiri, <moda>-kanan.webp menghadap kanan (terpisah supaya logo tidak terbalik).
+// gambar kendaraan dari src/kendaraan: <moda>.webp menghadap kiri, <moda>-kanan.webp menghadap kanan (terpisah supaya tulisannya tidak terbalik).
 const FOTO=__KENDARAAN__;
 const veh=(m,kanan)=>`<span class="veh" role="img" aria-label="${MODE[m][0]}"><img src="${FOTO[kanan?m+'-kanan':m]}" alt="" draggable="false"></span>`;
 const vehicleRow=legs=>`<div class="kendaraan">${legs.map((l,n)=>`${n?'<span class="arrow">›</span>':''}<figure>${veh(l.m)}${MODE[l.m][0]}${l.m==='mrt'||l.m==='lrt'?'':' '+esc(l.r)}${LUAR.includes(l.m)?'<span class="cap out">di luar integrasi</span>':'<span class="cap in">integrasi</span>'}</figure>`).join('')}</div>`;
@@ -561,7 +561,7 @@ data:['Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana data
 <div><h3>Sebelum bepergian</h3><p>Data rute bus per 30 Oktober 2026${selang('2026-10-30',hariWIB())>120?' dan <b>sudah lebih dari 4 bulan</b>':''}. Data bisa berubah atau keliru. Periksa jadwal dan tarif di aplikasi resmi Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI.</p><p>Menemukan yang salah? Tulis di tab <b>Masukan</b>.</p></div></div>`],
 hak:['Hak cipta',()=>`<div class="kisi">
 <div><h3>Tentang permainan ini</h3><table><tr><th>Nama</th><td>Integrasi Intermoda DKI Jakarta 2027</td></tr><tr><th>Pembuat</th><td>${luarSitus(REPO,'andreassandhi (GitHub)')}</td></tr><tr><th>Dibuat</th><td><b>${DIBUAT}</b></td></tr><tr><th>Terakhir diperbarui</th><td>${DIPERBARUI}</td></tr></table></div>
-<div><h3>Hak cipta permainan</h3><p><b>© 2026 andreassandhi.</b> Rancangan permainan, tulisan, kode, dan gambar kendaraan dibuat untuk permainan ini.</p><p>Gambar kendaraan adalah ilustrasi, bukan foto atau aset resmi operator. Nama dan logo pada kendaraan milik operatornya masing-masing dan digunakan dengan izin.</p></div>
+<div><h3>Hak cipta permainan</h3><p><b>© 2026 andreassandhi.</b> Rancangan permainan, tulisan, kode, dan gambar kendaraan dibuat untuk permainan ini.</p><p>Gambar kendaraan adalah ilustrasi, bukan foto atau aset resmi operator. Nama layanan milik operatornya masing-masing.</p></div>
 <div><h3>Hak cipta data</h3><ul><li>Data bus: © PT Transjakarta, lisensi ${luarSitus('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}, telah diolah untuk permainan ini.</li><li>Peta, batas wilayah, dan lintasan kereta: © kontributor OpenStreetMap, lisensi ${luarSitus('https://opendatacommons.org/licenses/odbl/','ODbL')}. Data turunannya mengikuti lisensi yang sama.</li><li>Peta interaktif: Leaflet 1.9.4 (BSD-2-Clause).</li><li>Foto dan isi iklan milik masing-masing pemasang.</li></ul></div>
 <div><h3>Bukan aplikasi resmi</h3><p>Permainan edukasi ini tidak dibuat atau disahkan oleh Pemprov DKI Jakarta, Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI. Nama layanan dan merek milik pemiliknya masing-masing.</p></div></div>`]};
 // HP: bagian buka-tutup, hanya satu yang terbuka. Laptop: daftar bagian di kiri, isinya di kanan.
