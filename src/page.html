@@ -187,6 +187,10 @@ dialog[open]{opacity:1;transform:none;transition-duration:.25s}
 dialog::backdrop{opacity:0;transition:opacity .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
 dialog[open]::backdrop{opacity:1}
 @starting-style{dialog[open]{opacity:0;transform:scale(.96)}dialog[open]::backdrop{opacity:0}}
+/* simulasi kendaraan di peta */
+#simulasi:not([hidden]){display:flex;align-items:center;gap:10px;padding:0 12px 8px;font-size:13px;line-height:1.35}#simulasi button{flex:none;min-height:32px;padding:4px 10px;font-size:13px}#sim-teks{font-variant-numeric:tabular-nums}
+.armada{pointer-events:none}.armada .veh{border-width:1.5px!important;border-radius:6px}.gmaps{margin:8px 0 0}.gmaps a{color:var(--r);font-weight:600;text-underline-offset:3px}.gmaps small{display:block;color:var(--mute)}
+@media(pointer:coarse){#simulasi button{min-height:44px}.gmaps a{display:inline-block;padding:8px 0}}
 /* ajakan pasang iklan: di panel, menempel pada rute yang dimaksud */
 .ajak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:12px 0 0;padding:6px 6px 6px 12px;border-left:4px solid var(--marka);border-radius:4px;background:#f2f5f7;font-size:13px}.ajak button{padding:6px 10px;font-size:13px;font-weight:600;color:var(--r)}
 @media(pointer:coarse){.ajak button{min-height:44px}}
@@ -236,7 +240,7 @@ header{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,e
 <aside class="peta card" id="peta">
  <button id="ke-etalase">← Kembali ke etalase</button>
  <div id="leaflet"></div>
- <div class="ket-peta"><div class="mute" id="ket"></div></div>
+ <div class="ket-peta"><div class="mute" id="ket"></div><div id="simulasi" hidden><button id="sim-jeda" aria-pressed="false">⏸ Jeda</button><span id="sim-teks"></span></div></div>
 </aside>
 <section id="panel" hidden></section>
 </main>
@@ -553,7 +557,7 @@ function find(a,b,pindah){if(tahap&&(tahap.a!==a||tahap.b!==b||tahap.d!==date))t
  if(!sudahJalan(o)){const m=jamBuka(a,b),asal=jam;if(m!==null){jam=m;$('#jam').value=m;return find(a,b,asal)}}
  if(!o.length){R.innerHTML=`<div class="card"><h3>${name(a)} → ${name(b)}</h3><p>Tidak ditemukan rute naik kendaraan pada tanggal ini. Mungkin cukup jalan kaki, atau coba tanggal lain.</p><p class="row"><button data-ubah>Ubah pencarian</button></p></div>`;
   R.onclick=e=>{if('ubah'in e.target.dataset)ubah()};R.scrollIntoView();return}
- R.innerHTML=`${th?`<div class="card promo"><b>🏆 Tantangan level ${th.i+1}: ${TAHAP[th.i].n}</b><br>${TAHAP[th.i].c}<br>Target: <b>${TAHAP[th.i].t}</b></div>`:''}<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${pindah!==undefined?`<b>Pukul ${pukul(pindah)} belum ada angkutan yang beroperasi, jadi dipilihkan jam terdekat.</b> `:''}${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button ${th?'hidden':''} data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>Sekitar <b>${Math.round(x.min)} menit</b>, ${x.legs.length} kendaraan</p>${macetRow(x.legs)}${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai,x.mulai+x.min)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${!th&&terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div>${i?'':AJAK}</div>`).join('');
+ R.innerHTML=`${th?`<div class="card promo"><b>🏆 Tantangan level ${th.i+1}: ${TAHAP[th.i].n}</b><br>${TAHAP[th.i].c}<br>Target: <b>${TAHAP[th.i].t}</b></div>`:''}<div class="card"><h3>${name(a)} → ${name(b)}</h3><div class="mute">${tglID(date)}, berangkat ${pukul(jam)}. ${pindah!==undefined?`<b>Pukul ${pukul(pindah)} belum ada angkutan yang beroperasi, jadi dipilihkan jam terdekat.</b> `:''}${buka?'Ongkos tiap rute ditampilkan.':'Pilih satu rute; tarifnya kamu tebak dulu.'}</div><div class="mute">Jam bus dan kereta adalah <b>perkiraan dari jadwal, bukan GPS</b>.</div><p class="row"><button ${th?'hidden':''} data-ongkos aria-pressed="${buka}">${buka?'Sembunyikan ongkos':'Tampilkan ongkos'}</button><button data-ubah>Ubah pencarian</button></p>${th?'':tautanMaps(a,b,'Cek perjalanan ini')}${ada>=0&&!rh&&!PG.rahasia.includes(b)?`<p>Ada jalur rahasia ke sini. Petunjuk ${PETUNJUK[ada]}</p>`:''}</div>`+o.map((x,i)=>`<div class="card"><h3>${x.tag}</h3>${x.rahasia?`<p>${x.rahasia.info}${PG.rahasia.includes(b)?'':' Selesaikan untuk +100 poin.'}</p>`:''}${vehicleRow(x.legs)}<p>Sekitar <b>${Math.round(x.min)} menit</b>, ${x.legs.length} kendaraan</p>${macetRow(x.legs)}${buka?ongkos(x):''}${jadwalRow(x.legs,x.mulai,x.mulai+x.min)}${areaText(x.legs)}${walks(a,b,x.legs)}<div class="row"><button class="pri" data-i="${i}">${!th&&terlihat.has(kunciLihat(a,b))?'Jalankan rute ini':'Pilih rute ini'}</button><button data-m="${i}">Lihat di peta</button></div>${i?'':AJAK}</div>`).join('');
  showTrip(a,b,o[0].legs);R.scrollIntoView();
  R.onclick=e=>{if('pasangRute'in e.target.dataset)return showTrip(a,b,o[0].legs);if('ubah'in e.target.dataset)return ubah();if('ongkos'in e.target.dataset){setelan('ongkos',buka?'0':'1');return find(a,b)}
   const m=e.target.dataset.m;if(m!==undefined){showTrip(a,b,o[m].legs);$('#peta').scrollIntoView({behavior:GULIR(),block:'nearest'});return}const i=e.target.dataset.i;if(i!==undefined){const t={a,b,o:o[i],tahap:th};if(th||!terlihat.has(kunciLihat(a,b)))return quiz(t);trip=Object.assign(t,{guess:null,step:0,poin:0,bonus:0,mulaiLv:lv()});ride()}};
@@ -653,7 +657,7 @@ const BAB={main:['Cara bermain',()=>`<div class="kisi">
 <div><h3>Langkah bermain</h3><ol><li>Cari tempat, lalu pasang sebagai <b>Berangkat dari</b> dan <b>Tujuan</b>. Bisa juga tekan Misi acak.</li><li>Pilih tanggal dan jam berangkat, lalu tekan <b>Cari rute</b>.</li><li>Pilih satu rute dari pilihan yang muncul.</li><li>Tebak total biaya perjalanan itu. Hanya ingin tahu biayanya? Tekan <b>Tampilkan ongkos</b> di hasil pencarian.</li><li>Tap kartu di setiap kendaraan sampai tujuan.</li><li>Buka lokasi UMKM (🚩) di sepanjang rute untuk mendapat voucher.</li></ol></div>
 <div><h3>Skor</h3><table><tr><th>Tebakan biaya tepat</th><td>+50</td></tr><tr><th>Sampai tujuan</th><td>+50</td></tr><tr><th>Tebakan tepat beruntun</th><td>bonus +10 sampai +50</td></tr><tr><th>Tantangan level</th><td>+30 tiap bintang, 3 bintang per level. Satu level terbuka per hari setelah 3 tantangan hari itu selesai</td></tr><tr><th>Tantangan hari ini</th><td>+50 tiap tantangan, +100 bila ketiganya selesai</td></tr><tr><th>Aktifkan kartu (sekali)</th><td>+50</td></tr><tr><th>Cairkan cashback</th><td>+25</td></tr></table><p>Ketuk baris saldo & poin untuk melihat level, koleksi angkutan, dan lencana. Progres hanya tersimpan di perangkat ini.</p><h3 style="margin-top:12px">Saldo</h3><p>Mulai dari Rp50.000. Bila kurang, terisi otomatis Rp50.000. Ini uang permainan, bukan uang asli.</p></div>
 <div><h3>Lokasi UMKM & voucher</h3><ul><li>Ada sampai 3 lokasi UMKM (🚩) di sepanjang rute setelah kamu sampai.</li><li>Lokasi dibuka satu per satu.</li><li>Diskon paling besar 20%: tebakan tepat, dan kartu sudah aktif bila perjalanannya mendapat cashback.</li><li>Voucher berlaku 24–72 jam, tersimpan di perangkat ini saja, dan disahkan oleh toko.</li></ul></div>
-<div><h3>Jam kendaraan</h3><p>Jam berangkat dipilih per 30 menit. Bila belum ada angkutan pada jam itu, permainan memilih jam operasi terdekat. Jam naik dihitung dari jadwal, <b>bukan GPS</b>. </p><h3 style="margin-top:12px">Jam macet</h3><p>Pada hari kerja pukul <b>06.00–08.00</b> dan <b>17.00–20.00</b>, bus dan Mikrotrans berjalan 2 kali lebih lama. MRT, LRT, dan KRL tidak terkena. Perjalanan yang jadi lebih dari 3 jam dihitung ulang tarifnya. Ini simulasi permainan, bukan data lalu lintas asli.</p><h3 style="margin-top:12px">Libur & malam Tahun Baru</h3><p>Libur nasional memakai jadwal hari Minggu dan bebas macet. Pada malam 31 Desember 2026, MRT, LRT Jakarta, dan 14 rute Transjakarta berjalan sampai pukul 02.00, LRT Jabodebek sampai sekitar 01.00, dan ada KRL tambahan (jamnya perkiraan).</p></div></div>`],
+<div><h3>Jam kendaraan</h3><p>Jam berangkat dipilih per 30 menit. Bila belum ada angkutan pada jam itu, permainan memilih jam operasi terdekat. Jam naik dihitung dari jadwal, <b>bukan GPS</b>. Di tab Rute & Halte, ikon yang bergerak di peta juga simulasi dari jadwal: 1 detik sama dengan 1 menit.</p><h3 style="margin-top:12px">Jam macet</h3><p>Pada hari kerja pukul <b>06.00–08.00</b> dan <b>17.00–20.00</b>, bus dan Mikrotrans berjalan 2 kali lebih lama. MRT, LRT, dan KRL tidak terkena. Perjalanan yang jadi lebih dari 3 jam dihitung ulang tarifnya. Ini simulasi permainan, bukan data lalu lintas asli.</p><h3 style="margin-top:12px">Libur & malam Tahun Baru</h3><p>Libur nasional memakai jadwal hari Minggu dan bebas macet. Pada malam 31 Desember 2026, MRT, LRT Jakarta, dan 14 rute Transjakarta berjalan sampai pukul 02.00, LRT Jabodebek sampai sekitar 01.00, dan ada KRL tambahan (jamnya perkiraan).</p></div></div>`],
 kartu:['Kartu & cashback',()=>`<div class="kisi">
 <div><h3>Aturan cashback di permainan</h3><ul><li>Cashback muncul bila kamu membayar lebih mahal daripada tarif integrasi, misalnya naik MRT dulu baru pindah ke bus.</li><li>Cashback terkumpul otomatis setiap kali sampai tujuan, walau kartu belum aktif.</li><li>Untuk mencairkannya, kartu harus <b>aktif</b> dan cashback terkumpul minimal <b>Rp10.000</b>.</li><li>Kartu cukup diaktifkan sekali: +50 poin. Setiap pencairan: +25 poin, dan uangnya masuk ke saldo.</li></ul><p class="row"><button class="pri" data-kartu>${PG.kartu?'Lihat cashback':'Aktifkan kartu'}</button></p></div>
 <div><h3>Contoh hitungan</h3><table><tr><th>MRT Lebak Bulus → Bundaran HI, 15 km</th><td>Bayar Rp14.000</td></tr><tr><th>Lanjut TransJakarta, 2 km</th><td>Bayar Rp0</td></tr><tr><th>Tarif integrasi 17 km</th><td>Rp2.500 + 17 × Rp250 = Rp6.750</td></tr><tr><th>Cashback</th><td><b>Rp14.000 − Rp6.750 = Rp7.250</b></td></tr></table><p>Bila urutannya dibalik (TransJakarta dulu Rp5.000, lalu MRT), kamu hanya menambah Rp1.750 dan tidak ada cashback.</p></div>
@@ -791,7 +795,7 @@ function tandai(){const T=$('#t');if(tab!=='jelajah'||!T)return;
  T.querySelectorAll('.item').forEach(d=>{const ya=d.dataset.item===aktifK,b=d.firstElementChild;d.classList.toggle('on',ya);b.setAttribute('aria-expanded',ya);d.querySelector('.rinci')?.remove();if(!ya)return;
   const x=document.createElement('div');x.className='rinci';
   if(sorot){const[m,r]=sorot.split('|'),ls=DATA.lines.filter(l=>l.m===m&&l.r===r);
-   x.innerHTML=`${dariHalte?`<p><button data-balik="${esc(dariHalte)}">← Kembali ke ${esc(stopInfo.get(dariHalte).n)}</button></p>`:''}<p>${jamRute(ls)}</p><p>${areas([{stops:ls[0].s}]).map(esc).join(' → ')}</p>${ls.map(l=>`<details><summary>Arah ${esc(l.h)} (${l.s.length} titik henti)</summary><ol>${l.s.map(i=>`<li>${name(i)}</li>`).join('')}</ol></details>`).join('')}${AJAK}`}
+   x.innerHTML=`${dariHalte?`<p><button data-balik="${esc(dariHalte)}">← Kembali ke ${esc(stopInfo.get(dariHalte).n)}</button></p>`:''}<p>${jamRute(ls)}</p><p>${areas([{stops:ls[0].s}]).map(esc).join(' → ')}</p>${ls.map(l=>`<details><summary>Arah ${esc(l.h)} (${l.s.length} titik henti)</summary><ol>${l.s.map(i=>`<li>${name(i)}</li>`).join('')}</ol></details>`).join('')}${mapsRute(m,ls[0])}${AJAK}`}
   else x.innerHTML=`<p class="row"><button data-pasang="dari">Berangkat dari sini</button><button data-pasang="ke">Ke sini</button></p><p>Rute yang lewat, ketuk untuk melihat di peta:</p><div class="row lewat">${[...stopInfo.get(halte).r.values()].map(l=>`<button data-trayek="${l.m}|${esc(l.r)}">${chip(l)}</button>`).join('')}</div>`;
   d.append(x);const G=innerWidth<960?T:V,atas=G===V?56:0,y=d.getBoundingClientRect().top-G.getBoundingClientRect().top;if(y<atas||y+80>G.clientHeight)G.scrollTop+=y-atas})}
 // ===== PETA =====
@@ -813,7 +817,7 @@ const keJakarta=()=>map.fitBounds([[-6.37,106.69],[-6.09,106.97]]);keJakarta(); 
 L.control.scale({imperial:false}).addTo(map);
 DATA.batas.forEach(w=>L.polyline(w,{color:'#8a817c',weight:1,dashArray:'4 4',interactive:false}).addTo(map));
 const overlay=L.layerGroup().addTo(map);
-const adLayer=L.layerGroup().addTo(map);
+const adLayer=L.layerGroup().addTo(map),armadaLayer=L.layerGroup().addTo(map);
 // ===== SLOT IKLAN UMKM (capture the flag), hanya muncul di akhir perjalanan =====
 // Nilai terbaik: tebakan tarif benar DAN kartu sudah aktif (bila ada cashback)
 const diskon=t=>{const tepat=t.guess===t.o.fare.paid,cb=!t.o.fare.cashback||!!PG.kartu;return tepat&&cb?20:tepat||(t.o.fare.cashback&&PG.kartu)?10:0};
@@ -1188,6 +1192,7 @@ const isi=(id,label,maks)=>`<label for="${id}">${label}</label><input id="${id}"
 let pasangDiRute=null;const AJAK='<p class="ajak"><span>Punya usaha di jalur ini?</span><button data-pasang-rute>Pasang iklan di rute ini</button></p>';
 document.addEventListener('click',e=>{if(e.target.closest('[data-pasang-rute]'))pasangDiRute?.()});
 function setForm(rute,stops,kunci=''){
+ hentikanArmada();
  if(rute===isianRute)return;isianRute=rute;if(rute)ruteTerakhir=rute;
  if(!rute){pasangDiRute=null;return}
  pasangDiRute=()=>{fq=fk=fh='';ft=kunci;bukaPanel('iklan',true);bukaForm(false);gambarIklan();
@@ -1374,11 +1379,36 @@ function showRoute(key){
  setForm(`${labelRute([{m,r}])} · ${ls[0].n}`,ls.flatMap(l=>l.s),key);
  const rel=!!LIN[key];ls.forEach(l=>stroke(m,linePath(l),5,.95,warnaLin(l)));
  if(!rel)areaLabels(ls[0].s);
- {const g=linePath(ls[0]);L.marker(g[Math.floor(g.length/2)],{icon:busIcon(m,g.at(-1)[1]<g[0][1]),interactive:false}).addTo(overlay)}
  new Set(ls.flatMap(l=>l.s)).forEach(i=>rel?titikStn(i,warnaLin(ls[0])):stopMarker(i,m,5));
- fit(ls.flatMap(linePath));if(rel)rapikanLabel();
- $('#ket').textContent=`${MODE[m][0]} ${r} · ${ls[0].n} (dua arah). Melewati ${areas([{stops:ls[0].s}]).join(' → ')}. ${rel?'Ketuk titik stasiun untuk melihat semua kereta, jam, dan tempat pindah.':'Ketuk titik untuk nama halte.'}`;
+ fit(ls.flatMap(linePath));if(rel)rapikanLabel();mulaiArmada(m,ls);
+ $('#ket').textContent=`${MODE[m][0]} ${r} · ${ls[0].n}. ${rel?'Ketuk titik stasiun untuk jam dan tempat pindah.':'Ketuk titik untuk nama halte.'}`;
 }
+// ===== SIMULASI KENDARAAN di rute yang dibuka: posisi dihitung dari jadwal (armada() di engine.js), bukan GPS. 1 detik = 1 menit =====
+const MAKS_ARMADA=16;let sim=null,zoomJalan=false;
+map.on('zoomstart',()=>zoomJalan=true).on('zoomend',()=>zoomJalan=false);
+const ukurJalur=new WeakMap(),ukur=l=>{let x=ukurJalur.get(l);if(!x){const g=linePath(l),d=[0];for(let n=1;n<g.length;n++)d.push(d[n-1]+jarak(g[n-1],g[n]));ukurJalur.set(l,x={g,d})}return x};
+function posisiArmada(v,T){let s=0;while(s<v.t.length-2&&v.t[s+1]<=T)s++;
+ const{g,d}=ukur(v.l),a=v.l.g?v.l.gi[s]:s,b=v.l.g?v.l.gi[s+1]:s+1,x=d[a]+(d[b]-d[a])*Math.min(1,Math.max(0,(T-v.t[s])/(v.t[s+1]-v.t[s])));
+ let n=a+1;while(n<b&&d[n]<x)n++;const k=(x-d[n-1])/(d[n]-d[n-1]||1),p=g[n-1],q=g[n]||p;
+ return{pos:[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k],barat:P[v.l.s[s+1]][2]<P[v.l.s[s]][2]}}
+const ikonArmada=(m,barat)=>L.divIcon({className:'bus-icon armada',iconSize:[34,26],iconAnchor:[17,13],html:veh(m,!barat)});
+function hentikanArmada(){if(!sim)return;cancelAnimationFrame(sim.raf);sim=null;armadaLayer.clearLayers();$('#simulasi').hidden=true}
+function mulaiArmada(m,ls){hentikanArmada();
+ const k=konteks(date),jumlah=armada(ls,jam,k).length,diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const x=sim={T:jam,langkah:Math.max(1,Math.ceil(jumlah/MAKS_ARMADA)),ada:new Map(),jeda:diam,menit:-1,raf:0};
+ const daftar=()=>{let v=armada(ls,x.T,k,x.langkah);while(v.length>MAKS_ARMADA*1.5){x.langkah*=2;v=armada(ls,x.T,k,x.langkah)}
+  const kini=new Set(v.map(a=>a.id));for(const[id,a]of x.ada)if(!kini.has(id)){armadaLayer.removeLayer(a.mk);x.ada.delete(id)}
+  for(const a of v)if(!x.ada.has(a.id)){const p=posisiArmada(a,x.T);a.barat=p.barat;a.mk=L.marker(p.pos,{icon:ikonArmada(m,p.barat),interactive:false,keyboard:false,zIndexOffset:500}).addTo(armadaLayer);x.ada.set(a.id,a)}
+  $('#sim-teks').innerHTML=`<b>Simulasi dari jadwal, bukan GPS.</b> ${tglID(date)}, ${pukul(x.T)}. ${v.length?x.langkah>1?'Hanya sebagian kendaraan yang ditampilkan.':'':'Belum ada kendaraan pada jam ini.'}${dijalan(m)&&macet(date,x.T)?' 🚦 Jam macet, bus melambat.':''}`};
+ const geser=()=>{for(const a of x.ada.values()){const p=posisiArmada(a,x.T);a.mk.setLatLng(p.pos);if(p.barat!==a.barat){a.barat=p.barat;a.mk.setIcon(ikonArmada(m,p.barat))}}};
+ let lalu=0;const maju=kini=>{if(sim!==x)return;x.raf=requestAnimationFrame(maju);const dt=kini-lalu;if(dt<50)return;lalu=kini;   // 20 kali per detik cukup halus dan ringan di HP
+  if(x.jeda||zoomJalan||!map.getContainer().offsetParent)return;
+  x.T+=Math.min(dt,250)/1000;if(x.T>2400)x.T=jam;const n=Math.floor(x.T);if(n!==x.menit){x.menit=n;daftar()}geser()};
+ const tombol=$('#sim-jeda'),teks=()=>{tombol.textContent=x.jeda?'▶ Jalankan':'⏸ Jeda';tombol.setAttribute('aria-pressed',x.jeda)};
+ tombol.onclick=()=>{x.jeda=!x.jeda;teks()};teks();$('#simulasi').hidden=false;daftar();x.raf=requestAnimationFrame(maju)}
+// Google Maps hanya bisa dibuka pada petunjuk arah angkutan umum, tidak langsung ke satu bus
+const tautanMaps=(a,b,kata)=>`<p class="gmaps"><a href="https://www.google.com/maps/dir/?api=1&origin=${P[a][1]},${P[a][2]}&destination=${P[b][1]},${P[b][2]}&travelmode=transit" target="_blank" rel="noopener noreferrer">${kata} sekarang di Google Maps</a><small>Keadaan saat ini, bukan tanggal di permainan. Info langsung tidak selalu ada untuk semua rute.</small></p>`;
+const mapsRute=(m,l)=>tautanMaps(l.s[0],l.s.at(-1)===l.s[0]?l.s[l.s.length>>1]:l.s.at(-1),dijalan(m)?'Cek bus':'Cek kereta');
 // label nama daerah di titik tengah tiap daerah yang dilewati
 function areaLabels(stops){for(const r of areas([{stops}])){const s=stops.filter(i=>P[i][3]===r),m=s[s.length>>1];
  L.tooltip({permanent:true,direction:'right',offset:[8,0],className:'area'}).setLatLng([P[m][1],P[m][2]]).setContent(r).addTo(overlay)}}

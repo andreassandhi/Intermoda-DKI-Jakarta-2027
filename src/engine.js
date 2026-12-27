@@ -133,6 +133,17 @@ function berikut(l,s,now,k){let best=null;
     const naik=now<=awal?awal:Math.min(now+h/120,akhir);
     if(naik-now<=TUNGGU_MAKS&&(!best||naik<best.naik))best={naik,wait:naik-now,tiap:h/60,akhir,hari};}
   return best}
+// SIMULASI (bukan GPS): kendaraan yang menurut jadwal sedang berjalan pada menit T. t = menit tiba di tiap halte, sudah termasuk macet.
+// langkah = tampilkan 1 dari sekian; pilihannya tetap sama saat waktu berjalan supaya ikon tidak hilang di tengah jalan
+function armada(ls,T,k,langkah=1){const ada=[];
+  ls.forEach((l,li)=>{const paling=(l.t.at(-1)-l.t[0])/60*MACET;
+    for(const n of[-1,0,1])for(const[,a,b,h]of jadwalHari(l,n,k)){
+      const awal=a/60+n*1440,akhir=Math.min(T,b/60+n*1440),w=h/60;
+      for(let i=w?Math.max(0,Math.ceil((T-paling-awal)/w)):0;;i++){
+        const pergi=awal+i*w;if(pergi>akhir)break;
+        if(!((i+li)%langkah)&&pergi>=T-paling){const t=[pergi];for(let s=0;s<l.s.length-1;s++)t.push(t[s]+lamaRuas(l,s,t[s],k));if(t.at(-1)>T)ada.push({id:`${li}|${n}|${a}|${i}`,l,t})}
+        if(!w)break}}});
+  return ada}
 // kendaraan terakhir di halte ke-s pada hari layanan `hari` (dari berikut()); null = jalan 24 jam
 function terakhir(l,s,hari,k){let z=0;
   for(const[,a,b]of jadwalHari(l,hari,k)){if(b-a>86000)return null;z=Math.max(z,b/60+hari*1440+l.t[s]/60)}
@@ -212,4 +223,4 @@ const TAHAP=[
  {n:'Dari rusun ke Monas',c:'Berangkat dari Marunda saat jam macet pagi.',dari:'Rusun Marunda',ke:'Monumen Nasional',d:'2027-01-04',j:420,t:'Bayar paling banyak Rp5.000',cek:o=>o.fare.paid<=5000},
  {n:'Mengejar kapal',c:'Kapal berangkat malam ini dan jalanan mulai macet.',dari:'Blok M',ke:'Pelabuhan Tanjung Priok',d:'2027-01-04',j:1020,t:'Tiba sebelum pukul 19.30 dan bayar paling banyak Rp8.000',cek:o=>o.mulai+o.min<1170&&o.fare.paid<=8000},
  {n:'Jalur rahasia',c:'Hanya sedikit orang yang tahu jalan ini ke Ampera.',dari:'Puri Beta 2',ke:'Ampera 1',d:'2027-01-04',j:600,t:'Lewat jalur rahasia 13 › 8 › 6H',cek:o=>o.legs.map(l=>l.r).join()==='13,8,6H'}];
-if(typeof module!=='undefined')module.exports={TAHAP,data:()=>DATA,rangkai,sibuk,macet,lamaRuas,konteks,jadwalHari,jbdKm,berikut,pertama,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};
+if(typeof module!=='undefined')module.exports={armada,TAHAP,data:()=>DATA,rangkai,sibuk,macet,lamaRuas,konteks,jadwalHari,jbdKm,berikut,pertama,terakhir,hariKe,fare,jbdFare,krlFare,bandaraFare,prepare,options,integrated};

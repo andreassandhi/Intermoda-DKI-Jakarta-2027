@@ -65,6 +65,12 @@ assert(n(l('1A','nonbrt'),0,60,'2027-01-01'));assert.equal(n(l('1A','nonbrt'),0,
 assert(n(l('10C','nonbrt'),0,600,'2027-01-06'));assert.equal(n(l('10C','nonbrt'),0,600,'2027-01-07'),undefined);
 assert.equal(new Set(D.lines.filter(x=>['royal','wisata'].includes(x.m)).map(x=>x.r)).size,13);assert(l('JAK.110B','mikro')&&l('11B','nonbrt'))}
 assert.deepEqual(f([['brt',5],['wisata',3],['brt',5]]).charges,[5000,0,0]);assert.equal(E.fare([{m:'royal',r:'S14',km:9},{m:'royal',r:'1K',km:9}],'2026-12-31').net,55000);
+// simulasi kendaraan: ada saat jam operasi, kosong di luar jam, lebih banyak saat macet, dan pilihan yang tampil tidak berganti
+{const D=E.data(),ls=(m,r)=>D.lines.filter(l=>l.m===m&&l.r===r),S=E.konteks('2027-01-04'),mrt=ls('mrt',D.lines.find(l=>l.m==='mrt').r),n=(x,T,k=S)=>E.armada(x,T,k).length;
+assert(n(mrt,600)>5);assert.equal(n(mrt,180),0);assert.equal(n(ls('mikro','JAK.110B'),600,E.konteks('2027-01-03')),0);
+const b=ls('nonbrt','6H');assert(n(b,1199)>n(b,720)*1.2);
+const x=E.armada(b,600,S),y=new Set(E.armada(b,601,S,3).map(v=>v.id));for(const v of x)assert(v.t[0]<=600&&v.t.at(-1)>600&&v.t.every((q,i)=>!i||q>v.t[i-1]));
+assert(E.armada(b,600,S,3).filter(v=>v.t.at(-1)>601).every(v=>y.has(v.id)))}
 // tantangan berlevel: tempatnya ada, targetnya bisa dicapai, dan mulai level 2 ada pilihan yang gagal
 {const D=E.data(),ada=new Set(D.lines.flatMap(l=>l.s)),cari=n=>D.places.findIndex((p,i)=>p[0]===n&&ada.has(i));
 E.TAHAP.slice(0,-1).forEach((x,i)=>{const a=cari(x.dari),b=cari(x.ke);assert(a>=0&&b>=0,x.n);const o=E.options(a,b,x.d,x.j),y=o.map(x.cek);assert(y.includes(true),x.n);assert(!i||y.includes(false),x.n+' tanpa pilihan')})}

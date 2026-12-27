@@ -67,6 +67,7 @@ MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak
 ## Pengembangan
 - Ubah tampilan (`src/page.html`) atau aturan tarif (`src/engine.js`), lalu `python3 src/assemble.py`.
 - Tes tarif dan rute: `node src/test.js`.
+- Simulasi kendaraan (tab Rute & Halte): `armada()` di `src/engine.js` menghitung kendaraan yang sedang berjalan dari jadwal; `mulaiArmada()` di `src/page.html` menggerakkannya (1 detik = 1 menit, sekitar 16 ikon per rute). Bukan GPS: belum ditemukan data posisi yang terbuka untuk umum.
 - Tantangan level: daftar `TAHAP` di `src/engine.js`. Satu level terbuka per hari setelah 3 tantangan hari itu selesai dan level sebelumnya berhasil (`bukaLevel` di `src/page.html`). Tes memastikan setiap target bisa dicapai.
 - Keamanan: `assemble.py` memasang Content-Security-Policy dengan sidik tiap skrip. Mengubah `index.html` langsung akan membuat permainan tidak berjalan; selalu ubah `src/` lalu rakit ulang. Alamat server atau gambar baru harus ditambahkan di `assemble.py`.
 - `extract.py`, `build.py`, `region.py`, `official.py`, `shapes.py` mencatat cara data dibuat. Skrip ini butuh unduhan mentah yang tidak disertakan dan path-nya perlu disesuaikan.
