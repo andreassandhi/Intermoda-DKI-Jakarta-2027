@@ -41,6 +41,7 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .slots{display:grid;grid-template-columns:1fr auto 1fr;gap:0 6px;margin-top:6px}.slots>button{align-self:start;margin-top:22px;height:44px;padding:0 10px}.slot{min-width:0}.slot .field input{padding:10px 34px 10px 10px;font-size:14px;font-weight:600;text-overflow:ellipsis;cursor:pointer}.slot .field input::placeholder{font-weight:400}.slot .x{padding:7px 9px;font-size:15px}.slot .mute{font-size:11px}
 .tempat{max-height:max(200px,calc(100vh - 480px));overflow-y:auto;overscroll-behavior:contain;border:1px solid #bcc7d0;border-radius:10px}.tempat>div{padding:10px 12px;border-bottom:1px solid #eee}.tempat>div:last-child{border:0}.tempat small{display:block;color:var(--mute)}.tempat .row{margin:6px 0 0;gap:6px}.tempat .row button{flex:1;padding:8px 6px;font-size:13px;white-space:nowrap}
 #panel{min-width:0}#panel>.card{margin:0 0 10px}
+.foto-toko{position:relative}.foto-toko span{position:absolute;left:8px;bottom:8px;background:#0a4b8c;color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}.sentuh{display:none}@media(pointer:coarse){.sentuh{display:inline-block}}
 .foto{aspect-ratio:4/3;width:100%;display:block;object-fit:cover;background:#dbe2e8;border-radius:10px}
 #jendela{border:0;padding:0;border-radius:16px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 12px 40px #0008;overflow:hidden}
 #jendela[open]{display:flex;flex-direction:column}#jendela::backdrop{background:#13202ecc}
@@ -547,7 +548,7 @@ syarat:['Syarat & Ketentuan',()=>`<div class="kisi">
 <div><h3>3. Isi yang dilarang</h3><p>Iklan dilarang memuat perjudian, pornografi, narkotika, pinjaman ilegal, penipuan, ujaran kebencian, barang atau jasa yang melanggar hukum, pelanggaran hak kekayaan intelektual, penyamaran sebagai pihak lain, serta data pribadi orang lain tanpa izin.</p></div>
 <div><h3>4. Batasan tanggung jawab Pengelola</h3><p>Mengingat layanan ini bersifat gratis dan terbuka, <b>Pengelola tidak bertanggung jawab atas isi iklan yang dipasang oleh pengguna</b>, maupun atas kerugian, sengketa, atau transaksi yang timbul antara pemain dan Pemasang Iklan, sepanjang diperbolehkan oleh peraturan perundang-undangan. Penayangan iklan bukan merupakan rekomendasi atau jaminan dari Pengelola.</p></div>
 <div><h3>5. Peninjauan dan penurunan iklan</h3><p>Pengelola berhak meninjau, menolak, atau menurunkan iklan sewaktu-waktu tanpa pemberitahuan terlebih dahulu. Iklan yang belum ditinjau dapat diturunkan sementara secara otomatis setelah beberapa laporan. Ketentuan ini berlaku pula untuk info dan promo yang dikirimkan pengguna. Setiap orang dapat melaporkan iklan melalui tombol <b>Laporkan</b> pada iklan atau melalui tab <b>Masukan</b>.</p></div>
-<div><h3>6. Data yang ditampilkan</h3><p>Nama usaha, alamat, kontak, lokasi, dan gambar yang dikirimkan akan tampil secara publik dan disimpan pada Google Sheet milik Pengelola. Pemasang Iklan dapat menghapus iklannya melalui perangkat yang digunakan saat memasang.</p></div>
+<div><h3>6. Data yang ditampilkan</h3><p>Foto depan toko wajib disertakan. Lokasi toko dibaca dari data lokasi di foto pada perangkat Pemasang Iklan; data lain di dalam foto tidak ikut dikirim.</p><p>Nama usaha, alamat, kontak, lokasi, foto depan toko, dan gambar yang dikirimkan akan tampil secara publik dan disimpan pada Google Sheet milik Pengelola. Pemasang Iklan dapat menghapus iklannya melalui perangkat yang digunakan saat memasang.</p></div>
 <div><h3>7. Imbauan kepada pemain</h3><p>Pemain diimbau memeriksa kebenaran informasi secara mandiri sebelum bertransaksi, serta tidak memberikan kata sandi, kode OTP, atau data perbankan kepada siapa pun.</p></div>
 <div><h3>8. Tautan afiliasi</h3><p>Pengelola dapat menampilkan tautan afiliasi Shopee yang ditandai "Tautan afiliasi" dan dapat menerima komisi dari pembelian melalui tautan tersebut, tanpa biaya tambahan bagi pembeli. Transaksi sepenuhnya berlangsung antara pembeli, penjual, dan Shopee.</p></div>
 <div><h3>9. Perubahan ketentuan</h3><p>Pengelola dapat mengubah ketentuan ini sewaktu-waktu. Ketentuan yang berlaku adalah versi terakhir yang ditampilkan pada halaman ini.</p></div></div>`],
@@ -799,9 +800,10 @@ function infoToko(a){const b=a.buka?sedangBuka(a.buka):null,m=daftarProduk(a.men
  return`${a.alamat?`<p>${esc(a.alamat)}</p>`:''}${a.buka?`<p>${esc(a.buka)} <b class="${b?'ok':'no'}">${b?'Buka sekarang':'Sedang tutup'}</b></p>`:''}${a.kontak?`<p>${esc(a.kontak)}</p>${tombolWA(a)}`:''}
  ${m.length?`<p><b>${a.kategori==='Makanan & Minuman'?'Menu':'Daftar produk'}</b></p><table class="menu">${m.map(([n,h])=>`<tr><td>${esc(n)}</td><td>${esc(h)}</td></tr>`).join('')}</table>`:''}${a.info?`<p style="white-space:pre-line">ℹ️ ${esc(a.info)}</p>`:''}`}
 // data dari server tidak dipercaya: saring angka, ikon, id
-function rapikan(a){const lat=+a.lat,lon=+a.lon;if(!(lat>-6.9&&lat<-5.8&&lon>106.2&&lon<107.4)||!a.nama)return null;
+const diJabodetabek=(lat,lon)=>lat>-6.9&&lat<-5.8&&lon>106.2&&lon<107.4;
+function rapikan(a){const lat=+a.lat,lon=+a.lon;if(!diJabodetabek(lat,lon)||!a.nama)return null;
  const i=halteTerdekat(lat,lon);return{id:String(a.id).replace(/[^a-z0-9]/gi,''),nama:String(a.nama).slice(0,60),promo:String(a.promo).slice(0,100),alamat:String(a.alamat).slice(0,150),kontak:String(a.kontak).slice(0,60),
-  jam:[24,48,72].includes(+a.jam)?+a.jam:24,lat,lon,i,ikon:IKON.includes(a.ikon)?a.ikon:IKON[0],kategori:KATEGORI.includes(a.kategori)?a.kategori:'Lainnya',shopee:SHOPEE.test(a.shopee||'')?a.shopee:'',buka:BUKA.test(a.buka||'')?a.buka:'',menu:String(a.menu||'').slice(0,1200),info:String(a.info||'').slice(0,400),gambar:!!a.gambar,warna:WARNA,daerah:[P[i][3]],rute:[],user:true}}
+  jam:[24,48,72].includes(+a.jam)?+a.jam:24,lat,lon,i,ikon:IKON.includes(a.ikon)?a.ikon:IKON[0],kategori:KATEGORI.includes(a.kategori)?a.kategori:'Lainnya',shopee:SHOPEE.test(a.shopee||'')?a.shopee:'',buka:BUKA.test(a.buka||'')?a.buka:'',menu:String(a.menu||'').slice(0,1200),info:String(a.info||'').slice(0,400),gambar:!!a.gambar,depan:!!a.depan,warna:WARNA,daerah:[P[i][3]],rute:[],user:true}}
 // tautan afiliasi pengelola: titik di kota penjual bila diketahui & termasuk Jabodetabek, selain itu acak (tetap sama untuk tautan yang sama)
 function rapikanRef(x){if(!x||!SHOPEE.test(x.shopee||'')||!x.nama)return null;
  let h=2166136261;for(const c of x.shopee)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
@@ -822,12 +824,28 @@ let pinLayer;
 const LEBAR=800,TINGGI=600,MAKS_GAMBAR=135000;
 const gambarIklanTersimpan=new Map();
 const gambarLokal=id=>{try{return localStorage.getItem('angkot-gambar-'+id)||''}catch(e){return''}};
-async function ambilGambar(a){
- if(gambarIklanTersimpan.has(a.id))return gambarIklanTersimpan.get(a.id);
+// foto utama = foto depan toko bila ada; produk = gambar produk yang boleh kosong
+async function ambilGambar(a,produk){const k=a.depan&&!produk?a.id+'-depan':a.id;
+ if(gambarIklanTersimpan.has(k))return gambarIklanTersimpan.get(k);
  if(a.urlGambar){const g=(await olahGambar(await unduhShopee(a.urlGambar))).data;gambarIklanTersimpan.set(a.id,g);return g}
- let g=gambarLokal(a.id);
- if(!g&&KONTAK.server)g=(await fetch(KONTAK.server+'?gambar='+a.id).then(r=>r.json())).gambar;
- g=GAMBAR.test(g||'')?g:'';if(g)gambarIklanTersimpan.set(a.id,g);return g}
+ let g=gambarLokal(k);
+ if(!g&&KONTAK.server)g=(await fetch(KONTAK.server+'?gambar='+k).then(r=>r.json())).gambar;
+ g=GAMBAR.test(g||'')?g:'';if(g)gambarIklanTersimpan.set(k,g);return g}
+const simpanFoto=(k,g)=>{gambarIklanTersimpan.set(k,g);try{localStorage.setItem('angkot-gambar-'+k,g)}catch(e){}};
+const fotoUtama=(a,id)=>`<div class="foto-toko"><img class="foto" id="${id}" alt="${a.depan?'Foto depan toko':'Gambar iklan'} ${esc(a.nama)}">${a.depan?'<span>Foto depan toko</span>':''}</div>`;
+const fotoProduk=(a,id)=>a.depan&&a.gambar?`<img class="foto" id="${id}" alt="Gambar produk ${esc(a.nama)}">`:'';
+// lokasi (GPS) dari metadata EXIF foto JPEG, dibaca di perangkat ini -> [lat, lon] atau null
+async function lokasiFoto(file){try{const v=new DataView(await file.slice(0,262144).arrayBuffer());if(v.getUint16(0)!==0xFFD8)return null;
+ for(let p=2;p<v.byteLength-10;p+=2+v.getUint16(p+2)){const tanda=v.getUint16(p);if(tanda>>8!==0xFF||tanda===0xFFDA)return null;
+  if(tanda!==0xFFE1||v.getUint32(p+4)!==0x45786966)continue;
+  const t=p+10,le=v.getUint16(t)===0x4949,u2=o=>v.getUint16(o,le),u4=o=>v.getUint32(o,le);
+  const cari=(ifd,tag)=>{for(let i=0,n=u2(ifd);i<n;i++)if(u2(ifd+2+i*12)===tag)return ifd+2+i*12+8;return 0};
+  const g=cari(t+u4(t+4),0x8825);if(!g)return null;const ifd=t+u4(g);
+  const derajat=(tag,minus)=>{const r=cari(ifd,tag),n=cari(ifd,tag+1);if(!r||!n)return NaN;const o=t+u4(n);
+   return[1,60,3600].reduce((s,k,i)=>s+u4(o+i*8)/(u4(o+i*8+4)||1)/k,0)*(String.fromCharCode(v.getUint8(r))===minus?-1:1)};
+  const lat=derajat(1,'S'),lon=derajat(3,'W');return Number.isFinite(lat)&&Number.isFinite(lon)&&(lat||lon)?[lat,lon]:null}
+ }catch(e){}return null}
+const posisiHP=()=>new Promise(ya=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>ya([p.coords.latitude,p.coords.longitude]),()=>ya(null),{enableHighAccuracy:true,timeout:15000,maximumAge:0}):ya(null));
 // server gambar Shopee mengizinkan dibaca dari halaman web; halaman produknya tidak
 async function unduhShopee(url){if(!GAMBAR_SHOPEE.test(url))throw Error('Alamat gambar harus dari Shopee, misalnya https://down-id.img.susercontent.com/file/…');
  const r=await fetch(url,{referrerPolicy:'no-referrer'}).catch(()=>null);if(!r?.ok)throw Error('Gambar tidak dapat diambil dari Shopee. Simpan gambarnya, lalu unggah lewat Pilih file.');
@@ -850,12 +868,12 @@ async function olahGambar(file,cara){
   for(const q of[.85,.75,.65,.55,.45]){let u=c.toDataURL('image/webp',q);if(!u.startsWith('data:image/webp'))u=c.toDataURL('image/jpeg',q);
    if(u.length<=MAKS_GAMBAR)return{data:u,ket:`${w}×${h} → ${W}×${H}, ${Math.round(u.length*.75/1024)} KB, ${potong?'tepi dipotong sedikit agar pas':'gambar utuh dengan latar buram'}`}}}
  throw Error('Gambar tidak bisa diperkecil. Coba file lain.')}
-function pasangFoto(f,a){const gagal=()=>{if(f.isConnected)f.outerHTML=`<div class="kosong" style="background:${esc(a.warna)}">${esc(a.ikon)}</div><p class="mute" style="padding:0 16px">Gambar tidak bisa dimuat.</p>`};f.onerror=gagal;ambilGambar(a).then(g=>g?f.src=g:gagal(),gagal)}
+function pasangFoto(f,a,produk){if(!f)return;const gagal=()=>{if(f.isConnected)f.outerHTML=`<div class="kosong" style="background:${esc(a.warna)}">${esc(a.ikon)}</div><p class="mute" style="padding:0 16px">Gambar tidak bisa dimuat.</p>`};f.onerror=gagal;ambilGambar(a,produk).then(g=>g?f.src=g:gagal(),gagal)}
 function aksiIklan(e,a,tutup){const x=e.target.dataset.aksi;
  if(x==='tutup')tutup();
  if(x==='rute'){tutup();ruteKeIklan(a)}
  if(x==='lapor'){e.target.disabled=true;kirimServer({jenis:'lapor',id:a.id,nama:a.nama}).then(()=>e.target.textContent='Laporan terkirim',()=>{e.target.disabled=false})}
- if(x==='hapus'&&confirm('Hapus iklan ini?')){const milik=iklanSaya.find(y=>y.id===a.id),buang=()=>{iklanSaya=iklanSaya.filter(y=>y.id!==a.id);iklanServer=iklanServer.filter(y=>String(y.id)!==a.id);simpan('angkot-iklan',iklanSaya);try{localStorage.removeItem('angkot-gambar-'+a.id)}catch(e){}tutup();gambarIklan()};
+ if(x==='hapus'&&confirm('Hapus iklan ini?')){const milik=iklanSaya.find(y=>y.id===a.id),buang=()=>{iklanSaya=iklanSaya.filter(y=>y.id!==a.id);iklanServer=iklanServer.filter(y=>String(y.id)!==a.id);simpan('angkot-iklan',iklanSaya);try{['','-depan'].forEach(s=>localStorage.removeItem('angkot-gambar-'+a.id+s))}catch(e){}tutup();gambarIklan()};
   KONTAK.server?kirimServer({jenis:'hapus',id:a.id,token:milik.token}).then(buang,()=>alert('Gagal menghubungi server, coba lagi.')):buang()}}
 // ===== HALAMAN TOKO: klik iklan = peta ke titik toko + trayek yang lewat; semua informasinya di samping =====
 // Iklan contoh dan tautan afiliasi tidak punya alamat nyata, dan saat perjalanan berlangsung peta sedang dipakai: pakai jendela
@@ -870,7 +888,7 @@ function petaToko(a,k){bukaPeta();document.body.classList.remove('trip');adLayer
 const TRAYEK_TOKO=12;
 function pilihTrayekToko(a,k){const b=document.querySelector(`#toko [data-tr="${CSS.escape(k)}"]`),mati=b?.classList.contains('on');document.querySelectorAll('#toko [data-tr]').forEach(x=>x.classList.toggle('on',x===b&&!mati));petaToko(a,mati?'':k)}
 function bukaToko(a){if(trip||!$('#res'))home();petaToko(a);const h=akses(a),milik=iklanSaya.some(x=>x.id===a.id),R=$('#res');document.body.classList.add('ada-rute');
- R.innerHTML=`<div class="card" id="toko">${a.gambar?`<img class="foto" id="t-foto" alt="Gambar iklan ${esc(a.nama)}">`:''}<p class="row"><span class="kat">${esc(a.kategori)}</span> ${tandaIklan(a)}</p><h2>${esc(a.ikon)} ${esc(a.nama)}</h2><p>${esc(a.promo)}</p>${infoToko(a)}
+ R.innerHTML=`<div class="card" id="toko">${a.depan||a.gambar?fotoUtama(a,'t-foto'):''}<p class="row"><span class="kat">${esc(a.kategori)}</span> ${tandaIklan(a)}</p><h2>${esc(a.ikon)} ${esc(a.nama)}</h2><p>${esc(a.promo)}</p>${fotoProduk(a,'t-produk')}${infoToko(a)}
  ${a.shopee?`<a class="shopee" href="${esc(a.shopee)}" target="_blank" rel="noopener noreferrer nofollow sponsored">Buka di Shopee</a>`:''}
  <p class="row actions"><button class="pri" data-aksi="rute">Cari rute ke sini</button><button data-aksi="tutup">${panel==='iklan'?'← Etalase':'Tutup'}</button></p>
  <h3>Trayek menuju lokasi (${h.trayek.length})</h3>${h.trayek.length?`<div class="trayek pendek">${h.trayek.slice(0,TRAYEK_TOKO).map(x=>`<div class="item"><button data-tr="${esc(x.k)}">${chip(x.l)} <small style="display:inline">${esc(x.l.n)}</small><small>Turun di ${name(x.i)}, jalan kaki sekitar ${Math.round(x.d/10)*10} m</small></button></div>`).join('')}</div><p class="mute">Ketuk trayek untuk menyorotnya di peta.</p>`:`<p>Tidak ada trayek yang berhenti dalam ${JANGKAUAN} m.</p>`}
@@ -878,32 +896,32 @@ function bukaToko(a){if(trip||!$('#res'))home();petaToko(a);const h=akses(a),mil
  const tutup=()=>{R.innerHTML='';document.body.classList.remove('ada-rute');if(panel==='iklan')bukaPanel('iklan');else showNetwork()};
  $('#toko').onclick=e=>{const k=e.target.closest('[data-tr]')?.dataset.tr;if(k){pilihTrayekToko(a,k);if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'});return}
   if(e.target.dataset.aksi==='rute'){R.innerHTML='';document.body.classList.remove('ada-rute');return ruteKeIklan(a)}aksiIklan(e,a,tutup)};
- if(a.gambar)pasangFoto($('#t-foto'),a);$(innerWidth<960?'#peta':'#res').scrollIntoView({behavior:'smooth',block:innerWidth<960?'start':'nearest'})}
+ pasangFoto($('#t-foto'),a);pasangFoto($('#t-produk'),a,true);$(innerWidth<960?'#peta':'#res').scrollIntoView({behavior:'smooth',block:innerWidth<960?'start':'nearest'})}
 // ===== JENDELA IKLAN: satu untuk semua iklan; selama terbuka, peta & tombol lain terkunci =====
 function bukaIklan(a,{d,i,tinjau}={}){
  const j=$('#jendela');if(j.open)return;
  const ak=a?akses(a):{trayek:[]};
  const milik=a&&!tinjau&&iklanSaya.find(x=>x.id===a.id),dekat=i??a?.i;
- j.innerHTML=a?`<div class="gulir">${a.gambar?`<img class="foto" id="j-foto" alt="Gambar iklan ${esc(a.nama)}">`:`<div class="kosong" style="background:${esc(a.warna)}">${esc(a.ikon)}</div>`}
+ j.innerHTML=a?`<div class="gulir">${a.depan||a.gambar?fotoUtama(a,'j-foto'):`<div class="kosong" style="background:${esc(a.warna)}">${esc(a.ikon)}</div>`}
   <div class="isi"><span class="kat">${esc(a.kategori)}</span> ${tinjau?`<span class="tag">PRATINJAU PENGELOLA · status: ${esc(tinjau)}</span>`:tandaIklan(a)}<h2 id="j-nama">${esc(a.nama)}</h2><p>${esc(a.promo)}</p>
-  ${infoToko(a)}${a.ref?`${a.toko?`<p>${esc(a.toko)}</p>`:''}<p class="mute">${esc(lokasiRef(a))}</p>`:dekat===undefined?'':`<p class="mute">Dekat ${name(dekat)}</p>`}
+  ${fotoProduk(a,'j-produk')}${infoToko(a)}${a.ref?`${a.toko?`<p>${esc(a.toko)}</p>`:''}<p class="mute">${esc(lokasiRef(a))}</p>`:dekat===undefined?'':`<p class="mute">Dekat ${name(dekat)}</p>`}
   ${!a.ref&&ak.trayek.length?`<p><b>Trayek menuju lokasi</b><br>${chipTrayek(ak.trayek,10)}</p>`:''}${d===undefined?'':infoDiskon(a,d)}
   ${d===undefined&&!tinjau&&!a.ref&&(ak.tujuan!==undefined||ak.trayek.length)?`<p class="row actions"><button data-aksi="rute">${ak.tujuan!==undefined?`Rute ke sini (halte ${name(ak.tujuan)})`:'Lihat trayeknya di peta'}</button></p>`:''}${a.shopee?`<a class="shopee" href="${esc(a.shopee)}" target="_blank" rel="noopener noreferrer nofollow sponsored">Buka di Shopee</a>`:''}${a.ref?'<p class="mute">Tautan afiliasi: pengelola permainan dapat menerima komisi dari pembelian melalui tautan ini, tanpa biaya tambahan bagi pembeli. Harga dan ketersediaan mengikuti Shopee.</p>':a.user?'<p class="mute">Isi iklan sepenuhnya merupakan tanggung jawab pemasang. Pengelola permainan tidak memeriksa atau menjamin kebenarannya.</p>':''}</div></div>
   <div class="kaki">${milik?'<button data-aksi="hapus">Hapus iklan saya</button>':a.user&&!a.ref&&!tinjau&&KONTAK.server?'<button data-aksi="lapor">Laporkan</button>':''}<button class="pri" data-aksi="tutup" autofocus>Tutup iklan</button></div>`
   :`<div class="isi"><h2 id="j-nama">Slot iklan tersedia</h2><p>Punya usaha di sekitar ${i===undefined?'rute ini':name(i)}? Pasang iklannya di sini, gratis.</p></div><div class="kaki"><button data-aksi="tutup">Tutup</button><button class="pri" data-aksi="pasang" autofocus>Pasang iklan</button></div>`;
  j.onclick=e=>{if(e.target.dataset.aksi==='pasang'){j.close();return pasangDi(i)}aksiIklan(e,a,()=>j.close())};
  j.showModal();
- if(a?.gambar)pasangFoto($('#j-foto'),a);
+ if(a){pasangFoto($('#j-foto'),a);pasangFoto($('#j-produk'),a,true)}
 }
 async function tinjauIklan(){const m=location.hash.match(/^#tinjau=([a-z0-9]+)\.([a-z0-9]+)$/i);if(!m||!KONTAK.server)return;
  const r=await kirimServer({jenis:'tinjau',id:m[1],token:m[2]}).catch(()=>({pesan:'Gagal menghubungi server.'})),a=r.ok&&rapikan(r.iklan);
  if(!a)return alert(r.pesan||'Iklan tidak bisa dibuka.');
- if(GAMBAR.test(r.gambar))gambarIklanTersimpan.set(a.id,r.gambar);
+ if(GAMBAR.test(r.gambar))gambarIklanTersimpan.set(a.id,r.gambar);if(GAMBAR.test(r.depan))gambarIklanTersimpan.set(a.id+'-depan',r.depan);
  map.setView([a.lat,a.lon],16);bukaIklan(a,{tinjau:r.status})}
 // tautan khusus pengelola dari email: lihat kiriman, biarkan tayang, atau turunkan
 async function kurasiEmail(){const m=location.hash.match(/^#kurasi=(iklan|info)\.([a-z0-9]+)\.([a-f0-9]{32})$/i);if(!m||!KONTAK.server)return;
  const D=$('#d-info'),minta=putusan=>kirimServer({jenis:'kurasi',apa:m[1],id:m[2],kunci:m[3],putusan}).catch(()=>({pesan:'Gagal menghubungi server. Coba lagi.'}));
- const isi=(r,kabar)=>{D.innerHTML=`<h2>Kurasi ${m[1]}</h2><div class="gulir">${r.ok?`<p>Status: <b>${esc(r.status)}</b></p>${GAMBAR.test(r.gambar)?`<img class="foto" alt="Gambar iklan" src="${r.gambar}">`:''}<table>${r.isi.filter(x=>x[1]).map(x=>`<tr><th>${esc(x[0])}</th><td style="overflow-wrap:anywhere">${esc(x[1])}</td></tr>`).join('')}</table>`:`<p class="no">${esc(r.pesan||'Kiriman tidak bisa dibuka.')}</p>`}<p role="status"><b>${kabar||''}</b></p></div><p class="row actions">${r.ok?'<button class="pri" data-p="layak">✅ Tayangkan</button><button data-p="tolak">Turunkan</button>':''}<button data-p="tutup">Tutup</button></p>`;
+ const isi=(r,kabar)=>{D.innerHTML=`<h2>Kurasi ${m[1]}</h2><div class="gulir">${r.ok?`<p>Status: <b>${esc(r.status)}</b></p>${GAMBAR.test(r.depan)?`<div class="foto-toko"><img class="foto" alt="Foto depan toko" src="${r.depan}"><span>Foto depan toko</span></div>`:''}${GAMBAR.test(r.gambar)?`<img class="foto" alt="Gambar iklan" src="${r.gambar}">`:''}<table>${r.isi.filter(x=>x[1]).map(x=>`<tr><th>${esc(x[0])}</th><td style="overflow-wrap:anywhere">${esc(x[1])}</td></tr>`).join('')}</table>`:`<p class="no">${esc(r.pesan||'Kiriman tidak bisa dibuka.')}</p>`}<p role="status"><b>${kabar||''}</b></p></div><p class="row actions">${r.ok?'<button class="pri" data-p="layak">✅ Tayangkan</button><button data-p="tolak">Turunkan</button>':''}<button data-p="tutup">Tutup</button></p>`;
   D.onclick=async e=>{const p=e.target.dataset.p;if(!p)return;if(p==='tutup'){history.replaceState(null,'',location.pathname);return D.close()}
    D.querySelectorAll('button').forEach(x=>x.disabled=true);const j=await minta(p);isi(j.ok?j:{...r,ok:r.ok},j.ok?(p==='layak'?'Tersimpan: tampil untuk semua pemain.':'Tersimpan: tidak tampil lagi.'):esc(j.pesan||'Gagal menyimpan.'))}};
  D.innerHTML='<p>Memuat kiriman…</p>';if(!D.open)D.showModal();isi(await minta())}
@@ -982,7 +1000,7 @@ function isiDaftar(){const box=$('#d-iklan');if(!box)return;
  muatFoto(tampil,box)}
 // foto dimuat bergiliran (3 sekaligus), hanya untuk halaman yang sedang dilihat
 let giliranFoto=0;
-async function muatFoto(daftar,box){const no=++giliranFoto,antre=daftar.map((a,n)=>({a,n})).filter(x=>x.a.gambar);
+async function muatFoto(daftar,box){const no=++giliranFoto,antre=daftar.map((a,n)=>({a,n})).filter(x=>x.a.depan||x.a.gambar);
  const kerja=async()=>{for(let x;no===giliranFoto&&(x=antre.shift());){const g=await ambilGambar(x.a).catch(()=>'');if(no!==giliranFoto)return;
   const m=g&&box.querySelector(`[data-n="${x.n}"] .muka`);if(m){const im=new Image();im.alt='';im.onload=()=>m.replaceChildren(im);im.src=g}}};
  await Promise.all([kerja(),kerja(),kerja()])}
@@ -1025,7 +1043,8 @@ function setForm(rute,stops,kunci=''){const box=$('#isian');
 function aturForm(buka){if(document.body.classList.contains('form-buka')===buka)return;document.body.classList.toggle('form-buka',buka);if(buka)petaForm.invalidateSize();if(panel==='iklan')isiDaftar()}
 function bukaForm(gulir=true){formIklan.open=true;aturForm(true);if(gulir)setTimeout(()=>formIklan.scrollIntoView(),60)}
 function pasangDi(i){bukaPanel('iklan',true);bukaForm(false);if(i!==undefined)pilihTitik([P[i][1],P[i][2]],labelOf.get(i));setTimeout(()=>formIklan.scrollIntoView(),60)}
-function pilihTitik(pos,halte=''){titik=pos;$('#i-halte').value=halte;info('i-halte');
+let asalTitik='',titikFoto=null;   // dari mana titik toko: foto, posisi HP, atau ditandai sendiri
+function pilihTitik(pos,halte='',asal){titik=pos;asalTitik=asal||'ditandai sendiri'+(titikFoto?`, ${Math.round(jarak(pos,titikFoto))} m dari lokasi foto`:', foto tanpa lokasi');$('#i-halte').value=halte;info('i-halte');
  pinForm?pinForm.setLatLng(pos):pinForm=L.marker(pos,{icon:L.divIcon({className:'flag',html:'📍',iconSize:[34,34],iconAnchor:[17,34]}),interactive:false});pinForm.addTo(petaForm);
  petaForm.setView(pos,Math.max(petaForm.getZoom(),15));$('#i-pos').textContent=`✅ Titik ditandai, dekat ${P[halteTerdekat(...pos)][0]}`}
 function buatForm(){
@@ -1039,8 +1058,8 @@ function buatForm(){
   <label for="i-menu">Daftar produk atau menu: satu baris satu produk, pisahkan harga dengan tanda | (boleh kosong)</label><textarea id="i-menu" rows="4" maxlength="1200" placeholder="Nasi uduk | 15000&#10;Es teh manis | 5000"></textarea>
   <label for="i-info">Informasi lain: parkir, cara bayar, pesan antar (boleh kosong)</label><textarea id="i-info" rows="2" maxlength="400"></textarea>
   ${isi('i-shopee','Link Shopee (boleh kosong)',500)}
-  <label for="i-gambar">Gambar iklan (boleh kosong)</label><input type="file" id="i-gambar" accept="image/jpeg,image/png,image/webp">
-  <label for="i-alamat-gambar">Atau gambar dari Shopee: tempel gambar atau alamat gambarnya di sini</label><input id="i-alamat-gambar" maxlength="300" placeholder="https://down-id.img.susercontent.com/file/…">
+  <label for="i-gambar">Gambar produk (boleh kosong)</label><input type="file" id="i-gambar" accept="image/jpeg,image/png,image/webp">
+  <label for="i-alamat-gambar">Atau gambar produk dari Shopee: tempel gambar atau alamat gambarnya di sini</label><input id="i-alamat-gambar" maxlength="300" placeholder="https://down-id.img.susercontent.com/file/…">
   <p class="mute">Di halaman produk Shopee, klik kanan foto produk lalu pilih <b>Salin gambar</b> atau <b>Salin alamat gambar</b>. Di HP, simpan fotonya lalu unggah lewat Pilih file. Ukurannya diseragamkan otomatis.</p>
   <ul class="aturan"><li>JPG, PNG, atau WebP, maksimal 15 MB, minimal 400×300 piksel.</li><li>Paling bagus mendatar 4:3 (800×600). Ukuran lain disesuaikan otomatis.</li><li>Pakai foto milik sendiri. Tanpa konten dewasa, judi, atau data pribadi orang lain.</li></ul>
   <div id="i-pratinjau" hidden><img class="foto" alt="Pratinjau gambar iklan"><p class="mute"></p>
@@ -1049,7 +1068,13 @@ function buatForm(){
   <div id="i-galat" role="alert"></div>
   <label for="i-ikon">Logo di peta</label><select id="i-ikon">${IKON.map(x=>`<option>${x}</option>`).join('')}</select>
   <label for="i-jam">Lama voucher berlaku</label><select id="i-jam"><option value="24">24 jam</option><option value="48">48 jam</option><option value="72">72 jam</option></select>
-  ${field('i-halte','Lokasi toko: ketik halte terdekat, atau ketuk titiknya di peta')}
+  <h3>Foto depan toko dan lokasinya</h3>
+  <p class="mute">Foto depan toko <b>wajib</b>, supaya pemain mengenali toko yang dikunjungi. Lokasi toko diisi otomatis dari data lokasi (GPS) di foto. Usahakan papan nama terlihat, tanpa wajah orang atau pelat nomor.</p>
+  <p class="row"><button type="button" class="sentuh" id="i-ambil">Ambil foto sekarang</button><button type="button" id="i-pilih">Pilih foto depan toko</button></p>
+  <input type="file" id="i-kamera" accept="image/jpeg,image/png,image/webp" capture="environment" hidden><input type="file" id="i-depan" accept="image/jpeg,image/png,image/webp" hidden>
+  <div class="foto-toko" id="i-depan-lihat" hidden><img class="foto" alt="Pratinjau foto depan toko"><span>Foto depan toko</span></div><p id="i-depan-ket" role="status"></p>
+  ${field('i-halte','Titik toko: periksa di peta. Bisa digeser dengan mengetuk peta atau mengetik halte terdekat')}
+  <p class="row"><button type="button" id="i-gps">Pakai lokasi saya sekarang</button></p>
   <div id="i-map"></div><p class="mute" id="i-pos"></p>
   <label class="setuju"><input type="checkbox" id="i-setuju"> <span>Saya telah membaca dan menyetujui Syarat dan Ketentuan, serta bertanggung jawab penuh atas isi iklan ini.</span></label>
   <p class="row"><button type="button" id="i-syarat">Baca Syarat dan Ketentuan</button></p><dialog id="d-syarat" class="lembar" aria-label="Syarat dan Ketentuan"><div class="gulir">${BAB.syarat[1]()}</div><p class="row"><button type="button" class="pri" id="i-tutup-syarat">Tutup</button></p></dialog>
@@ -1072,6 +1097,21 @@ function buatForm(){
   $('#i-galat').innerHTML='<p class="mute">Mengambil gambar…</p>';
   try{const b=await unduhShopee(u);if(no!==urutan)return;$('#i-gambar').value='';tempelan=b;olah()}catch(x){if(no===urutan)$('#i-galat').innerHTML=`<p class="no">${esc(x.message)}</p>`}};
  $('#i-gambar').onchange=()=>{tempelan=null;A.value='';olah()};$('#i-cara').onchange=olah;$('#i-buang').onclick=()=>{$('#i-gambar').value='';A.value='';tempelan=null;olah()};
+ let depanIsi='',giliran=0;
+ const ketFoto=(t,k='')=>{$('#i-depan-ket').className=k;$('#i-depan-ket').textContent=t};
+ const buangDepan=()=>{giliran++;if(/^(metadata|posisi HP saat)/.test(asalTitik)){asalTitik='';lepas()}depanIsi='';titikFoto=null;$('#i-depan-lihat').hidden=true;ketFoto('')};
+ const olahDepan=async(file,kamera)=>{if(!file)return;buangDepan();const no=giliran;ketFoto('Membaca foto…');
+  try{const g=await olahGambar(file),lok=await lokasiFoto(file);if(no!==giliran)return;
+   if(lok&&!diJabodetabek(...lok))throw Error('Foto ini diambil di luar wilayah Jabodetabek. Pakai foto depan toko yang lain.');
+   depanIsi=g.data;$('#i-depan-lihat').hidden=false;$('#i-depan-lihat img').src=g.data;
+   if(lok){titikFoto=lok;pilihTitik(lok,'','metadata foto');return ketFoto('✅ Lokasi toko diambil dari foto. Periksa titiknya di peta.','ok')}
+   if(kamera){ketFoto('Foto tersimpan. Meminta lokasi HP Anda…');const p=await posisiHP();if(no!==giliran)return;
+    if(p&&diJabodetabek(...p)){pilihTitik(p,'','posisi HP saat memotret');return ketFoto('✅ Lokasi toko diambil dari posisi HP saat memotret. Periksa titiknya di peta.','ok')}}
+   ketFoto('Foto ini tidak menyimpan lokasi. Tandai titik toko di bawah: ketuk peta, ketik halte terdekat, atau pakai lokasi Anda bila sedang di toko.','no')
+  }catch(x){if(no===giliran){buangDepan();ketFoto(x.message,'no')}}};
+ [['i-ambil','i-kamera',true],['i-pilih','i-depan',false]].forEach(([b,f,kamera])=>{$('#'+b).onclick=()=>$('#'+f).click();$('#'+f).onchange=e=>{const x=e.target.files[0];olahDepan(x,kamera);e.target.value=''}});
+ $('#i-gps').onclick=async e=>{const b=e.target;b.disabled=true;$('#i-pos').textContent='Mencari lokasi Anda…';const p=await posisiHP();b.disabled=false;
+  if(p&&diJabodetabek(...p))pilihTitik(p,'','posisi HP');else $('#i-pos').textContent=p?'Lokasi Anda di luar wilayah Jabodetabek.':'Lokasi tidak didapat. Izinkan akses lokasi di browser, atau ketuk titiknya di peta.'};
  $('#i-syarat').onclick=()=>$('#d-syarat').showModal();$('#i-tutup-syarat').onclick=()=>$('#d-syarat').close();
  $('#i-kirim').onclick=async e=>{const v=id=>$('#'+id).value.trim(),h=$('#h-iklan'),gagal=t=>h.innerHTML=`<p class="no">${esc(t)}</p>`,btn=e.target;
   const pos=titik;
@@ -1083,20 +1123,21 @@ function buatForm(){
   if(shopee&&!SHOPEE.test(shopee))return gagal('Link harus dari Shopee, misalnya https://shopee.co.id/namatoko atau https://id.shp.ee/…');
   if(($('#i-gambar').files[0]||tempelan||A.value.trim())&&!gambarIsi)return gagal('Gambar belum siap. Tunggu sebentar, atau hapus gambarnya.');
   if(v('i-hari')&&!(v('i-buka')&&v('i-tutup')))return gagal('Isi jam buka dan jam tutup.');
-  if(!pos)return gagal('Tentukan lokasi toko: pilih halte dari saran, atau ketuk titiknya di peta.');
+  if(!depanIsi)return gagal('Tambahkan foto depan toko dulu.');
+  if(!pos)return gagal('Tentukan titik toko: ketuk peta, atau pilih halte dari saran.');
   if(!$('#i-setuju').checked)return gagal('Mohon baca dan setujui Syarat dan Ketentuan terlebih dahulu.');
   const acak=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
-  const iklan={id:acak(),nama:v('i-usaha'),promo:v('i-promo'),alamat:v('i-alamat'),kontak:[wa&&'WhatsApp +'+wa,v('i-kontak')].filter(Boolean).join(', '),jam:+v('i-jam'),lat:pos[0],lon:pos[1],ikon:v('i-ikon'),kategori:v('i-kat'),shopee,buka:v('i-hari')&&`${v('i-hari')} ${v('i-buka').replace(':','.')}–${v('i-tutup').replace(':','.')}`,menu:v('i-menu'),info:v('i-info'),gambar:gambarIsi},token=acak();
+  const iklan={id:acak(),nama:v('i-usaha'),promo:v('i-promo'),alamat:v('i-alamat'),kontak:[wa&&'WhatsApp +'+wa,v('i-kontak')].filter(Boolean).join(', '),jam:+v('i-jam'),lat:pos[0],lon:pos[1],ikon:v('i-ikon'),kategori:v('i-kat'),shopee,buka:v('i-hari')&&`${v('i-hari')} ${v('i-buka').replace(':','.')}–${v('i-tutup').replace(':','.')}`,menu:v('i-menu'),info:v('i-info'),gambar:gambarIsi,depan:depanIsi,asal:asalTitik},token=acak();
   if(!rapikan(iklan))return gagal('Titik di luar wilayah Jabodetabek.');
   btn.disabled=true;
   if(KONTAK.server){try{const j=await kirimServer({jenis:'iklan',iklan,token});if(!j.ok){btn.disabled=false;return gagal(j.pesan||'Iklan ditolak server.')}}
    catch(x){btn.disabled=false;return gagal('Gagal menghubungi server, coba lagi.')}}
-  iklanSaya.push({...iklan,gambar:!!iklan.gambar,token});if(iklan.gambar){gambarIklanTersimpan.set(iklan.id,iklan.gambar);try{localStorage.setItem('angkot-gambar-'+iklan.id,iklan.gambar)}catch(e){}}
-  if(KONTAK.server)iklanServer=[...iklanServer,{...iklan,gambar:!!iklan.gambar}];
+  const ringan={...iklan,gambar:!!iklan.gambar,depan:true};iklanSaya.push({...ringan,token});simpanFoto(iklan.id+'-depan',iklan.depan);if(iklan.gambar)simpanFoto(iklan.id,iklan.gambar);
+  if(KONTAK.server)iklanServer=[...iklanServer,ringan];
   simpan('angkot-iklan',iklanSaya);gambarIklan();
   h.innerHTML=`<p class="ok">✅ ${KONTAK.server?'Iklan berhasil dikirim dan telah tayang untuk semua pemain.':'Iklan tayang di perangkat ini.'}</p>`;
   bukaIklan(rapikan(iklan));
-  ['i-usaha','i-promo','i-alamat','i-wa','i-kontak','i-kat','i-hari','i-menu','i-info','i-shopee','i-gambar','i-alamat-gambar','i-halte'].forEach(id=>$('#'+id).value='');$('#i-jam-buka').hidden=true;tempelan=null;olah();lepas();info('i-halte');$('#i-setuju').checked=false;btn.disabled=false};
+  ['i-usaha','i-promo','i-alamat','i-wa','i-kontak','i-kat','i-hari','i-menu','i-info','i-shopee','i-gambar','i-alamat-gambar','i-halte'].forEach(id=>$('#'+id).value='');$('#i-jam-buka').hidden=true;tempelan=null;olah();buangDepan();lepas();info('i-halte');$('#i-setuju').checked=false;btn.disabled=false};
 }
 function masukan(){
  const rute=[...uniqRoutes].map(([k,l])=>`${labelRute([l])} · ${l.n}`);

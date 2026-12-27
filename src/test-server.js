@@ -12,18 +12,18 @@ const c=vm.createContext({SpreadsheetApp:{newDataValidation:()=>{const v={requir
   UrlFetchApp:{fetch:u=>{if(!(u in rss))throw Error('mati');return{getResponseCode:()=>200,getContentText:()=>rss[u]}}}});
 vm.runInContext(fs.readFileSync(path.join(__dirname,'server.gs'),'utf8'),c);
 const get=()=>JSON.parse(c.doGet()).ads,gbr=id=>JSON.parse(c.doGet({parameter:{gambar:id}})).gambar,post=d=>JSON.parse(c.doPost({postData:{contents:JSON.stringify(d)}}));
-const iklan={id:'12345678',nama:'Uji',promo:'10-12',alamat:'=1+1',kontak:'081234567890',jam:48,lat:-6.2,lon:106.8,ikon:'☕',kategori:'Jasa',shopee:'https://shopee.co.id/toko?a=1',buka:'Setiap hari 08.00–21.00',menu:'=Nasi uduk | 15000\nEs teh | 5000',info:'0812'};
 const foto='data:image/jpeg;base64,/9j/'+'A'.repeat(44973)+'+=/1'.replace('=','B')+'C'.repeat(60000);   // potongan sel ke-2 dimulai di tengah
+const iklan={id:'12345678',nama:'Uji',promo:'10-12',alamat:'=1+1',kontak:'081234567890',jam:48,lat:-6.2,lon:106.8,ikon:'☕',kategori:'Jasa',shopee:'https://shopee.co.id/toko?a=1',buka:'Setiap hari 08.00–21.00',menu:'=Nasi uduk | 15000\nEs teh | 5000',info:'0812',depan:foto};
 assert.deepStrictEqual(get(),[]);
 assert(post({jenis:'iklan',iklan:{...iklan,gambar:foto},token:'0099'}).ok);
 assert.equal(S.iklan[1][14],'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/#tinjau=12345678.0099');
-{const t=post({jenis:'tinjau',id:iklan.id,token:'0099'});assert(t.ok&&t.gambar===foto&&t.status==='Tayang otomatis')}
+{const t=post({jenis:'tinjau',id:iklan.id,token:'0099'});assert(t.ok&&t.gambar===foto&&t.depan===foto&&t.status==='Tayang otomatis')}
 assert(!post({jenis:'tinjau',id:iklan.id,token:'salah'}).ok);
 const status=v=>{S.iklan[1][11]=v};
 assert.equal(S.iklan[1][11],'Tayang otomatis');assert.equal(get().length,1);assert.equal(gbr(iklan.id),foto);   // langsung tampil
-status('Menunggu');assert.deepStrictEqual(get(),[]);assert.equal(gbr(iklan.id),'');  // disembunyikan pengelola: gambar pun tidak bocor
+status('Menunggu');assert.deepStrictEqual(get(),[]);assert.equal(gbr(iklan.id),'');assert.equal(gbr(iklan.id+'-depan'),'');  // disembunyikan pengelola: gambar pun tidak bocor
 status('Tidak layak');assert.deepStrictEqual(get(),[]);status('Layak tayang');
-assert.deepStrictEqual(get(),[{...iklan,gambar:true}]);assert.equal(gbr(iklan.id),foto);assert.equal(gbr('id'),'');                                             // kembali utuh, nol depan tetap, tanpa '
+assert.deepStrictEqual(get(),[{...iklan,gambar:true,depan:true}]);assert.equal(gbr(iklan.id+'-depan'),foto);assert.equal(gbr(iklan.id),foto);assert.equal(gbr('id'),'');                                             // kembali utuh, nol depan tetap, tanpa '
 assert(!post({jenis:'iklan',iklan,token:'xxxx'}).ok);                                 // id ganda
 assert(!post({jenis:'iklan',iklan:{...iklan,id:'bbbbbb',nama:'Slot gacor'},token:'xxxx'}).ok);
 assert(!post({jenis:'iklan',iklan:{...iklan,id:'cccccc',lat:0},token:'xxxx'}).ok);
@@ -31,7 +31,7 @@ assert(!post({jenis:'iklan',iklan:{...iklan,id:'dddddd',kontak:' '},token:'xxxx'
 const tolak=(ubah,pesan,token='xxxx')=>{const j=post({jenis:'iklan',iklan:{...iklan,id:'eeeeee',...ubah},token});assert(!j.ok&&j.pesan.includes(pesan),pesan)};
 tolak({shopee:'https://shopee.co.id.jahat.com/x'},'Shopee');tolak({shopee:'https://shopee.co.id@jahat.com'},'Shopee');tolak({shopee:'javascript:alert(1)'},'Shopee');
 tolak({gambar:'data:image/svg+xml;base64,AAAA'},'Gambar');tolak({gambar:'data:image/jpeg;base64,/9j/'+'A'.repeat(140000)},'Gambar');
-tolak({id:'a")&IMPORTXML("'},'Kode');tolak({},'Kode','x")');tolak({buka:'kapan saja'},'Jam buka');tolak({menu:'Chip poker'},'terlarang');
+tolak({depan:''},'wajib');tolak({depan:'data:image/svg+xml;base64,AAAA'},'depan toko');tolak({id:'a")&IMPORTXML("'},'Kode');tolak({},'Kode','x")');tolak({buka:'kapan saja'},'Jam buka');tolak({menu:'Chip poker'},'terlarang');
 {const k=f=>fs.readFileSync(path.join(__dirname,f),'utf8').match(/BUKA ?= ?(\/\^.+?\$\/);/)[1].replace(/[()]/g,'');assert.equal(k('page.html'),k('server.gs'))}   // pola jam buka sama
 {const h=fs.readFileSync(path.join(__dirname,'page.html'),'utf8'),k=t=>t.match(/KATEGORI ?= ?(\[[^\]]+\])/)[1];assert.equal(k(h),k(fs.readFileSync(path.join(__dirname,'server.gs'),'utf8')))}   // daftar kategori sama
 assert(!post({jenis:'hapus',id:iklan.id,token:'99'}).ok);assert.equal(get().length,1); // token salah

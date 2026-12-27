@@ -3,7 +3,7 @@
 //   Execute as: Me · Who has access: Anyone. Salin URL /exec ke "server" di src/kontak.json.
 // Setelah ditempel, pilih fungsi "siapkan" lalu klik Run sekali.
 // Iklan baru langsung tampil dengan status "Tayang otomatis". Pilih "Tidak layak" di kolom "status" untuk menurunkannya.
-var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','status','kategori','shopee','pratinjau','buka','menu','info'],
+var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','status','kategori','shopee','pratinjau','buka','menu','info','asal_lokasi'],
              masukan:['waktu','rute','nilai','pesan'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
              referal:['link','produk','harga','toko','kategori','kota','gambar','status'],   // tautan afiliasi pengelola, diisi sendiri
              info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal'],
@@ -42,8 +42,8 @@ function kurasi(d){
   var r=baris(jenis),i=r.map(function(x){return String(x.id)}).indexOf(id);if(i<0)return {ok:false,pesan:'Kiriman ini sudah tidak ada (mungkin sudah lewat tanggalnya).'};
   if(d.putusan){if(String(r[i].status)===DIHAPUS)return {ok:false,pesan:'Iklan ini sudah dihapus pemiliknya.'};
     r[i].status=d.putusan==='layak'?(jenis==='iklan'?LAYAK:TAYANG):(jenis==='iklan'?TOLAK:SEMBUNYI);sheet(jenis).getRange(i+2,KOLOM[jenis].indexOf('status')+1).setValue(r[i].status)}
-  var x=r[i],baca=jenis==='iklan'?[['Nama',x.nama],['Promo',x.promo],['Kategori',x.kategori],['Alamat',x.alamat],['Kontak',x.kontak],['Shopee',x.shopee],['Jam buka',x.buka],['Produk',x.menu],['Info lain',x.info]]:[['Judul',x.judul],['Jenis',x.jenis],['Berlaku sampai',tglSel(x.sampai)],['Tautan',x.url]];
-  return {ok:true,status:String(x.status),isi:baca.map(function(y){return [y[0],String(y[1])]}),gambar:jenis==='iklan'?bacaGambar(id):''}}
+  var x=r[i],baca=jenis==='iklan'?[['Nama',x.nama],['Promo',x.promo],['Kategori',x.kategori],['Alamat',x.alamat],['Kontak',x.kontak],['Shopee',x.shopee],['Jam buka',x.buka],['Produk',x.menu],['Info lain',x.info],['Titik di peta',x.lat+', '+x.lon],['Asal lokasi',x.asal_lokasi||'']]:[['Judul',x.judul],['Jenis',x.jenis],['Berlaku sampai',tglSel(x.sampai)],['Tautan',x.url]];
+  return {ok:true,status:String(x.status),isi:baca.map(function(y){return [y[0],String(y[1])]}),gambar:jenis==='iklan'?bacaGambar(id):'',depan:jenis==='iklan'?bacaGambar(id+'-depan'):''}}
 
 // ===== INFO & PROMO KIRIMAN WARGA =====
 // Tautan ke media dan situs resmi langsung tampil; tautan lain menunggu persetujuan lewat email.
@@ -157,22 +157,24 @@ function infoTayang(){var kini=tgl(new Date());return baris('info').filter(funct
 
 // gambar disimpan terpisah supaya daftar iklan tetap ringan; hanya dibaca saat iklannya dibuka
 function idGambar(){var s=sheet('gambar');return s.getRange(1,1,s.getLastRow(),1).getValues().map(function(r){return String(r[0])})}
+// foto depan toko (wajib) memakai kode id + '-depan'; id iklan sendiri = gambar produk (boleh kosong)
+function simpanGambar(id,g){sheet('gambar').appendRow([teks(id,50)].concat([0,1,2].map(function(i){return teks(g.slice(i*SEL,(i+1)*SEL),SEL)})))}
 function bacaGambar(id){var i=idGambar().indexOf(String(id));return i<1?'':sheet('gambar').getRange(i+1,2,1,3).getValues()[0].join('')}
 function doGet(e){
   var batas=Date.now()-TAYANG_HARI*864e5,p=e&&e.parameter||{};
   var tayang=baris('iklan').filter(function(a){return (a.status===LAYAK||a.status===OTOMATIS)&&new Date(a.waktu).getTime()>batas});
   if(p.info)return json({berita:infoTayang(),diperbarui:PropertiesService.getScriptProperties().getProperty('info')||''});
-  if(p.gambar)return json({gambar:tayang.some(function(a){return String(a.id)===p.gambar})?bacaGambar(p.gambar):''});
+  if(p.gambar)return json({gambar:tayang.some(function(a){return String(a.id)===p.gambar.replace(/-depan$/,'')})?bacaGambar(p.gambar):''});
   var ada=tayang.length?idGambar():[];
-  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0)}),ref:refTayang(),kunjung:jumlahKunjungan()});
+  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0,ada.indexOf(a.id+'-depan')>0)}),ref:refTayang(),kunjung:jumlahKunjungan()});
 }
 // sheet "referal": cukup isi link + produk; status "Sembunyi" = tidak tampil
 function refTayang(){return baris('referal').filter(function(x){return SHOPEE.test(String(x.link).trim())&&String(x.produk).trim()&&x.status!=='Sembunyi'}).slice(0,200).map(function(x){
   var h=typeof x.harga==='number'?'Rp'+String(Math.round(x.harga)).replace(/\B(?=(\d{3})+$)/g,'.'):String(x.harga),g=String(x.gambar).trim();
   return {shopee:String(x.link).trim(),nama:String(x.produk).trim().slice(0,150),promo:h.slice(0,60),toko:String(x.toko).slice(0,60),kategori:String(x.kategori),kota:String(x.kota).trim().slice(0,40),gambar:GAMBAR_SHOPEE.test(g)?g:''}})}
-function publik(a,gambar){
+function publik(a,gambar,depan){
     return {id:String(a.id),nama:String(a.nama),promo:String(a.promo),alamat:String(a.alamat),kontak:String(a.kontak),jam:+a.jam,lat:+a.lat,lon:+a.lon,ikon:String(a.ikon),
-      kategori:String(a.kategori||'Lainnya'),shopee:String(a.shopee||''),buka:String(a.buka||''),menu:String(a.menu||''),info:String(a.info||''),gambar:gambar};
+      kategori:String(a.kategori||'Lainnya'),shopee:String(a.shopee||''),buka:String(a.buka||''),menu:String(a.menu||''),info:String(a.info||''),gambar:gambar,depan:depan};
 }
 function doPost(e){
   var kunci=LockService.getScriptLock();kunci.waitLock(10000);
@@ -193,16 +195,18 @@ function doPost(e){
     if(d.jenis==='tinjau'){   // pratinjau untuk kurasi: butuh kode rahasia iklan, dari kolom "pratinjau"
       var t=baris('iklan').filter(function(x){return String(x.id)===String(d.id)&&String(x.token)===String(d.token)})[0];
       if(!t)return json({ok:false,pesan:'Iklan tidak ditemukan.'});
-      var g=bacaGambar(t.id);return json({ok:true,status:String(t.status),iklan:publik(t,!!g),gambar:g})}
+      var g=bacaGambar(t.id),dp=bacaGambar(t.id+'-depan');return json({ok:true,status:String(t.status),iklan:publik(t,!!g,!!dp),gambar:g,depan:dp})}
     if(d.jenis==='hapus'){
       var rows=baris('iklan');for(var i=0;i<rows.length;i++)if(String(rows[i].id)===String(d.id)&&String(rows[i].token)===String(d.token)){
         sheet('iklan').getRange(i+2,KOL_STATUS).setValue(DIHAPUS);return json({ok:true})}
       return json({ok:false,pesan:'Iklan tidak ditemukan.'})}
     if(d.jenis==='iklan'){
-      var a=d.iklan||{},nama=teks(a.nama,60),promo=teks(a.promo,100),alamat=teks(a.alamat,150),kontak=teks(a.kontak,60),lat=+a.lat,lon=+a.lon,shopee=String(a.shopee||'').trim(),gambar=String(a.gambar||''),jamBuka=String(a.buka||''),menu=teks(a.menu,1200),info=teks(a.info,400);
+      var a=d.iklan||{},nama=teks(a.nama,60),promo=teks(a.promo,100),alamat=teks(a.alamat,150),kontak=teks(a.kontak,60),lat=+a.lat,lon=+a.lon,shopee=String(a.shopee||'').trim(),gambar=String(a.gambar||''),depan=String(a.depan||''),asal=teks(a.asal,80),jamBuka=String(a.buka||''),menu=teks(a.menu,1200),info=teks(a.info,400);
       if(!/^[a-z0-9]{6,40}$/i.test(a.id)||!/^[a-z0-9]{4,40}$/i.test(d.token))return json({ok:false,pesan:'Kode iklan tidak sah.'});
       if(shopee&&(shopee.length>500||!SHOPEE.test(shopee)))return json({ok:false,pesan:'Link harus dari Shopee (shopee.co.id atau shp.ee).'});
       if(gambar&&(gambar.length>SEL*3||!GAMBAR.test(gambar)))return json({ok:false,pesan:'Gambar tidak sah atau terlalu besar.'});
+      if(!depan)return json({ok:false,pesan:'Foto depan toko wajib diisi.'});
+      if(depan.length>SEL*3||!GAMBAR.test(depan))return json({ok:false,pesan:'Foto depan toko tidak sah atau terlalu besar.'});
       if(jamBuka&&!BUKA.test(jamBuka))return json({ok:false,pesan:'Jam buka tidak sah.'});
       if(!(nama&&promo&&alamat&&kontak))return json({ok:false,pesan:'Data belum lengkap.'});
       if(!(lat>-6.9&&lat<-5.8&&lon>106.2&&lon<107.4))return json({ok:false,pesan:'Titik di luar wilayah Jabodetabek.'});
@@ -210,12 +214,12 @@ function doPost(e){
       var semua=baris('iklan');
       if(semua.filter(function(x){return now-new Date(x.waktu)<36e5}).length>=MAKS_PER_JAM)return json({ok:false,pesan:'Terlalu banyak iklan baru. Coba lagi nanti.'});
       if(semua.some(function(x){return String(x.id)===String(a.id)}))return json({ok:false,pesan:'Iklan ini sudah terkirim.'});
-      if(gambar)sheet('gambar').appendRow([teks(a.id,40)].concat([0,1,2].map(function(i){return teks(gambar.slice(i*SEL,(i+1)*SEL),SEL)})));
+      simpanGambar(a.id+'-depan',depan);if(gambar)simpanGambar(a.id,gambar);
       sheet('iklan').appendRow([now,teks(a.id,40),teks(d.token,40),nama,promo,alamat,kontak,[24,48,72].indexOf(+a.jam)>=0?+a.jam:24,lat,lon,teks(a.ikon,4),OTOMATIS,
-        KATEGORI.indexOf(a.kategori)>=0?a.kategori:'Lainnya',teks(shopee,500),'=HYPERLINK("'+GAME+'#tinjau='+a.id+'.'+d.token+'")',jamBuka,menu,info]);
+        KATEGORI.indexOf(a.kategori)>=0?a.kategori:'Lainnya',teks(shopee,500),'=HYPERLINK("'+GAME+'#tinjau='+a.id+'.'+d.token+'")',jamBuka,menu,info,asal]);
       sheet('iklan').getRange(semua.length+2,KOL_STATUS).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList([OTOMATIS,MENUNGGU,LAYAK,TOLAK,DIHAPUS],true).setAllowInvalid(false).build());
       var bersih=function(v){return String(v).replace(/^'/,'')};
-      kabari('iklan baru sudah tayang: '+bersih(nama),[['Nama',nama],['Promo',promo],['Alamat',alamat],['Kontak',kontak],['Shopee',shopee],['Jam buka',jamBuka],['Produk',menu],['Info lain',info]].filter(function(x){return x[1]}).map(function(x){return x[0]+': '+bersih(x[1])}).join('\n')+(gambar?'\nAda gambar.':''),'iklan',String(a.id));
+      kabari('iklan baru sudah tayang: '+bersih(nama),[['Nama',nama],['Promo',promo],['Alamat',alamat],['Kontak',kontak],['Shopee',shopee],['Jam buka',jamBuka],['Produk',menu],['Info lain',info],['Titik di peta',lat+', '+lon],['Asal lokasi',asal]].filter(function(x){return x[1]}).map(function(x){return x[0]+': '+bersih(x[1])}).join('\n')+'\nFoto depan toko bisa dilihat di tautan bawah.','iklan',String(a.id));
       return json({ok:true})}
     return json({ok:false,pesan:'Permintaan tidak dikenal.'});
   }finally{kunci.releaseLock()}
