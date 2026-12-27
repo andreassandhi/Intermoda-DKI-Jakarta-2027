@@ -38,6 +38,9 @@ Halaman **Iklan**: etalase kotak berhalaman menggantikan peta (jumlah kotak meng
 
 Pengaman: kurasi lewat kolom `status` (hanya `Layak tayang` yang tampil), batas panjang, daftar kata terlarang, maksimal 30 iklan baru per jam, tayang 30 hari, tombol Laporkan. Daftar kata mudah diakali, jadi tetap baca isi iklan sebelum meloloskan, dan periksa sheet `lapor` secara berkala; ubah status ke `Tidak layak` untuk menurunkan iklan.
 
+## Aturan, Promo, Halte, Nomor Rute
+Aturan (cara bermain, tarif, pasang iklan, sumber data, hak cipta & tanggal pembuatan) dan Promo (khusus info intermoda, tanpa iklan toko) tampil di tengah menggantikan peta; isinya di `BAB` dan `promo()` dalam `src/page.html`. Tanggal "Terakhir diperbarui" diisi `assemble.py`. Daftar Halte dan Nomor Rute ada di samping: ketuk halte untuk melihat lokasinya, ketuk rute untuk melihat lintasannya. Logo kendaraan di Nomor Rute menyaring daftar sekaligus jaringan di peta; tidak ada saringan di atas peta.
+
 ## Peta
 Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontributor OpenStreetMap. Garis bus mengikuti GTFS shapes; garis MRT/LRT hanya menghubungkan titik stasiun (perkiraan).
 
