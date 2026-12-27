@@ -36,7 +36,17 @@ tolak({depan:''},'wajib');tolak({depan:'data:image/svg+xml;base64,AAAA'},'depan 
 {const h=fs.readFileSync(path.join(__dirname,'page.html'),'utf8'),k=t=>t.match(/KATEGORI ?= ?(\[[^\]]+\])/)[1];assert.equal(k(h),k(fs.readFileSync(path.join(__dirname,'server.gs'),'utf8')))}   // daftar kategori sama
 assert(!post({jenis:'hapus',id:iklan.id,token:'99'}).ok);assert.equal(get().length,1); // token salah
 assert(post({jenis:'hapus',id:iklan.id,token:'0099'}).ok);assert.equal(get().length,0);
-assert(post({jenis:'masukan',rute:'1',nilai:'5',pesan:'bagus'}).ok);assert(!post({jenis:'masukan'}).ok);
+const msk=()=>JSON.parse(c.doGet({parameter:{masukan:'1'}})).masukan;
+S.masukan||=[['waktu','rute','nilai','pesan','nama','status','id','balas','suka','tidak']];S.masukan.push([new Date(),'UJI','5','lama']);assert.deepEqual(msk(),[]);   // masukan lama tetap privat
+{const j=post({jenis:'masukan',rute:'1',nilai:'5 · Sangat membantu',pesan:'=bagus, hubungi 0812-3456-7890 atau a@b.co',nama:'Budi'});assert(j.ok);const[m]=msk();assert.deepEqual(j.masukan,[m]);assert.equal(m.nilai,5);assert.equal(m.nama,'Budi');assert.equal(m.pesan,'=bagus, hubungi [nomor disamarkan] atau [email disamarkan]');
+ const b=x=>post({jenis:'masukan',pesan:'setuju',nama:'Ani',nilai:'5 · x',balas:x});assert(b(m.id).ok);let t=msk();assert.equal(t.length,1);assert.deepEqual(t[0].balasan.map(x=>[x.nama,x.pesan,x.nilai]),[['Ani','setuju',0]]);
+ assert(!b('tidakada').ok);assert(!b(t[0].balasan[0].id).ok);assert(!post({jenis:'masukan',balas:m.id}).ok);          // balasan hanya satu tingkat dan wajib berisi
+ const J=(nilai,lama)=>{const j=post({jenis:'jempol',id:m.id,nilai,lama});return[j.suka,j.tidak]};assert.deepEqual(J(1,0),[1,0]);assert.deepEqual(J(1,0),[2,0]);assert.deepEqual(J(-1,1),[1,1]);assert.deepEqual(J(0,-1),[1,0]);assert.deepEqual(J(0,-1),[1,0]);assert.equal(msk()[0].suka,1);
+ assert(!post({jenis:'jempol',id:m.id,nilai:9}).ok);assert(!post({jenis:'jempol',id:'',nilai:1}).ok);
+ const L=()=>post({jenis:'lapor',id:t[0].balasan[0].id});L();L();assert.equal(msk()[0].balasan.length,1);L();assert.equal(msk()[0].balasan.length,0);surat.push(surat.find(x=>x.j.includes('masukan baru')));
+ const k=surat.at(-1).i.match(/#kurasi=(\w+)\.(\w+)\.(\w+)/).slice(1);assert.equal(k[0],'masukan');assert(!post({jenis:'kurasi',apa:k[0],id:k[1],kunci:'0'.repeat(32),putusan:'tolak'}).ok);
+ assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'layak'}).status,'Layak tayang');assert.equal(msk().length,1);assert.equal(post({jenis:'kurasi',apa:k[0],id:k[1],kunci:k[2],putusan:'tolak'}).status,'Sembunyi');assert.deepEqual(msk(),[]);assert(!post({jenis:'masukan',pesan:'slot gacor'}).ok)}
+assert(!post({jenis:'masukan'}).ok);
 assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);
 // tautan afiliasi pengelola
 {const ref=()=>JSON.parse(c.doGet()).ref,g='https://down-id.img.susercontent.com/file/id-1_a';assert.deepEqual(ref(),[]);

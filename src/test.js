@@ -1,4 +1,6 @@
 const E=require('./engine.js'),assert=require('assert');
+// skrip di halaman jadi harus sah (salah kutip di page.html membuat seluruh halaman kosong)
+for(const[,s]of require('fs').readFileSync(__dirname+'/../index.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g))new(require('vm').Script)(s);
 const f=(a,d='2027-01-02')=>E.fare(a.map(([m,km,start])=>({m,km,start})),d);
 assert.equal(f([['mikro',3],['mikro',3]]).net,2000);                     // kartu 1
 assert.deepEqual(f([['mikro',2],['nonbrt',3],['brt',4]]).charges,[2000,3000,0]); // 2

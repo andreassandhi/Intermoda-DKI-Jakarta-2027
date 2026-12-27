@@ -4,7 +4,7 @@
 // Setelah ditempel, pilih fungsi "siapkan" lalu klik Run sekali.
 // Iklan baru langsung tampil dengan status "Tayang otomatis". Pilih "Tidak layak" di kolom "status" untuk menurunkannya.
 var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam','lat','lon','ikon','status','kategori','shopee','pratinjau','buka','menu','info','asal_lokasi'],
-             masukan:['waktu','rute','nilai','pesan'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
+             masukan:['waktu','rute','nilai','pesan','nama','status','id','balas','suka','tidak'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
              referal:['link','produk','harga','toko','kategori','kota','gambar','status'],   // tautan afiliasi pengelola, diisi sendiri
              info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal'],
              kunjungan:['tanggal','kunjungan','pengunjung','pengunjung_baru']};   // hanya jumlah, tanpa data pribadi
@@ -38,11 +38,11 @@ function kabari(judul,isi,jenis,id){   // gagal kirim email tidak boleh menggaga
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(),'Game Intermoda: '+judul,isi+'\n\nPeriksa, biarkan tayang, atau turunkan:\n'+linkKurasi(jenis,id)+'\n\nTautan ini khusus pengelola. Jangan diteruskan.\nSheet: '+SpreadsheetApp.getActiveSpreadsheet().getUrl());
     p.setProperty('email',k+'|'+(n+1))}catch(e){}}
 function kurasi(d){
-  var jenis=String(d.apa),id=String(d.id);if(['iklan','info'].indexOf(jenis)<0||String(d.kunci)!==tandaKurasi(jenis,id))return {ok:false,pesan:'Tautan kurasi tidak sah.'};
+  var jenis=String(d.apa),id=String(d.id);if(['iklan','info','masukan'].indexOf(jenis)<0||String(d.kunci)!==tandaKurasi(jenis,id))return {ok:false,pesan:'Tautan kurasi tidak sah.'};
   var r=baris(jenis),i=r.map(function(x){return String(x.id)}).indexOf(id);if(i<0)return {ok:false,pesan:'Kiriman ini sudah tidak ada (mungkin sudah lewat tanggalnya).'};
   if(d.putusan){if(String(r[i].status)===DIHAPUS)return {ok:false,pesan:'Iklan ini sudah dihapus pemiliknya.'};
-    r[i].status=d.putusan==='layak'?(jenis==='iklan'?LAYAK:TAYANG):(jenis==='iklan'?TOLAK:SEMBUNYI);sheet(jenis).getRange(i+2,KOLOM[jenis].indexOf('status')+1).setValue(r[i].status)}
-  var x=r[i],baca=jenis==='iklan'?[['Nama',x.nama],['Promo',x.promo],['Kategori',x.kategori],['Alamat',x.alamat],['Kontak',x.kontak],['Shopee',x.shopee],['Jam buka',x.buka],['Produk',x.menu],['Info lain',x.info],['Titik di peta',x.lat+', '+x.lon],['Asal lokasi',x.asal_lokasi||'']]:[['Judul',x.judul],['Jenis',x.jenis],['Berlaku sampai',tglSel(x.sampai)],['Tautan',x.url]];
+    r[i].status=d.putusan==='layak'?(jenis==='info'?TAYANG:LAYAK):(jenis==='iklan'?TOLAK:SEMBUNYI);sheet(jenis).getRange(i+2,KOLOM[jenis].indexOf('status')+1).setValue(r[i].status)}
+  var x=r[i],baca=jenis==='iklan'?[['Nama',x.nama],['Promo',x.promo],['Kategori',x.kategori],['Alamat',x.alamat],['Kontak',x.kontak],['Shopee',x.shopee],['Jam buka',x.buka],['Produk',x.menu],['Info lain',x.info],['Titik di peta',x.lat+', '+x.lon],['Asal lokasi',x.asal_lokasi||'']]:jenis==='masukan'?[['Nama',x.nama],['Rute',x.rute],['Penilaian',x.nilai],['Masukan',x.pesan]]:[['Judul',x.judul],['Jenis',x.jenis],['Berlaku sampai',tglSel(x.sampai)],['Tautan',x.url]];
   return {ok:true,status:String(x.status),isi:baca.map(function(y){return [y[0],String(y[1])]}),gambar:jenis==='iklan'?bacaGambar(id):'',depan:jenis==='iklan'?bacaGambar(id+'-depan'):''}}
 
 // ===== INFO & PROMO KIRIMAN WARGA =====
@@ -155,6 +155,16 @@ function infoTayang(){var kini=tgl(new Date());return baris('info').filter(funct
   var t=new Date(x.terbit);return {jenis:String(x.jenis),judul:String(x.judul),sampai:tglSel(x.sampai),url:String(x.url),sumber:String(x.sumber),terbit:isNaN(t)||!x.terbit?'':tgl(t),kiriman:x.asal==='kiriman'}})
   .sort(function(a,b){return a.terbit<b.terbit?1:-1})}
 
+// masukan pemain yang tampil di game: hanya yang berstatus "Tayang" (masukan lama tanpa status tetap privat); nomor telepon dan email disamarkan
+var MAKS_MASUKAN = 100, MAKS_BALASAN = 50, NILAI = /^[1-5] · /;
+function samarkan(v){return String(v).replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g,'[email disamarkan]').replace(/\+?\d(?:[\s.-]*\d){8,}/g,'[nomor disamarkan]')}
+// balasan (kolom "balas" = id masukan induk) ikut hilang bila induknya diturunkan
+function masukanTampil(x){return !!x.id&&(x.status===TAYANG||x.status===LAYAK)}
+function masukanTayang(){var semua=baris('masukan').filter(masukanTampil),anak={};
+  var rapi=function(x){return {id:String(x.id),tanggal:tglSel(x.waktu),nama:samarkan(x.nama),rute:String(x.rute),nilai:+String(x.nilai).charAt(0)||0,pesan:samarkan(x.pesan),suka:+x.suka||0,tidak:+x.tidak||0}};
+  semua.forEach(function(x){if(x.balas)(anak[x.balas]=anak[x.balas]||[]).push(rapi(x))});
+  return semua.filter(function(x){return !x.balas}).slice(-MAKS_MASUKAN).reverse().map(function(x){var y=rapi(x);y.balasan=(anak[y.id]||[]).slice(-MAKS_BALASAN);return y})}
+
 // gambar disimpan terpisah supaya daftar iklan tetap ringan; hanya dibaca saat iklannya dibuka
 function idGambar(){var s=sheet('gambar');return s.getRange(1,1,s.getLastRow(),1).getValues().map(function(r){return String(r[0])})}
 // foto depan toko (wajib) memakai kode id + '-depan'; id iklan sendiri = gambar produk (boleh kosong)
@@ -163,6 +173,7 @@ function bacaGambar(id){var i=idGambar().indexOf(String(id));return i<1?'':sheet
 function doGet(e){
   var batas=Date.now()-TAYANG_HARI*864e5,p=e&&e.parameter||{};
   var tayang=baris('iklan').filter(function(a){return (a.status===LAYAK||a.status===OTOMATIS)&&new Date(a.waktu).getTime()>batas});
+  if(p.masukan)return json({masukan:masukanTayang()});
   if(p.info)return json({berita:infoTayang(),diperbarui:PropertiesService.getScriptProperties().getProperty('info')||''});
   if(p.gambar)return json({gambar:tayang.some(function(a){return String(a.id)===p.gambar.replace(/-depan$/,'')})?bacaGambar(p.gambar):''});
   var ada=tayang.length?idGambar():[];
@@ -181,8 +192,21 @@ function doPost(e){
   try{
     var d=JSON.parse(e.postData.contents),now=new Date();
     if(d.jenis==='masukan'){
-      if(!teks(d.pesan,600)&&!teks(d.nilai,40))return json({ok:false,pesan:'Masukan kosong.'});
-      sheet('masukan').appendRow([now,teks(d.rute,200),teks(d.nilai,40),teks(d.pesan,600)]);return json({ok:true})}
+      var ps=teks(d.pesan,600),nl=NILAI.test(d.nilai)?teks(d.nilai,40):'',nm=teks(d.nama,40),rt=teks(d.rute,200),mid=Utilities.getUuid().replace(/-/g,'').slice(0,12),induk=String(d.balas||''),ada=baris('masukan');
+      if(induk){nl=rt='';if(!ps)return json({ok:false,pesan:'Tulis balasannya dulu.'});
+        if(!ada.some(function(x){return String(x.id)===induk&&!x.balas&&masukanTampil(x)}))return json({ok:false,pesan:'Masukan yang dibalas sudah tidak ada.'})}
+      if(!ps&&!nl)return json({ok:false,pesan:'Masukan kosong.'});
+      if(TERLARANG.test(ps+' '+nm))return json({ok:false,pesan:'Masukan mengandung kata terlarang.'});
+      if(ada.filter(function(x){return now-new Date(x.waktu)<36e5}).length>=MAKS_PER_JAM*2)return json({ok:false,pesan:'Terlalu banyak masukan baru. Coba lagi nanti.'});
+      sheet('masukan').appendRow([now,rt,nl,ps,nm,TAYANG,teks(mid,20),teks(induk,20),0,0]);
+      kabari(induk?'balasan baru sudah tampil':'masukan baru sudah tampil',[nm||'Tanpa nama',rt,nl,ps].filter(String).map(function(v){return v.replace(/^'/,'')}).join('\n'),'masukan',mid);
+      return json({ok:true,masukan:masukanTayang()})}
+    if(d.jenis==='jempol'){   // 1 = ke atas, -1 = ke bawah, 0 = dibatalkan; "lama" = pilihan sebelumnya di perangkat yang sama
+      var baru=+d.nilai,lama=+d.lama||0,jm=baris('masukan'),ji=jm.map(function(x){return String(x.id)}).indexOf(String(d.id));
+      if([-1,0,1].indexOf(baru)<0||[-1,0,1].indexOf(lama)<0)return json({ok:false,pesan:'Pilihan tidak sah.'});
+      if(!d.id||ji<0||!masukanTampil(jm[ji]))return json({ok:false,pesan:'Masukan ini sudah tidak ada.'});
+      var su=Math.max(0,(+jm[ji].suka||0)+(baru===1)-(lama===1)),ti=Math.max(0,(+jm[ji].tidak||0)+(baru===-1)-(lama===-1));
+      sheet('masukan').getRange(ji+2,KOLOM.masukan.indexOf('suka')+1,1,2).setValues([[su,ti]]);return json({ok:true,suka:su,tidak:ti})}
     if(d.jenis==='kunjungan'){catatKunjungan(d);return json({ok:true,kunjung:jumlahKunjungan()})}
     if(d.jenis==='info')return json(kirimInfo(d));
     if(d.jenis==='kurasi')return json(kurasi(d));
@@ -191,6 +215,9 @@ function doPost(e){
       var kena=baris('iklan'),k=kena.map(function(x){return String(x.id)}).indexOf(String(d.id)),jml=baris('lapor').filter(function(x){return String(x.id)===String(d.id)}).length;
       if(k>=0&&kena[k].status===OTOMATIS){var turun=jml>=LAPOR_TURUN;if(turun)sheet('iklan').getRange(k+2,KOL_STATUS).setValue(MENUNGGU);
         if(jml===1||turun)kabari((turun?'iklan diturunkan sementara':'iklan dilaporkan')+': '+kena[k].nama,'Jumlah laporan: '+jml+'\n'+kena[k].nama+' | '+kena[k].promo+' | '+kena[k].kontak,'iklan',String(d.id))}
+      var ms=baris('masukan'),mk=ms.map(function(x){return String(x.id)}).indexOf(String(d.id));
+      if(d.id&&mk>=0&&ms[mk].status===TAYANG){var mt=jml>=LAPOR_TURUN;if(mt)sheet('masukan').getRange(mk+2,KOLOM.masukan.indexOf('status')+1).setValue(MENUNGGU);
+        if(jml===1||mt)kabari(mt?'masukan disembunyikan sementara':'masukan dilaporkan','Jumlah laporan: '+jml+'\n'+ms[mk].nama+': '+ms[mk].pesan,'masukan',String(d.id))}
       return json({ok:true})}
     if(d.jenis==='tinjau'){   // pratinjau untuk kurasi: butuh kode rahasia iklan, dari kolom "pratinjau"
       var t=baris('iklan').filter(function(x){return String(x.id)===String(d.id)&&String(x.token)===String(d.token)})[0];
