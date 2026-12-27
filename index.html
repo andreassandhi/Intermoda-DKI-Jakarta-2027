@@ -766,7 +766,7 @@ ol{margin:6px 0;padding-left:20px}
 .ongkos{background:#eefaf1;border:1px solid #127a3e;border-radius:10px;padding:8px 12px;margin:8px 0}.ongkos>b{font-size:22px;color:#127a3e}.ongkos ul{list-style:none;margin:4px 0;padding:0;font-size:14px}.ongkos li{margin:3px 0}.ongkos small{display:block;color:var(--mute)}
 /* ===== TAMPILAN: papan rute. Menu = garis jalur dengan halte; peta memenuhi layar ===== */
 header h1,.card h2,.card h3,#etalase h2,.lembar h2,.lembar h3,#jendela h2,#muat b{font-family:var(--papan);font-weight:600;letter-spacing:.01em}
-header{border-bottom:4px solid var(--marka)}
+header{border-bottom:4px solid var(--marka)}#tamu:not([hidden]){display:flex;gap:4px 18px;font-size:13px}#tamu b{font-family:var(--papan);font-size:15px;color:var(--marka)}
 button,select,input,textarea{border-radius:6px}button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--marka);outline-offset:1px}
 .saldo{border-radius:6px}.saldo .lv>i>i{background:var(--marka)}.card{box-shadow:none;border-radius:8px}
 .toko,.trayek,.tempat,.sug,.kisi>div{border-radius:6px}
@@ -784,7 +784,7 @@ nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:
 .muat-peta{position:absolute;left:50%;bottom:34px;width:180px;margin-left:-90px;padding:0;z-index:900;color:var(--r);opacity:0;transition:opacity .2s;pointer-events:none}.memuat>.muat-peta{opacity:1}.muat-peta u{animation-play-state:paused}.memuat>.muat-peta u{animation-play-state:running}
 .tunggu{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:3000;width:230px;background:var(--ink);color:#fff;border-radius:6px;padding:10px 14px;font-size:14px}.tunggu .jalur{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.jalur u{animation-duration:6s}nav button i{transition:none}}
-@media(max-width:959px){main{padding:10px 12px}.card.peta{margin:0 -12px 10px;border-radius:0}nav button{padding:5px 2px 0;gap:3px;font-size:11px}nav button::before{top:13px}header{padding:10px 14px}header h1{font-size:18px}header small{font-size:12px}#leaflet{height:62vh;height:62dvh}}
+@media(max-width:959px){main{padding:10px 12px}.card.peta{margin:0 -12px 10px;border-radius:0}nav button{padding:5px 2px 0;gap:3px;font-size:11px}nav button::before{top:13px}header{padding:10px 14px 0}header>small{display:block;padding-bottom:10px}#tamu:not([hidden]){justify-content:space-between;margin:0 -14px;padding:6px 14px;background:var(--ink)}header h1{font-size:18px}header small{font-size:12px}#leaflet{height:62vh;height:62dvh}}
 /* laptop: satu layar tanpa gulir halaman; hanya isi panel kiri yang bergulir bila panjang */
 @media(min-width:960px){
  html,body{height:100%;overflow:hidden;overflow:clip}body{display:flex;flex-direction:column;height:100dvh}
@@ -799,8 +799,9 @@ nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:
  .mode-iklan.lihat-peta #ke-etalase{position:absolute;z-index:801;top:12px;left:60px;width:auto;margin:0}
  #etalase{margin:0;border-radius:0;min-height:0;overflow-y:auto;scrollbar-width:thin}#etalase .ke-form{display:none}#d-iklan{flex:1;min-height:0}.toko .muka{aspect-ratio:auto;flex:1}
  #panel{min-height:0;overflow-y:auto;scrollbar-width:thin;padding:14px 16px}
- .sendiri main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.sendiri main>div{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--garis);padding:8px 6px}.sendiri main>div>nav{flex:1;margin:0;max-width:900px}.sendiri main>div>.saldo{flex:0 0 min(420px,36%);margin:0 10px 0 auto}
- .mode-iklan.sendiri main{grid-template-columns:minmax(0,1fr) 360px}.mode-iklan.sendiri main>div{grid-column:1/-1}.mode-iklan.sendiri #panel{padding:0;border-left:1px solid var(--garis)}.mode-iklan.sendiri #panel>.card{border-radius:0;margin:0}
+ .sendiri main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.sendiri main>div{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--garis);padding:8px 6px}.sendiri main>div>nav{flex:1;margin:0}.sendiri main>div>.saldo{flex:0 0 min(420px,36%);margin:0 10px 0 auto}
+ .mode-iklan.sendiri main{grid-template-columns:minmax(0,1fr) 360px}.mode-iklan.sendiri main>div{grid-column:1/-1}.mode-iklan.sendiri #panel{padding:0;border-left:1px solid var(--garis)}.sendiri #panel:has(#masukan){padding:0}.sendiri #panel>#masukan{max-width:none;height:100%;margin:0;border-radius:0;padding:16px 20px;display:grid;grid-template-columns:clamp(300px,27vw,440px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 24px}.m-pesan{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;min-height:240px}.m-pesan textarea{flex:1;resize:none}
+ .mode-iklan.sendiri #panel>.card{border-radius:0;margin:0}
 }
 /* laptop berlayar pendek: dirapatkan supaya pencarian rute muat tanpa digulir */
 @media(min-width:960px) and (max-height:800px){header{padding:4px 16px}main>div{padding-top:6px}main>div>nav{margin-bottom:4px}nav button{font-size:11.5px}main>div>.saldo{padding:5px 12px 7px}.saldo .lv small{display:none}#view .card{padding:5px 0}#view .card h2{margin-bottom:2px}#cari-rute .actions{margin:2px 0}#kotak-cari .field input{padding-top:8px;padding-bottom:8px}#kotak-cari .x{top:0}#cari-rute .slot .field input,#cari-rute .jamrow input,#cari-rute .jamrow button{padding-top:6px;padding-bottom:6px}.slots{margin-top:0}.slots>button{height:36px}.slot .x{top:0}#cari-rute .actions button{min-height:38px;padding:6px 10px}.jamrow{margin:2px 0}.geser button{min-height:30px}.dates button{padding:4px;line-height:1.3}.lipat>summary{min-height:30px}}
@@ -808,7 +809,7 @@ nav button:hover i{transform:scale(.9)}nav button.on{background:none;box-shadow:
 </style></head><body>
 <div id="muat" role="status"><div><b>Integrasi Intermoda</b><div class="jalur"><i></i><i></i><i></i><i></i><i></i><u></u></div><span>Menyiapkan peta dan jadwal…</span></div></div>
 <script>addEventListener('load',()=>setTimeout(()=>document.getElementById('muat')?.remove(),1500))</script>
-<header><h1>Integrasi Intermoda DKI Jakarta 2027</h1><small>Game edukasi tarif integrasi 2027 · bukan aplikasi resmi Pemprov DKI</small> <small id="tamu" hidden></small></header>
+<header><h1>Integrasi Intermoda DKI Jakarta 2027</h1><small>Game edukasi tarif integrasi 2027 · bukan aplikasi resmi Pemprov DKI</small><div id="tamu" aria-label="Jumlah pengunjung" hidden></div></header>
 <main>
 <div>
 <nav id="nav"></nav>
@@ -1386,7 +1387,7 @@ const DIBUAT='27 Desember 2026',DIPERBARUI='27 Desember 2026',REPO='https://gith
 const luarSitus=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 let bab='main';
 const BAB={main:['Cara bermain',()=>`<div class="kisi">
-<div><h3>Langkah bermain</h3><ol><li>Cari tempat, lalu pasang sebagai <b>Berangkat dari</b> dan <b>Tujuan</b>. Bisa juga tekan 🎲 Misi acak.</li><li>Pilih tanggal dan jam berangkat, lalu tekan <b>Cari rute</b>.</li><li>Pilih satu rute dari pilihan yang muncul.</li><li>Tebak total biaya perjalanan itu. Hanya ingin tahu biayanya? Tekan <b>Tampilkan ongkos</b> di hasil pencarian.</li><li>Tap kartu di setiap kendaraan sampai tujuan.</li><li>Buka tempat menarik (🚩) di sepanjang rute untuk mendapat voucher.</li></ol></div>
+<div><h3>Langkah bermain</h3><ol><li>Cari tempat, lalu pasang sebagai <b>Berangkat dari</b> dan <b>Tujuan</b>. Bisa juga tekan Misi acak.</li><li>Pilih tanggal dan jam berangkat, lalu tekan <b>Cari rute</b>.</li><li>Pilih satu rute dari pilihan yang muncul.</li><li>Tebak total biaya perjalanan itu. Hanya ingin tahu biayanya? Tekan <b>Tampilkan ongkos</b> di hasil pencarian.</li><li>Tap kartu di setiap kendaraan sampai tujuan.</li><li>Buka tempat menarik (🚩) di sepanjang rute untuk mendapat voucher.</li></ol></div>
 <div><h3>Skor</h3><table><tr><th>Tebakan biaya tepat</th><td>+50</td></tr><tr><th>Sampai tujuan</th><td>+50</td></tr><tr><th>Tebakan tepat beruntun</th><td>bonus +10 sampai +50</td></tr><tr><th>Tantangan hari ini</th><td>+50 tiap tantangan, +100 bila ketiganya selesai</td></tr><tr><th>Klaim cashback (bila ada)</th><td>+25</td></tr></table><p>Ketuk baris saldo & poin untuk melihat level, koleksi angkutan, dan lencana. Progres hanya tersimpan di perangkat ini.</p><h3 style="margin-top:12px">Saldo</h3><p>Mulai dari Rp50.000. Bila kurang, terisi otomatis Rp50.000. Ini uang permainan, bukan uang asli.</p></div>
 <div><h3>Tempat menarik & voucher</h3><ul><li>Ada sampai 3 tempat menarik (🚩) dari pelaku UMKM di sepanjang rute setelah kamu sampai.</li><li>Tempat dibuka satu per satu.</li><li>Diskon paling besar 20%: tebakan tepat dan cashback sudah diklaim.</li><li>Voucher berlaku 24–72 jam, tersimpan di perangkat ini saja, dan disahkan oleh toko.</li></ul></div>
 <div><h3>Jam kendaraan</h3><p>Jam naik dan kendaraan berikutnya dihitung dari jadwal, <b>bukan GPS</b>. Angkutan yang sudah tutup tidak ditawarkan. Macet dan jam sibuk bus tidak dihitung.</p></div></div>`],
@@ -1866,7 +1867,7 @@ function halamanIklan(){
  petaForm.invalidateSize();
 }
 // jumlah pengunjung: satu perangkat dihitung sekali per hari; hanya angka yang dikirim, tanpa data pribadi
-function tampilTamu(k){if(!k||!(k.kunjungan>0))return;const n=x=>(+x||0).toLocaleString('id-ID'),e=$('#tamu');e.hidden=false;e.textContent=`${n(k.pengunjung)} pengunjung · ${n(k.hariIni)} hari ini · ${n(k.kunjungan)} kunjungan`}
+function tampilTamu(k){if(!k||!(k.kunjungan>0))return;const n=x=>(+x||0).toLocaleString('id-ID'),e=$('#tamu');e.hidden=false;e.innerHTML=[[k.pengunjung,'pengunjung'],[k.hariIni,'hari ini'],[k.kunjungan,'kunjungan']].map(([a,t])=>`<span><b>${n(a)}</b> ${t}</span>`).join('')}
 let tamuBaru=false;
 async function catatKunjungan(){if(!KONTAK.server||!(location.hostname.endsWith('.github.io')||location.search.includes('uji-kunjungan')))return;
  try{if(sessionStorage.getItem('intermoda-sesi'))return;const lama=localStorage.getItem('intermoda-kunjung'),kini=hariWIB();sessionStorage.setItem('intermoda-sesi','1');localStorage.setItem('intermoda-kunjung',kini);
@@ -1959,12 +1960,12 @@ function buatForm(){
 }
 function masukan(){
  const rute=[...uniqRoutes].map(([k,l])=>`${labelRute([l])} · ${l.n}`);
- $('#panel').innerHTML=`<div class="card isian"><h2>Masukan & komentar</h2><p class="mute">Masukan hanya dibaca pengelola game, tidak ditampilkan ke pemain lain.</p>
+ $('#panel').innerHTML=`<div class="card isian" id="masukan"><div class="m-atas"><h2>Masukan & komentar</h2><p class="mute">Masukan hanya dibaca pengelola game, tidak ditampilkan ke pemain lain.</p>
  <label for="f-nilai">Penilaian</label><select id="f-nilai"><option value="">Pilih</option>${['5 · Sangat membantu','4 · Membantu','3 · Cukup','2 · Membingungkan','1 · Datanya salah'].map(v=>`<option>${v}</option>`).join('')}</select>
  <label for="f-rute">Rute yang dikomentari (boleh kosong)</label><select id="f-rute"><option value="">Umum</option>${ruteTerakhir?`<option selected>${esc(ruteTerakhir)}</option>`:''}${rute.map(r=>`<option>${esc(r)}</option>`).join('')}</select>
- <label for="f-pesan">Masukan (halte salah, tarif beda, usulan)</label><textarea id="f-pesan" rows="5" maxlength="600"></textarea>
+ </div><div class="m-pesan"><label for="f-pesan">Masukan (halte salah, tarif beda, usulan)</label><textarea id="f-pesan" rows="5" maxlength="600"></textarea></div><div class="m-kirim">
  <p class="row actions"><button class="pri" id="f-kirim">${KONTAK.server?'Kirim masukan':KONTAK.whatsapp?'Kirim lewat WhatsApp':KONTAK.email?'Kirim lewat email':'Salin teks'}</button>${KONTAK.form?`<a href="${esc(KONTAK.form)}" target="_blank" rel="noopener">Buka formulir online</a>`:''}</p>
- ${KONTAK.server||KONTAK.whatsapp||KONTAK.email||KONTAK.form?'':'<p class="mute">⚠️ Saluran pengiriman belum diatur pemilik game. Salin teksnya dan kirim sendiri.</p>'}<div class="hasil" id="h-masukan"></div></div>`;
+ ${KONTAK.server||KONTAK.whatsapp||KONTAK.email||KONTAK.form?'':'<p class="mute">⚠️ Saluran pengiriman belum diatur pemilik game. Salin teksnya dan kirim sendiri.</p>'}<div class="hasil" id="h-masukan"></div></div></div>`;
  $('#f-kirim').onclick=async e=>{const v=id=>$('#'+id).value.trim(),h=$('#h-masukan'),btn=e.target;
   if(!v('f-pesan')&&!v('f-nilai')){h.innerHTML='<p class="no">Isi penilaian atau masukan dulu.</p>';return}
   if(KONTAK.server){btn.disabled=true;try{const j=await kirimServer({jenis:'masukan',rute:v('f-rute'),nilai:v('f-nilai'),pesan:v('f-pesan')});if(!j.ok)throw 0;h.innerHTML='<p class="ok">✅ Terima kasih, masukan terkirim.</p>';$('#f-pesan').value=''}
