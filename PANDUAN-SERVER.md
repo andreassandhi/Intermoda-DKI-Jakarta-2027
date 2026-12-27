@@ -21,6 +21,7 @@ Setiap iklan baru, info kiriman warga, dan laporan pertama mengirim email (palin
 Klik dua kali `Buka-Kurasi.cmd` (butuh Node.js), lalu halaman http://127.0.0.1:8790 terbuka. Isinya nama pemain, iklan, masukan, balasan, info, dan jumlah laporan, langsung dari Google Sheet. Tutup jendela hitamnya bila selesai.
 - **Setujui** = sudah diperiksa. **Turunkan** / **Sembunyikan** = tidak tampil di game; barisnya tetap ada di sheet.
 - **Blokir** nama = pemiliknya tidak bisa menulis lagi dan semua masukannya disembunyikan. **Lepas nama** = nama bisa dipakai orang lain.
+- Tab **Iklan** memuat iklan pengguna, afiliasi Shopee, dan iklan contoh; semuanya bisa disembunyikan atau diubah (**Edit**). Perubahan iklan contoh disimpan di sheet `contoh`; hapus barisnya untuk mengembalikan isi asli dari `src/iklan.json`.
 - Kuncinya di `.intermoda-kurasi/kunci.txt` dalam folder pengguna Windows. Jangan dibagikan atau dimasukkan ke repo. Di laptop baru: salin berkas itu. Bila bocor: hapus, jalankan `node kurasi/server.mjs --sidik`, ganti `KELOLA` di `src/server.gs` dengan hasilnya, lalu pasang ulang skripnya.
 
 ## Ringkasan harian

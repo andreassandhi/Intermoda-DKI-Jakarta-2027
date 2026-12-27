@@ -8,6 +8,7 @@ var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam',
              referal:['link','produk','harga','toko','kategori','kota','gambar','status'],   // tautan afiliasi pengelola, diisi sendiri
              info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal'],
              nama:['waktu','nama','kunci','status'],   // satu nama untuk satu pemain; kunci = sidik acak dari browser pemain. Hapus barisnya untuk melepas nama
+             contoh:['id','nama','promo','kategori','status'],   // perubahan iklan contoh dari halaman kurasi; id = nama asli di src/iklan.json
              kunjungan:['tanggal','kunjungan','pengunjung','pengunjung_baru']};   // hanya jumlah, tanpa data pribadi
 var KOL_STATUS = KOLOM.iklan.indexOf('status')+1;
 var GAME = 'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/';
@@ -178,12 +179,14 @@ function doGet(e){
   if(p.info)return json({berita:infoTayang(),diperbarui:PropertiesService.getScriptProperties().getProperty('info')||''});
   if(p.gambar)return json({gambar:tayang.some(function(a){return String(a.id)===p.gambar.replace(/-depan$/,'')})?bacaGambar(p.gambar):''});
   var ada=tayang.length?idGambar():[];
-  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0,ada.indexOf(a.id+'-depan')>0)}),ref:refTayang(),kunjung:jumlahKunjungan()});
+  return json({ads:tayang.map(function(a){return publik(a,ada.indexOf(String(a.id))>0,ada.indexOf(a.id+'-depan')>0)}),ref:refTayang(),contoh:contohUbahan(),kunjung:jumlahKunjungan()});
 }
 // sheet "referal": cukup isi link + produk; status "Sembunyi" = tidak tampil
 function refTayang(){return baris('referal').filter(function(x){return SHOPEE.test(String(x.link).trim())&&String(x.produk).trim()&&x.status!=='Sembunyi'}).slice(0,200).map(function(x){
-  var h=typeof x.harga==='number'?'Rp'+String(Math.round(x.harga)).replace(/\B(?=(\d{3})+$)/g,'.'):String(x.harga),g=String(x.gambar).trim();
+  var h=hargaRef(x.harga),g=String(x.gambar).trim();
   return {shopee:String(x.link).trim(),nama:String(x.produk).trim().slice(0,150),promo:h.slice(0,60),toko:String(x.toko).slice(0,60),kategori:String(x.kategori),kota:String(x.kota).trim().slice(0,40),gambar:GAMBAR_SHOPEE.test(g)?g:''}})}
+function contohUbahan(){return baris('contoh').filter(function(x){return x.id}).map(function(x){return {id:String(x.id),nama:String(x.nama),promo:String(x.promo),kategori:String(x.kategori),sembunyi:x.status===SEMBUNYI}})}
+function hargaRef(v){return typeof v==='number'?'Rp'+String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,'.'):String(v)}
 function publik(a,gambar,depan){
     return {id:String(a.id),nama:String(a.nama),promo:String(a.promo),alamat:String(a.alamat),kontak:String(a.kontak),jam:+a.jam,lat:+a.lat,lon:+a.lon,ikon:String(a.ikon),
       kategori:String(a.kategori||'Lainnya'),shopee:String(a.shopee||''),buka:String(a.buka||''),menu:String(a.menu||''),info:String(a.info||''),gambar:gambar,depan:depan};
@@ -196,6 +199,29 @@ function namaDari(kunci){if(!/^[0-9a-f]{32}$/.test(String(kunci)))return '';var 
 // KELOLA hanya sidik (HMAC) dari kunci acak 256 bit, jadi aman terlihat publik. Kuncinya hanya ada di laptop pengelola.
 var KELOLA='3200c8b5ba8eb13d4e7b17a056c1950fbe1088fd8f5c71650651f3fc56775c7c', BLOKIR='Diblokir';
 function sidikKelola(k){return Utilities.computeHmacSha256Signature(String(k),'intermoda-kelola').map(function(x){return ('0'+(x&255).toString(16)).slice(-2)}).join('')}
+// kolom iklan yang boleh diubah pengelola beserta panjang maksimumnya; w = wajib diisi
+var UBAH={iklan:{w:['nama','promo','alamat','kontak'],nama:60,promo:100,kategori:30,alamat:150,kontak:60,buka:40,menu:1200,info:400,shopee:500},
+          referal:{w:['link','produk'],produk:150,harga:60,toko:60,kategori:30,kota:40,link:500,gambar:500}, contoh:{w:['nama','promo'],nama:60,promo:100,kategori:30}};
+// baris ke berapa di sheet (mulai 2). Id tautan afiliasi = "nomor|tautan": bila barisnya sudah bergeser, ditolak
+function cariBaris(jenis,id){
+  var r=baris(jenis),i;
+  if(jenis==='referal'){i=parseInt(id,10);return r[i]&&i+'|'+r[i].link===id?i+2:0}
+  i=r.map(function(x){return String(x.id)}).indexOf(id);if(i>=0)return i+2;
+  if(jenis!=='contoh'||!id||id.length>60)return 0;
+  sheet('contoh').appendRow([teks(id,60),'','','','']);return r.length+2}
+function ubahIklan(d){
+  var jenis=String(d.apa),isi=d.isi||{},u=UBAH.hasOwnProperty(jenis)?UBAH[jenis]:null,v={},salah='';
+  if(!u)return {ok:false,pesan:'Perintah tidak sah.'};
+  Object.keys(u).forEach(function(k){if(k!=='w')v[k]=String(isi[k]==null?'':isi[k]).trim().slice(0,u[k])});
+  if(u.w.some(function(k){return !v[k]}))salah='Data wajib belum lengkap.';
+  else if(KATEGORI.indexOf(v.kategori)<0)salah='Pilih kategori yang tersedia.';
+  else if(v.buka&&!BUKA.test(v.buka))salah='Jam buka tidak sah. Contoh: Setiap hari 08.00–21.00';
+  else if((v.shopee&&!SHOPEE.test(v.shopee))||(jenis==='referal'&&!SHOPEE.test(v.link)))salah='Link harus dari Shopee (shopee.co.id atau shp.ee).';
+  else if(v.gambar&&!GAMBAR_SHOPEE.test(v.gambar))salah='Alamat gambar harus dari Shopee (https://down-id.img.susercontent.com/file/…).';
+  if(salah)return {ok:false,pesan:salah};
+  var n=cariBaris(jenis,String(d.id||''));if(!n)return {ok:false,pesan:'Iklan ini sudah berubah atau tidak ada. Muat ulang dulu.'};
+  if(jenis==='iklan'&&baris('iklan')[n-2].status===DIHAPUS)return {ok:false,pesan:'Iklan ini sudah dihapus pemiliknya.'};
+  Object.keys(v).forEach(function(k){sheet(jenis).getRange(n,KOLOM[jenis].indexOf(k)+1).setValue(teks(v[k],u[k]))});return {ok:true}}
 function kelola(d){
   if(!/^[0-9a-f]{64}$/.test(String(d.kunci))||sidikKelola(d.kunci)!==KELOLA)return {ok:false,pesan:'Kunci pengelola tidak cocok dengan server.'};
   var wkt=function(v){var t=new Date(v);return isNaN(t)?'':t.toISOString()},id=String(d.id||'');
@@ -205,9 +231,16 @@ function kelola(d){
     return {ok:true,kunjung:jumlahKunjungan(),
       iklan:baris('iklan').map(function(a){var o=publik(a,false,false);o.waktu=wkt(a.waktu);o.status=String(a.status);o.asal=String(a.asal_lokasi||'');o.laporan=lp[a.id]||0;return o}),
       masukan:ms.map(function(x){return {id:String(x.id||''),waktu:wkt(x.waktu),nama:String(x.nama||''),rute:String(x.rute),nilai:String(x.nilai),pesan:String(x.pesan),suka:+x.suka||0,tidak:+x.tidak||0,status:String(x.status||'Lama, tidak tampil'),balasanUntuk:x.balas?induk[x.balas]||'masukan yang sudah tidak ada':'',laporan:x.id?lp[x.id]||0:0}}),
+      contoh:contohUbahan(),
+      referal:baris('referal').map(function(x,i){var sah=SHOPEE.test(String(x.link).trim())&&String(x.produk).trim();
+        return {id:i+'|'+x.link,link:String(x.link),produk:String(x.produk),harga:hargaRef(x.harga),toko:String(x.toko),kategori:String(x.kategori||'Lainnya'),kota:String(x.kota),gambar:String(x.gambar),status:x.status===SEMBUNYI?SEMBUNYI:sah?TAYANG:'Data belum sah'}}),
       info:baris('info').map(function(x){return {id:String(x.id),waktu:wkt(x.terbit),judul:String(x.judul),kelompok:String(x.jenis),sampai:tglSel(x.sampai),url:String(x.url),asal:String(x.asal||''),status:String(x.status)}}),
       nama:baris('nama').map(function(x){return {id:String(x.kunci).slice(0,16),waktu:wkt(x.waktu),nama:String(x.nama),jumlah:punya[intiNama(x.nama)]||0,status:String(x.status||'Belum dicek')}})}}
   if(d.aksi==='gambar')return {ok:true,gambar:bacaGambar(id),depan:bacaGambar(id+'-depan')};
+  if(d.aksi==='ubah')return ubahIklan(d);
+  if(d.aksi==='status'&&(d.apa==='referal'||d.apa==='contoh')){
+    var bn=[TAYANG,SEMBUNYI].indexOf(d.status)<0?0:cariBaris(d.apa,id);if(!bn)return {ok:false,pesan:'Iklan ini sudah berubah atau tidak ada. Muat ulang dulu.'};
+    sheet(d.apa).getRange(bn,KOLOM[d.apa].indexOf('status')+1).setValue(d.status);return {ok:true}}
   if(d.aksi==='status'){
     var boleh={iklan:[LAYAK,TOLAK],masukan:[LAYAK,SEMBUNYI],info:[TAYANG,SEMBUNYI]},jenis=String(d.apa);
     if(!boleh.hasOwnProperty(jenis)||boleh[jenis].indexOf(d.status)<0||!id)return {ok:false,pesan:'Perintah tidak sah.'};

@@ -4,7 +4,7 @@ const S={},prop={},rss={},surat=[];
 // tiruan aturan Sheet: awalan ' = teks; teks mirip angka/tanggal/rumus diubah
 const isi=v=>typeof v!=='string'?v:v[0]==="'"?v.slice(1):/^=HYPERLINK\("[^"]+"\)$/.test(v)?v.slice(12,-2):/^=/.test(v)?'#RUMUS':/^\d+-\d+$/.test(v)?new Date(0):v!==''&&!isNaN(v)?Number(v):v;
 const lembar=n=>S[n]&&{deleteRow:i=>S[n].splice(i-1,1),appendRow:r=>S[n].push(r.map(isi)),setFrozenRows(){},getDataRange:()=>({getValues:()=>S[n].map(r=>[...r])}),
-  getRange:(b,k,t,l)=>({setValue:v=>{S[n][b-1][k-1]=v},setValues:v=>v.forEach((r,i)=>r.forEach((x,j)=>{S[n][b-1+i][k-1+j]=isi(x)})),setDataValidation(){},getValues:()=>S[n].slice(b-1,b-1+(t||1)).map(r=>Array.from({length:l||1},(_,i)=>r[k-1+i]??''))}),getLastRow:()=>S[n].length};
+  getRange:(b,k,t,l)=>({setValue:v=>{S[n][b-1][k-1]=isi(v)},setValues:v=>v.forEach((r,i)=>r.forEach((x,j)=>{S[n][b-1+i][k-1+j]=isi(x)})),setDataValidation(){},getValues:()=>S[n].slice(b-1,b-1+(t||1)).map(r=>Array.from({length:l||1},(_,i)=>r[k-1+i]??''))}),getLastRow:()=>S[n].length};
 const c=vm.createContext({SpreadsheetApp:{newDataValidation:()=>{const v={requireValueInList:()=>v,setAllowInvalid:()=>v,build:()=>v};return v},getActiveSpreadsheet:()=>({getUrl:()=>'SHEET',getSheetByName:lembar,insertSheet:n=>(S[n]=[],lembar(n))})},
   ContentService:{MimeType:{},createTextOutput:t=>({setMimeType:()=>t})},LockService:{getScriptLock:()=>({waitLock(){},tryLock:()=>true,releaseLock(){}})},
   MailApp:{sendEmail:(k,j,i)=>surat.push({k,j,i})},Session:{getEffectiveUser:()=>({getEmail:()=>'pengelola'})},
@@ -97,6 +97,15 @@ assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);
  assert(k('status',{apa:'iklan',id:'kurasi01',status:'Tidak layak'}).ok);assert(!get().some(x=>x.id==='kurasi01'));assert(k('status',{apa:'iklan',id:'kurasi01',status:'Layak tayang'}).ok);assert(get().some(x=>x.id==='kurasi01'));
  for(const d of[{apa:'iklan',id:'kurasi01',status:'Tayang'},{apa:'nama',id:n.id,status:'Layak'},{apa:'iklan',id:'x',status:'Tidak layak'},{apa:'masukan',id:'',status:'Sembunyi'},{apa:'iklan',id:iklan.id,status:'Layak tayang'}])assert(!k('status',d).ok);
  assert(k('nama',{id:n.id,status:'Diblokir'}).ok);assert(!msk().some(x=>x.id===mid));assert(post({jenis:'masukan',kunci:K('9'),pesan:'lagi'}).masuk);assert(!post({jenis:'nama',nama:'nakal',kunci:K('8')}).ok);   // diblokir: tidak bisa mengirim, nama tetap terkunci
- assert(k('nama',{id:n.id,status:'lepas'}).ok);assert(post({jenis:'nama',nama:'nakal',kunci:K('8')}).ok);assert(!k('hapus').ok);c.KELOLA=asli;S.nama.pop();S.iklan.pop();S.masukan.pop()}
+ assert(k('nama',{id:n.id,status:'lepas'}).ok);assert(post({jenis:'nama',nama:'nakal',kunci:K('8')}).ok);assert(!k('hapus').ok);
+ const u=(apa,id,isi)=>k('ubah',{apa,id,isi}),pub=()=>JSON.parse(c.doGet());                                  // ubah & sembunyikan iklan, afiliasi, contoh
+ const pi={...iklan,nama:'Uji Baru',promo:'10-12',kategori:'Jasa',kontak:'0812',menu:'=A | 1'};assert(u('iklan','kurasi01',pi).ok);const ub=get().find(x=>x.id==='kurasi01');assert.deepEqual([ub.nama,ub.promo,ub.kontak,ub.menu,ub.lat],['Uji Baru','10-12','0812','=A | 1',iklan.lat]);
+ for(const x of[{nama:''},{kategori:'X'},{buka:'pagi'},{shopee:'https://jahat.com'}])assert(!u('iklan','kurasi01',{...pi,...x}).ok);assert(!u('iklan','tidakada',pi).ok);assert(!u('nama','x',{}).ok);
+ S.referal=[c.KOLOM.referal.slice(),['https://s.shopee.co.id/a','Tas',118300,'Toko A','Fashion','','',''],['https://jahat.com/a','X','','','','','','']];
+ const r=k('daftar').referal;assert.deepEqual(r.map(x=>x.status),['Tayang','Data belum sah']);assert.equal(r[0].harga,'Rp118.300');
+ assert(k('status',{apa:'referal',id:r[0].id,status:'Sembunyi'}).ok);assert.equal(pub().ref.length,0);assert(k('status',{apa:'referal',id:r[0].id,status:'Tayang'}).ok);assert.equal(pub().ref.length,1);
+ assert(u('referal',r[0].id,{...r[0],produk:'Tas baru',link:'https://s.shopee.co.id/z'}).ok);assert.equal(pub().ref[0].nama,'Tas baru');assert(!u('referal',r[0].id,r[0]).ok);assert(!u('referal','1|https://jahat.com/a',r[1]).ok);
+ assert.deepEqual(pub().contoh,[]);assert(k('status',{apa:'contoh',id:'Kopi',status:'Sembunyi'}).ok);assert(pub().contoh[0].sembunyi);assert(k('status',{apa:'contoh',id:'Kopi',status:'Tayang'}).ok);
+ assert(u('contoh','Kopi',{nama:'Kopi B',promo:'P',kategori:'Jasa'}).ok);assert.deepEqual(pub().contoh,[{id:'Kopi',nama:'Kopi B',promo:'P',kategori:'Jasa',sembunyi:false}]);assert(!k('status',{apa:'contoh',id:'',status:'Tayang'}).ok);c.KELOLA=asli;S.nama.pop();S.iklan.pop();S.masukan.pop()}
 if(require.main===module)console.log('server OK');
 module.exports={konteks:c,S,surat,prop,get:p=>c.doGet({parameter:p}),post:t=>c.doPost({postData:{contents:t}})};   // untuk uji halaman secara lokal

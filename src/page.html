@@ -189,7 +189,7 @@ __ENGINE__
 prepare(__DATA__);
 const ROUTES=__ROUTES__;
 const INFO=__INFO__;   // acara, jalan, angkutan, belanja, wisata akhir tahun
-const ADS=__ADS__;
+const ADS_ASLI=__ADS__;let ADS=ADS_ASLI;
 const KONTAK=__KONTAK__;   // saluran pengiriman form (src/kontak.json)
 const $=s=>document.querySelector(s),V=$('#view');
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
@@ -590,7 +590,7 @@ syarat:['Syarat & Ketentuan',()=>`<div class="kisi">
 <div><h3>2. Tanggung jawab Pemasang Iklan</h3><p>Pemasang Iklan bertanggung jawab penuh atas kebenaran, keabsahan, dan legalitas seluruh isi iklan, termasuk teks, gambar, harga, promo, voucher, kontak, lokasi, dan tautan. Pemasang Iklan menjamin bahwa dirinya berhak menggunakan seluruh materi tersebut.</p></div>
 <div><h3>3. Isi yang dilarang</h3><p>Iklan dilarang memuat perjudian, pornografi, narkotika, pinjaman ilegal, penipuan, ujaran kebencian, barang atau jasa yang melanggar hukum, pelanggaran hak kekayaan intelektual, penyamaran sebagai pihak lain, serta data pribadi orang lain tanpa izin.</p></div>
 <div><h3>4. Batasan tanggung jawab Pengelola</h3><p>Mengingat layanan ini bersifat gratis dan terbuka, <b>Pengelola tidak bertanggung jawab atas isi iklan yang dipasang oleh pengguna</b>, maupun atas kerugian, sengketa, atau transaksi yang timbul antara pemain dan Pemasang Iklan, sepanjang diperbolehkan oleh peraturan perundang-undangan. Penayangan iklan bukan merupakan rekomendasi atau jaminan dari Pengelola.</p></div>
-<div><h3>5. Peninjauan dan penurunan iklan</h3><p>Pengelola berhak meninjau, menolak, atau menurunkan iklan sewaktu-waktu tanpa pemberitahuan terlebih dahulu. Iklan yang belum ditinjau dapat diturunkan sementara secara otomatis setelah beberapa laporan. Ketentuan ini berlaku pula untuk info dan promo yang dikirimkan pengguna. Setiap orang dapat melaporkan iklan melalui tombol <b>Laporkan</b> pada iklan atau melalui tab <b>Masukan</b>.</p></div>
+<div><h3>5. Peninjauan dan penurunan iklan</h3><p>Pengelola berhak meninjau, memperbaiki isi, menolak, atau menurunkan iklan sewaktu-waktu tanpa pemberitahuan terlebih dahulu. Iklan yang belum ditinjau dapat diturunkan sementara secara otomatis setelah beberapa laporan. Ketentuan ini berlaku pula untuk info dan promo yang dikirimkan pengguna. Setiap orang dapat melaporkan iklan melalui tombol <b>Laporkan</b> pada iklan atau melalui tab <b>Masukan</b>.</p></div>
 <div><h3>6. Data yang ditampilkan</h3><p>Foto depan toko wajib disertakan. Lokasi toko dibaca dari data lokasi di foto pada perangkat Pemasang Iklan; data lain di dalam foto tidak ikut dikirim.</p><p>Nama usaha, alamat, kontak, lokasi, foto depan toko, dan gambar yang dikirimkan akan tampil secara publik dan disimpan pada Google Sheet milik Pengelola. Pemasang Iklan dapat menghapus iklannya melalui perangkat yang digunakan saat memasang.</p></div>
 <div><h3>7. Imbauan kepada pemain</h3><p>Pemain diimbau memeriksa kebenaran informasi secara mandiri sebelum bertransaksi, serta tidak memberikan kata sandi, kode OTP, atau data perbankan kepada siapa pun.</p></div>
 <div><h3>8. Tautan afiliasi</h3><p>Pengelola dapat menampilkan tautan afiliasi Shopee yang ditandai "Tautan afiliasi" dan dapat menerima komisi dari pembelian melalui tautan tersebut, tanpa biaya tambahan bagi pembeli. Transaksi sepenuhnya berlangsung antara pembeli, penjual, dan Shopee.</p></div>
@@ -868,7 +868,10 @@ function rapikanRef(x){if(!x||!SHOPEE.test(x.shopee||'')||!x.nama)return null;
  return a&&{...a,ikon:ikonProduk(x.nama),warna:WARNA_REF[h%WARNA_REF.length],ref:true,toko:String(x.toko||'').slice(0,60),kota:String(x.kota||'').slice(0,40),diKota:!!diKota.length,urlGambar:x.gambar}}
 const lokasiRef=a=>a.diKota?`Penjual di ${a.kota}. Titik pada peta merupakan perkiraan, bukan alamat toko.`:`${a.kota?`Penjual di ${a.kota}. `:''}Toko daring. Titik pada peta ditempatkan secara acak, bukan alamat toko.`;
 function iklanPengguna(){const ada=new Set();return[...[...iklanServer,...iklanSaya].map(rapikan),...iklanRef].filter(a=>a&&!ada.has(a.id)&&ada.add(a.id))}
-const kunciIklan=a=>a.user?'u:'+a.id:a.nama;
+const kunciIklan=a=>a.user?'u:'+a.id:a.asli||a.nama;
+// perubahan iklan contoh dari pengelola; disimpan supaya yang disembunyikan tidak sempat muncul saat halaman dibuka lagi
+function aturContoh(u){ADS=ADS_ASLI.flatMap(a=>{const g=(Array.isArray(u)?u:[]).find(x=>x&&x.id===a.nama);return!g?[a]:g.sembunyi?[]:[{...a,asli:a.nama,nama:String(g.nama||a.nama).slice(0,60),promo:String(g.promo||a.promo).slice(0,100),kategori:KATEGORI.includes(g.kategori)?g.kategori:a.kategori}]})}
+aturContoh(muat('intermoda-contoh'));
 const belumTayang=a=>KONTAK.server&&!iklanServer.some(x=>String(x.id)===a.id);
 const tandaIklan=a=>a.ref?'<span class="tag">TAUTAN AFILIASI</span>':a.user?`<span class="tag">${belumTayang(a)?'IKLAN ANDA · tidak tampil untuk publik':'IKLAN PENGGUNA'}</span>`:'<span class="tag">IKLAN CONTOH</span>';
 // tanda "sedang menghubungi server" muncul bila lebih dari 0,4 detik; hitungan pengunjung berjalan diam-diam
@@ -1087,7 +1090,7 @@ let tamuBaru=false;
 async function catatKunjungan(){if(!KONTAK.server||!(location.hostname.endsWith('.github.io')||location.search.includes('uji-kunjungan')))return;
  try{if(sessionStorage.getItem('intermoda-sesi'))return;const lama=localStorage.getItem('intermoda-kunjung'),kini=hariWIB();sessionStorage.setItem('intermoda-sesi','1');localStorage.setItem('intermoda-kunjung',kini);
   const j=await kirimServer({jenis:'kunjungan',baru:!lama,harian:lama!==kini});if(j.kunjung){tamuBaru=true;tampilTamu(j.kunjung)}}catch(e){}}
-const muatIklan=()=>KONTAK.server&&fetch(KONTAK.server).then(r=>r.json()).then(j=>{iklanServer=Array.isArray(j.ads)?j.ads:[];iklanRef=bedakanWarna((Array.isArray(j.ref)?j.ref:[]).map(rapikanRef).filter(Boolean));if(!tamuBaru)tampilTamu(j.kunjung);gambarIklan()}).catch(()=>{});
+const muatIklan=()=>KONTAK.server&&fetch(KONTAK.server).then(r=>r.json()).then(j=>{iklanServer=Array.isArray(j.ads)?j.ads:[];if(Array.isArray(j.contoh)){simpan('intermoda-contoh',j.contoh);aturContoh(j.contoh)}iklanRef=bedakanWarna((Array.isArray(j.ref)?j.ref:[]).map(rapikanRef).filter(Boolean));if(!tamuBaru)tampilTamu(j.kunjung);gambarIklan()}).catch(()=>{});
 
 let isianRute='',ruteTerakhir='',titik=null;
 const isi=(id,label,maks)=>`<label for="${id}">${label}</label><input id="${id}" maxlength="${maks}">`;
