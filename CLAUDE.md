@@ -12,6 +12,7 @@ Jawab pemilik proyek dalam Bahasa Indonesia.
 ## Berkas
 - `src/page.html` tampilan; `src/engine.js` tarif & pencarian rute; `src/data.json` halte, jalur, wilayah
 - `src/iklan.json` iklan contoh (fiktif); `src/kontak.json` URL server & saluran masukan (tampil publik)
+- `kurasi/` + `Buka-Kurasi.cmd` halaman kurasi lokal (127.0.0.1:8790); kuncinya di luar repo, jangan pernah ditampilkan atau di-commit
 - `src/server.gs` Google Apps Script; pasang mengikuti `PANDUAN-SERVER.md`
 
 ## Jangan jalankan sembarangan

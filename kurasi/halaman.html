@@ -1,0 +1,53 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kurasi Game Intermoda</title>
+<style>
+:root{--biru:#0a4b8c;--marka:#ffc62e;--ink:#14212e;--garis:#d3dae0;--mute:#56636f;--merah:#b3261e;--hijau:#127a3e}
+*{box-sizing:border-box}body{margin:0;background:#eef1f4;color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;background:var(--biru);color:#fff;padding:12px 20px;border-bottom:4px solid var(--marka)}h1{font-size:20px;margin:0}header span{opacity:.9}header button{margin-left:auto}
+main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;max-width:1280px;margin:0 auto;padding:18px 20px}
+nav{display:flex;flex-direction:column;gap:2px;align-self:start;position:sticky;top:12px}nav button{display:flex;justify-content:space-between;gap:8px;border:0;background:none;text-align:left;padding:10px 12px;border-radius:6px}nav button[aria-current]{background:#dbe8f5;font-weight:700}
+button{font:inherit;min-height:40px;padding:7px 14px;border:1px solid var(--garis);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}button:hover{border-color:var(--biru)}button:disabled{opacity:.5;cursor:default}button.ya{background:var(--biru);border-color:var(--biru);color:#fff}button.no{color:var(--merah);border-color:currentColor}:focus-visible{outline:3px solid var(--marka);outline-offset:1px}
+.alat{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.alat label{display:grid;gap:3px;font-size:13px;color:var(--mute)}.alat label:first-child{flex:1;min-width:200px}input,select{font:inherit;min-height:40px;padding:7px 11px;border:1px solid var(--garis);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}li{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:14px 16px}li h2{font-size:17px;margin:0 0 2px;overflow-wrap:anywhere}.kepala{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.mute{color:var(--mute);font-size:14px}.st{font-weight:700}.st.b{color:var(--hijau)}.st.t{color:var(--merah)}.lapor{color:var(--merah);font-weight:700}
+dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:3px 12px;margin:10px 0}dt{color:var(--mute)}dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}p{margin:8px 0;white-space:pre-line;overflow-wrap:anywhere}.aksi,.foto{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.foto figure{margin:0}.foto img{display:block;max-width:min(360px,100%);border-radius:6px}.foto figcaption{font-size:13px;color:var(--mute)}
+#pesan{min-height:22px;margin:0 0 6px;font-weight:600}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px}nav{position:static;flex-direction:row;flex-wrap:wrap}nav button{border:1px solid var(--garis);background:#fff}dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style></head><body>
+<header><h1>Kurasi Game Intermoda</h1><span id="angka"></span><button id="muat">Muat ulang</button></header>
+<main><nav id="nav" aria-label="Jenis kiriman"></nav><section><div class="alat"><label>Cari<input id="cari" type="search" placeholder="nama, isi, kontak"></label><label>Status<select id="saring"></select></label></div><div id="pesan" role="status"></div><ul id="isi"></ul></section></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const JENIS={cek:'Perlu dicek',iklan:'Iklan',masukan:'Masukan & balasan',nama:'Nama pemain',info:'Info & promo'};
+const SATU={iklan:'Iklan',masukan:'Masukan',nama:'Nama pemain',info:'Info'};
+// tombol per jenis: [status yang dikirim, tulisan, kelas]
+const TOMBOL={iklan:[['Layak tayang','Setujui','ya'],['Tidak layak','Turunkan','no']],masukan:[['Layak tayang','Setujui','ya'],['Sembunyi','Sembunyikan','no']],info:[['Tayang','Setujui','ya'],['Sembunyi','Sembunyikan','no']],nama:[['Layak','Setujui','ya'],['Diblokir','Blokir','no'],['lepas','Lepas nama','']]};
+const TAMPIL=['Tayang','Tayang otomatis','Layak tayang','Layak','Belum dicek'];
+let data=null,tab='cek',foto={},sibuk=false;
+const api=d=>fetch('/api',{method:'POST',headers:{'content-type':'application/json','x-kurasi':'1'},body:JSON.stringify(d)}).then(r=>r.json()).catch(()=>({ok:false,pesan:'Program kurasi tidak menjawab. Jalankan lagi Buka-Kurasi.cmd.'}));
+const kabar=(t,no)=>{$('#pesan').textContent=t;$('#pesan').style.color=no?'var(--merah)':'var(--hijau)'};
+const waktu=t=>t?new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+const perlu=x=>x.laporan&&!['Layak tayang','Tidak layak','Sembunyi','Dihapus pemilik'].includes(x.status)||(x.jenis==='iklan'?['Tayang otomatis','Menunggu']:x.jenis==='masukan'?['Tayang','Menunggu']:x.jenis==='info'?['Menunggu']:['Belum dicek']).includes(x.status);
+async function muat(diam){if(sibuk)return;if(!diam)kabar('Memuat…');const j=await api({aksi:'daftar'});if(!j.ok){kabar(j.pesan||'Gagal memuat.',1);return}
+ data=['iklan','masukan','nama','info'].flatMap(k=>j[k].map(x=>({...x,jenis:k})));$('#angka').textContent=`${j.kunjung.pengunjung} pengunjung, ${j.kunjung.hariIni} hari ini`;if(!diam)kabar('');gambar()}
+function daftar(){const c=$('#cari').value.trim().toLowerCase(),s=$('#saring').value;return data.filter(x=>(tab==='cek'?perlu(x):x.jenis===tab)&&(!s||x.status===s)&&(!c||JSON.stringify(Object.values(x)).toLowerCase().includes(c))).sort((a,b)=>(b.laporan||0)-(a.laporan||0)||String(b.waktu).localeCompare(String(a.waktu)))}
+const baris=a=>`<dl>${a.filter(y=>y[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const tautan=(u,t)=>/^https:\/\/[^\s"'<>]+$/.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t||u)}</a>`:esc(u);
+function isi(x){if(x.jenis==='iklan')return baris([['Promo',esc(x.promo)],['Kategori',esc(x.kategori)],['Alamat',esc(x.alamat)],['Kontak',esc(x.kontak)],['Jam buka',esc(x.buka)],['Produk',esc(x.menu)],['Info lain',esc(x.info)],['Shopee',x.shopee&&tautan(x.shopee)],['Lokasi',tautan(`https://www.openstreetmap.org/?mlat=${+x.lat}&mlon=${+x.lon}#map=17/${+x.lat}/${+x.lon}`,'Lihat di peta')+(x.asal?` (${esc(x.asal)})`:'')]])+
+  (foto[x.id]?`<div class="foto">${[['depan','Foto depan toko'],['gambar','Gambar produk']].map(([k,t])=>/^data:image\/(jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(foto[x.id][k])?`<figure><img src="${foto[x.id][k]}" alt="${t} ${esc(x.nama)}"><figcaption>${t}</figcaption></figure>`:'').join('')||'Tidak ada foto.'}</div>`:'');
+ if(x.jenis==='masukan')return`${x.balasanUntuk?`<div class="mute">Balasan untuk ${esc(x.balasanUntuk)}</div>`:''}${x.pesan?`<p>${esc(x.pesan)}</p>`:''}<div class="mute">${[x.nilai,x.rute,`${x.suka} suka, ${x.tidak} tidak suka`].filter(Boolean).map(esc).join(' | ')}</div>`;
+ if(x.jenis==='info')return baris([['Jenis',esc(x.kelompok)],['Berlaku sampai',esc(x.sampai)],['Asal',x.asal==='kiriman'?'Kiriman pemain':'Pencarian berita otomatis'],['Tautan',tautan(x.url)]]);
+ return`<div class="mute">${x.jumlah} masukan dan balasan</div>`}
+function gambar(){if(!data)return;$('#nav').innerHTML=Object.entries(JENIS).map(([k,t])=>`<button data-tab="${k}" ${k===tab?'aria-current="page"':''}><span>${t}</span><span>${data.filter(x=>k==='cek'?perlu(x):x.jenis===k).length}</span></button>`).join('');
+ const lama=$('#saring').value,st=[...new Set(data.filter(x=>tab==='cek'?perlu(x):x.jenis===tab).map(x=>x.status))];$('#saring').innerHTML='<option value="">Semua status</option>'+st.map(s=>`<option ${s===lama?'selected':''}>${esc(s)}</option>`).join('');
+ const d=daftar();$('#isi').innerHTML=d.map(x=>`<li data-jenis="${x.jenis}" data-id="${esc(x.id)}"><div class="kepala"><h2>${esc(x.nama||x.judul||'Tanpa nama')}</h2><span class="st ${TAMPIL.includes(x.status)?'b':'t'}">${esc(x.status)}</span></div><div class="mute">${SATU[x.jenis]}, ${waktu(x.waktu)}${x.laporan?` <span class="lapor">Dilaporkan ${x.laporan} kali</span>`:''}</div>${isi(x)}
+ <div class="aksi">${x.status==='Dihapus pemilik'||!x.id?'<span class="mute">Hanya bisa dibaca.</span>':TOMBOL[x.jenis].filter(t=>t[0]!==x.status).map(t=>`<button class="${t[2]}" data-status="${t[0]}">${t[1]}</button>`).join('')}${x.jenis==='iklan'&&!foto[x.id]?'<button data-foto>Lihat foto</button>':''}</div></li>`).join('')||`<li>${tab==='cek'&&!$('#cari').value?'Semua kiriman sudah dicek.':'Tidak ada yang cocok.'}</li>`}
+$('#nav').onclick=e=>{const t=e.target.closest('[data-tab]')?.dataset.tab;if(t){tab=t;$('#saring').value='';gambar();$('#nav [aria-current]').focus()}};
+$('#cari').oninput=$('#saring').onchange=()=>gambar();$('#muat').onclick=()=>muat();
+$('#isi').onclick=async e=>{const b=e.target.closest('button');if(!b||sibuk)return;const li=b.closest('li'),{jenis,id}=li.dataset,x=data.find(y=>y.jenis===jenis&&String(y.id)===id),s=b.dataset.status;
+ const tanya={Diblokir:'Semua masukannya ikut disembunyikan. Klik lagi untuk memblokir',lepas:'Nama bisa dipakai orang lain. Klik lagi untuk melepas'}[s];if(tanya&&!b.dataset.yakin){b.dataset.yakin=1;b.textContent=tanya;return}
+ sibuk=true;li.querySelectorAll('button').forEach(y=>y.disabled=true);kabar('Mengirim…');
+ const j=await api('foto'in b.dataset?{aksi:'gambar',id}:jenis==='nama'?{aksi:'nama',id,status:s}:{aksi:'status',apa:jenis,id,status:s});sibuk=false;
+ if(!j.ok){kabar(j.pesan||'Gagal, coba lagi.',1);return gambar()}
+ if('foto'in b.dataset){foto[id]=j;kabar('');return gambar()}
+ const teks=`${x.nama||x.judul}: ${s==='lepas'?'nama dilepas':s}`;x.status=s;if(s==='lepas')data=data.filter(y=>y!==x);gambar();kabar(teks);if(jenis==='nama')muat(true)};
+setInterval(()=>{if(!document.hidden&&!sibuk&&!document.querySelector('[data-yakin]'))muat(true)},120000);muat();
+</script></body></html>

@@ -89,5 +89,14 @@ assert(post({jenis:'lapor',id:'a',nama:'b'}).ok);
  for(let i=0;i<60;i++)c.kabari('a','b','info','c');assert(surat.length<=40);
  assert.deepEqual(JSON.parse(c.doGet()).kunjung,{kunjungan:0,pengunjung:0,hariIni:0});post({jenis:'kunjungan',baru:true,harian:true});post({jenis:'kunjungan'});S.kunjungan.splice(1,0,['2026-01-01',7,5,4]);
  assert.deepEqual(post({jenis:'kunjungan',harian:true}).kunjung,{kunjungan:10,pengunjung:5,hariIni:2});assert.equal(S.kunjungan.length,3)}
+{const kunci='7'.repeat(64),k=(aksi,d={})=>post({jenis:'kelola',aksi,kunci,...d}),K=x=>x.repeat(32);assert.match(c.KELOLA,/^[0-9a-f]{64}$/);assert(!k('daftar').ok);   // kunci salah ditolak
+ const asli=c.KELOLA;c.KELOLA=c.sidikKelola(kunci);assert(!post({jenis:'kelola',aksi:'daftar'}).ok);
+ post({jenis:'nama',nama:'Nakal',kunci:K('9')});post({jenis:'masukan',kunci:K('9'),pesan:'tes kurasi'});const mid=msk()[0].id;post({jenis:'iklan',iklan:{...iklan,id:'kurasi01'},token:'0099'});
+ let t=k('daftar');assert(t.ok&&t.iklan.some(x=>x.id==='kurasi01')&&t.info);assert(!JSON.stringify(t).includes('0099'));assert(!JSON.stringify(t).includes(S.nama.at(-1)[2]));                       // kode hapus iklan & sidik nama tidak ikut
+ const n=t.nama.at(-1);assert.deepEqual([n.nama,n.jumlah,n.status],['Nakal',1,'Belum dicek']);assert.equal(k('gambar',{id:'kurasi01'}).depan,foto);
+ assert(k('status',{apa:'iklan',id:'kurasi01',status:'Tidak layak'}).ok);assert(!get().some(x=>x.id==='kurasi01'));assert(k('status',{apa:'iklan',id:'kurasi01',status:'Layak tayang'}).ok);assert(get().some(x=>x.id==='kurasi01'));
+ for(const d of[{apa:'iklan',id:'kurasi01',status:'Tayang'},{apa:'nama',id:n.id,status:'Layak'},{apa:'iklan',id:'x',status:'Tidak layak'},{apa:'masukan',id:'',status:'Sembunyi'},{apa:'iklan',id:iklan.id,status:'Layak tayang'}])assert(!k('status',d).ok);
+ assert(k('nama',{id:n.id,status:'Diblokir'}).ok);assert(!msk().some(x=>x.id===mid));assert(post({jenis:'masukan',kunci:K('9'),pesan:'lagi'}).masuk);assert(!post({jenis:'nama',nama:'nakal',kunci:K('8')}).ok);   // diblokir: tidak bisa mengirim, nama tetap terkunci
+ assert(k('nama',{id:n.id,status:'lepas'}).ok);assert(post({jenis:'nama',nama:'nakal',kunci:K('8')}).ok);assert(!k('hapus').ok);c.KELOLA=asli;S.nama.pop();S.iklan.pop();S.masukan.pop()}
 if(require.main===module)console.log('server OK');
-module.exports={S,surat,prop,get:p=>c.doGet({parameter:p}),post:t=>c.doPost({postData:{contents:t}})};   // untuk uji halaman secara lokal
+module.exports={konteks:c,S,surat,prop,get:p=>c.doGet({parameter:p}),post:t=>c.doPost({postData:{contents:t}})};   // untuk uji halaman secara lokal

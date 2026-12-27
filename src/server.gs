@@ -7,7 +7,7 @@ var KOLOM = {iklan:['waktu','id','token','nama','promo','alamat','kontak','jam',
              masukan:['waktu','rute','nilai','pesan','nama','status','id','balas','suka','tidak'], lapor:['waktu','id','nama'], gambar:['id','b1','b2','b3'],
              referal:['link','produk','harga','toko','kategori','kota','gambar','status'],   // tautan afiliasi pengelola, diisi sendiri
              info:['id','jenis','judul','sampai','url','sumber','terbit','status','asal'],
-             nama:['waktu','nama','kunci'],   // satu nama untuk satu pemain; kunci = sidik acak dari browser pemain. Hapus barisnya untuk melepas nama
+             nama:['waktu','nama','kunci','status'],   // satu nama untuk satu pemain; kunci = sidik acak dari browser pemain. Hapus barisnya untuk melepas nama
              kunjungan:['tanggal','kunjungan','pengunjung','pengunjung_baru']};   // hanya jumlah, tanpa data pribadi
 var KOL_STATUS = KOLOM.iklan.indexOf('status')+1;
 var GAME = 'https://andreassandhi.github.io/Intermoda-DKI-Jakarta-2027/';
@@ -191,7 +191,39 @@ function publik(a,gambar,depan){
 // nama dianggap sama bila huruf dan angkanya sama: "Joni", "joni", dan "Jo-ni" satu nama
 function intiNama(v){return String(v).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')}
 var NAMA_KHUSUS=['admin','administrator','pengelola','moderator','pemain'];
-function namaDari(kunci){if(!/^[0-9a-f]{32}$/.test(String(kunci)))return '';var k=tandaKurasi('nama',String(kunci)),x=baris('nama').filter(function(x){return String(x.kunci)===k})[0];return x?String(x.nama):''}
+function namaDari(kunci){if(!/^[0-9a-f]{32}$/.test(String(kunci)))return '';var k=tandaKurasi('nama',String(kunci)),x=baris('nama').filter(function(x){return String(x.kunci)===k&&x.status!==BLOKIR})[0];return x?String(x.nama):''}
+// ===== KURASI LOKAL (kurasi/server.mjs di laptop pengelola) =====
+// KELOLA hanya sidik (HMAC) dari kunci acak 256 bit, jadi aman terlihat publik. Kuncinya hanya ada di laptop pengelola.
+var KELOLA='3200c8b5ba8eb13d4e7b17a056c1950fbe1088fd8f5c71650651f3fc56775c7c', BLOKIR='Diblokir';
+function sidikKelola(k){return Utilities.computeHmacSha256Signature(String(k),'intermoda-kelola').map(function(x){return ('0'+(x&255).toString(16)).slice(-2)}).join('')}
+function kelola(d){
+  if(!/^[0-9a-f]{64}$/.test(String(d.kunci))||sidikKelola(d.kunci)!==KELOLA)return {ok:false,pesan:'Kunci pengelola tidak cocok dengan server.'};
+  var wkt=function(v){var t=new Date(v);return isNaN(t)?'':t.toISOString()},id=String(d.id||'');
+  if(d.aksi==='daftar'){
+    var lp={},ms=baris('masukan'),punya={},induk={};baris('lapor').forEach(function(x){lp[x.id]=(lp[x.id]||0)+1});
+    ms.forEach(function(x){var n=intiNama(x.nama);punya[n]=(punya[n]||0)+1;if(x.id)induk[x.id]=String(x.nama||'Pemain')});
+    return {ok:true,kunjung:jumlahKunjungan(),
+      iklan:baris('iklan').map(function(a){var o=publik(a,false,false);o.waktu=wkt(a.waktu);o.status=String(a.status);o.asal=String(a.asal_lokasi||'');o.laporan=lp[a.id]||0;return o}),
+      masukan:ms.map(function(x){return {id:String(x.id||''),waktu:wkt(x.waktu),nama:String(x.nama||''),rute:String(x.rute),nilai:String(x.nilai),pesan:String(x.pesan),suka:+x.suka||0,tidak:+x.tidak||0,status:String(x.status||'Lama, tidak tampil'),balasanUntuk:x.balas?induk[x.balas]||'masukan yang sudah tidak ada':'',laporan:x.id?lp[x.id]||0:0}}),
+      info:baris('info').map(function(x){return {id:String(x.id),waktu:wkt(x.terbit),judul:String(x.judul),kelompok:String(x.jenis),sampai:tglSel(x.sampai),url:String(x.url),asal:String(x.asal||''),status:String(x.status)}}),
+      nama:baris('nama').map(function(x){return {id:String(x.kunci).slice(0,16),waktu:wkt(x.waktu),nama:String(x.nama),jumlah:punya[intiNama(x.nama)]||0,status:String(x.status||'Belum dicek')}})}}
+  if(d.aksi==='gambar')return {ok:true,gambar:bacaGambar(id),depan:bacaGambar(id+'-depan')};
+  if(d.aksi==='status'){
+    var boleh={iklan:[LAYAK,TOLAK],masukan:[LAYAK,SEMBUNYI],info:[TAYANG,SEMBUNYI]},jenis=String(d.apa);
+    if(!boleh.hasOwnProperty(jenis)||boleh[jenis].indexOf(d.status)<0||!id)return {ok:false,pesan:'Perintah tidak sah.'};
+    var r=baris(jenis),i=r.map(function(x){return String(x.id)}).indexOf(id);
+    if(i<0)return {ok:false,pesan:'Kiriman ini sudah tidak ada.'};
+    if(r[i].status===DIHAPUS)return {ok:false,pesan:'Iklan ini sudah dihapus pemiliknya.'};
+    sheet(jenis).getRange(i+2,KOLOM[jenis].indexOf('status')+1).setValue(d.status);return {ok:true}}
+  if(d.aksi==='nama'){
+    var nn=baris('nama'),ni=nn.map(function(x){return String(x.kunci).slice(0,16)}).indexOf(id);
+    if(['Layak',BLOKIR,'lepas'].indexOf(d.status)<0||id.length!==16)return {ok:false,pesan:'Perintah tidak sah.'};
+    if(ni<0)return {ok:false,pesan:'Nama ini sudah tidak ada.'};
+    if(d.status==='lepas'){sheet('nama').deleteRow(ni+2);return {ok:true}}
+    sheet('nama').getRange(1,1,1,KOLOM.nama.length).setValues([KOLOM.nama]);sheet('nama').getRange(ni+2,KOLOM.nama.indexOf('status')+1).setValue(d.status);
+    if(d.status===BLOKIR)baris('masukan').forEach(function(x,k){if(x.id&&intiNama(x.nama)===intiNama(nn[ni].nama))sheet('masukan').getRange(k+2,KOLOM.masukan.indexOf('status')+1).setValue(SEMBUNYI)});
+    return {ok:true}}
+  return {ok:false,pesan:'Perintah tidak dikenal.'}}
 function doPost(e){
   var kunci=LockService.getScriptLock();kunci.waitLock(10000);
   try{
@@ -225,6 +257,7 @@ function doPost(e){
       sheet('masukan').getRange(ji+2,KOLOM.masukan.indexOf('suka')+1,1,2).setValues([[su,ti]]);return json({ok:true,suka:su,tidak:ti})}
     if(d.jenis==='kunjungan'){catatKunjungan(d);return json({ok:true,kunjung:jumlahKunjungan()})}
     if(d.jenis==='info')return json(kirimInfo(d));
+    if(d.jenis==='kelola')return json(kelola(d));
     if(d.jenis==='kurasi')return json(kurasi(d));
     if(d.jenis==='lapor'){sheet('lapor').appendRow([now,teks(d.id,40),teks(d.nama,80)]);
       // pengelola tidak selalu berjaga: iklan yang belum diperiksa diturunkan sementara setelah beberapa laporan; yang sudah "Layak tayang" tidak

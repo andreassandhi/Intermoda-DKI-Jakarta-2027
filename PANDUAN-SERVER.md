@@ -17,6 +17,12 @@
 ## Kurasi lewat email
 Setiap iklan baru, info kiriman warga, dan laporan pertama mengirim email (paling banyak 30 per hari). Buka tautannya, lalu pilih **Tayangkan** atau **Turunkan**. Jangan teruskan email itu: tautannya bisa dipakai siapa pun. Bila tidak dibuka, iklan tetap tayang 30 hari; info dengan tautan yang tidak dikenal tetap menunggu.
 
+## Kurasi di laptop
+Klik dua kali `Buka-Kurasi.cmd` (butuh Node.js), lalu halaman http://127.0.0.1:8790 terbuka. Isinya nama pemain, iklan, masukan, balasan, info, dan jumlah laporan, langsung dari Google Sheet. Tutup jendela hitamnya bila selesai.
+- **Setujui** = sudah diperiksa. **Turunkan** / **Sembunyikan** = tidak tampil di game; barisnya tetap ada di sheet.
+- **Blokir** nama = pemiliknya tidak bisa menulis lagi dan semua masukannya disembunyikan. **Lepas nama** = nama bisa dipakai orang lain.
+- Kuncinya di `.intermoda-kurasi/kunci.txt` dalam folder pengguna Windows. Jangan dibagikan atau dimasukkan ke repo. Di laptop baru: salin berkas itu. Bila bocor: hapus, jalankan `node kurasi/server.mjs --sidik`, ganti `KELOLA` di `src/server.gs` dengan hasilnya, lalu pasang ulang skripnya.
+
 ## Ringkasan harian
 Email ringkasan dikirim sekitar pukul 07.00 (zona waktu proyek Apps Script) bila ada iklan yang belum diperiksa, laporan, atau masukan baru. Di sheet `iklan`, kolom `status`: **Tayang otomatis** = iklan baru, sudah tampil tetapi belum Anda periksa; **Layak tayang** = sudah diperiksa dan tampil; **Tidak layak** atau **Menunggu** = tidak tampil. Klik tautan di kolom `pratinjau` untuk melihat iklan dan gambarnya persis seperti di game (jangan sebarkan tautan ini; isinya kode rahasia iklan). Periksa juga gambar dan link Shopee. Yang harus diturunkan: penipuan, judi, pinjaman ilegal, konten dewasa, nomor atau alamat milik orang lain. Ragu berarti `Tidak layak`.
 
