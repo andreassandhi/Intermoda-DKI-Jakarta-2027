@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a4b8c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DsIeqheTJMJUSyqdAcOyVch+ZRuzR1kuu6c63f2Kakw=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-tZ6OISrjTBwm6GrYvcKrY/LkyeXsbg8RyfiZYmTnh7k='; style-src 'unsafe-inline'; img-src data: blob: https://tile.openstreetmap.org https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; connect-src https://script.google.com https://script.googleusercontent.com https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DsIeqheTJMJUSyqdAcOyVch+ZRuzR1kuu6c63f2Kakw=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-1gm4erz/XlD49sja8G6ibCBuiMM9iXXoTs9yB7zuOQI='; style-src 'unsafe-inline'; img-src data: blob: https://tile.openstreetmap.org https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; connect-src https://script.google.com https://script.googleusercontent.com https://*.susercontent.com https://shopee.co.id https://*.shopee.co.id; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -848,6 +848,10 @@ dialog[open]{opacity:1;transform:none;transition-duration:.25s}
 dialog::backdrop{opacity:0;transition:opacity .2s var(--ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
 dialog[open]::backdrop{opacity:1}
 @starting-style{dialog[open]{opacity:0;transform:scale(.96)}dialog[open]::backdrop{opacity:0}}
+/* keterangan peta: satu baris tipis supaya peta tidak tertutup */
+.ket-peta:has(#ke-iklan){display:flex;align-items:center;gap:4px 12px;padding:4px 12px}.ket-peta:has(#ke-iklan) #ket{flex:1;min-width:0;padding:0;line-height:1.35}.ket-peta:has(#ke-iklan) #isian{flex:none;padding:0}
+#isian #ke-iklan{min-height:28px;padding:2px 0;border:0;background:none;color:var(--r);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+@media(pointer:coarse){#isian #ke-iklan{min-height:44px}}
 /* HP: jendela menjadi lembar yang naik dari bawah, dekat jempol */
 @media(max-width:559px){
  dialog#d-progres,dialog#d-info,dialog#d-kartu,dialog#d-tahap,dialog#d-syarat,dialog#jendela{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:16px 16px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
@@ -2107,7 +2111,7 @@ const isi=(id,label,maks)=>`<label for="${id}">${label}</label><input id="${id}"
 function setForm(rute,stops,kunci=''){const box=$('#isian');
  if(rute===isianRute)return;isianRute=rute;if(rute)ruteTerakhir=rute;
  if(!rute){box.innerHTML='';return}
- box.innerHTML='<p class="row actions"><button id="ke-iklan">Lihat atau pasang iklan di rute ini</button></p>';
+ box.innerHTML='<button id="ke-iklan" title="Lihat atau pasang iklan di rute ini">Iklan di rute ini</button>';
  $('#ke-iklan').onclick=()=>{fq=fk=fh='';ft=kunci;bukaPanel('iklan',true);bukaForm(false);gambarIklan();
   titikRute.clearLayers();const h=[...new Set(stops)];
   h.forEach(i=>L.circleMarker([P[i][1],P[i][2]],{radius:6,color:'#0a4b8c',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(name(i)).on('click',e=>{L.DomEvent.stopPropagation(e);pilihTitik([P[i][1],P[i][2]],labelOf.get(i))}).addTo(titikRute));
@@ -2313,7 +2317,7 @@ function showTrip(a,b,legs,step){
  legs.forEach((l,n)=>{if(step===undefined||n===step){const g=legPath(l);for(const f of l.km>4?[.2,.8]:[.75])panahDi(g,f,MODE[l.m][1])}});
  pin(a,'Asal');pin(b,'Tujuan');areaLabels(legs.flatMap(l=>l.stops));
  fit(step===undefined?[...legs.flatMap(legPath),[P[a][1],P[a][2]],[P[b][1],P[b][2]]]:legPath(legs[step]));
- $('#ket').textContent=legs.map(l=>`${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':l.r}`).join(' → ')+' · garis putus-putus = jalan kaki · melewati '+areas(legs).join(' → ');
+ $('#ket').textContent=legs.map(l=>`${MODE[l.m][0]} ${l.m==='mrt'||l.m==='lrt'?'':l.r}`).join(' → ')+' · ┄ jalan kaki';
 }
 const GRUP=[['in','✅ Termasuk tarif integrasi',Object.keys(MODE).filter(k=>!LUAR.includes(k))],['out','❌ Di luar integrasi, bayar terpisah',LUAR]];
 // lokasi satu halte: semua titik bernama sama di daerah itu (arah berbeda / peron berbeda)
