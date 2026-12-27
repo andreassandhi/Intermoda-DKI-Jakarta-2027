@@ -25,6 +25,9 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .ad{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:6px}.ad small{display:block;color:var(--mute)}
 .voucher{display:inline-block;margin-top:4px;border:2px dashed #127a3e;border-radius:8px;padding:4px 8px;background:#eefaf1;font-weight:700;color:#127a3e}
 .voucher.habis{border-color:#999;background:#f1f1f1;color:#777}
+.wil{border:1px solid #cfc4bd;border-radius:10px;padding:8px 10px;margin:6px 0}
+.wil summary{cursor:pointer;font-weight:600;font-size:14px}.wil .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.wil .angkot button{border:0;padding:0;background:none;margin:0}.wil h4{margin:10px 0 4px;font-size:13px}
 .tag{font-size:10px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px;color:var(--mute)}
 .area{background:#1f1b1a;color:#fff;border:0;font-size:11px;font-weight:600}.area:before{display:none}
 @media(min-width:960px){
@@ -63,7 +66,7 @@ ol{margin:6px 0;padding-left:20px}
 <div id="view"></div>
 </div>
 <aside class="peta card" id="peta">
- <div class="row"><select id="rute" class="grow" aria-label="Sorot satu rute"></select><button id="semua">Semua rute</button></div>
+ <div class="row"><select id="rute" class="grow" aria-label="Sorot satu rute"></select><button id="semua">Tampilkan semua</button><button id="kosong">Kosongkan</button></div>
  <div class="filter" id="filter"></div>
  <div id="leaflet"></div>
  <div class="mute" id="ket"></div>
@@ -96,23 +99,52 @@ const allStops=[...byLabel].map(([label,i])=>({label,i,key:label.toLowerCase()})
 function suggest(id){const el=$('#'+id),box=$('#s-'+id);
  const show=()=>{const q=el.value.trim().toLowerCase();
   if(q.length<2){box.innerHTML='';return}
-  const hit=allStops.filter(s=>s.key.includes(q)).sort((a,b)=>(b.key.startsWith(q)-a.key.startsWith(q))||a.label.localeCompare(b.label)).slice(0,30);
-  box.innerHTML=hit.length?hit.map(s=>`<button data-l="${esc(s.label)}">${esc(s.label)}<small>${esc(P[s.i][3])} · ${[...new Set(ADJ.served[s.i].map(([n])=>DATA.lines[n].r))].slice(0,6).map(esc).join(', ')}</small></button>`).join(''):'<button disabled>Tidak ditemukan</button>'};
+  const hit=allStops.filter(s=>s.key.includes(q)&&(id!=='dari'||!wf[0]||inWil(s.i))).sort((a,b)=>(b.key.startsWith(q)-a.key.startsWith(q))||a.label.localeCompare(b.label)).slice(0,30);
+  box.innerHTML=hit.length?hit.map(s=>`<button data-l="${esc(s.label)}">${esc(s.label)}<small>${esc(WIL[P[s.i][4]]?.slice(2).reverse().join(', ')||P[s.i][3])} · ${[...new Set(ADJ.served[s.i].map(([n])=>DATA.lines[n].r))].slice(0,6).map(esc).join(', ')}</small></button>`).join(''):`<button disabled>Tidak ditemukan${id==='dari'&&wf[0]?' di wilayah yang disaring':''}</button>`};
  el.oninput=show;
  el.onfocus=()=>{el.select();setTimeout(()=>el.scrollIntoView({block:'start',behavior:'smooth'}),250)};
  el.onblur=()=>setTimeout(()=>box.innerHTML='',250);
  box.onclick=e=>{const b=e.target.closest('button[data-l]');if(!b)return;el.value=b.dataset.l;box.innerHTML='';el.blur()};
  V.querySelector(`[data-x="${id}"]`).onclick=()=>{el.value='';box.innerHTML='';el.focus()};
 }
+// ===== SARING ASAL PER WILAYAH =====
+const WIL=DATA.wil,LVL=['Provinsi','Kota / Kabupaten','Kecamatan','Kelurahan'];
+let wf=['','','',''],wOpen=false;
+const inWil=i=>{const w=WIL[P[i][4]];return !!w&&wf.every((v,n)=>!v||w[n]===v)};
+const wStops=()=>allStops.filter(s=>inWil(s.i));
+function wilBox(){return `<details class="wil" id="wil" ${wOpen?'open':''}><summary>📍 Saring asal per wilayah</summary><div class="grid">${LVL.map((t,n)=>`<div><label for="w${n}">${t}</label><select id="w${n}" data-n="${n}"></select></div>`).join('')}</div><div id="wres"></div></details>`}
+function fillWil(){
+ LVL.forEach((t,n)=>{const el=$('#w'+n),opts=[...new Set(WIL.filter(w=>wf.slice(0,n).every((v,k)=>!v||w[k]===v)).map(w=>w[n]))].sort((a,b)=>a.localeCompare(b));
+  el.disabled=n>0&&!wf[n-1];el.innerHTML='<option value="">Semua</option>'+opts.map(o=>`<option ${o===wf[n]?'selected':''}>${esc(o)}</option>`).join('')});
+ const R=$('#wres');if(!wf[0]){R.innerHTML='<p class="mute">Pilih provinsi dulu.</p>';return}
+ const stops=wStops(),found=new Map();
+ stops.forEach(s=>DATA.lines.forEach(l=>{if(l.s.includes(s.i))found.set(l.m+'|'+l.r,l)}));
+ const nama=wf.filter(Boolean).at(-1);
+ R.innerHTML=`<p><b>${found.size} rute angkutan</b> dan ${stops.length.toLocaleString('id-ID')} halte di ${esc(nama)}. Ketuk rute untuk melihatnya di peta.</p>`+
+  Object.entries(MODE).map(([m,v])=>{const r=[...found].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true}));
+   return r.length?`<h4>${v[0]} (${r.length})</h4><div class="angkot">${r.map(([k,l])=>`<button data-r="${k}" title="${esc(l.n)}">${chip(l)}</button>`).join(' ')}</div>`:''}).join('')+
+  (wf[2]?`<h4>Halte di sini: ketuk untuk jadi titik berangkat</h4><div class="sug" style="display:block">${stops.map(s=>`<button data-s="${esc(s.label)}">${esc(s.label)}</button>`).join('')}</div>`:'<p class="mute">Pilih kecamatan atau kelurahan untuk melihat daftar haltenya.</p>')+
+  (wf[3]?'<p class="mute">Batas kelurahan adalah perkiraan (titik pusat terdekat), jadi halte di perbatasan bisa masuk kelurahan sebelah.</p>':'');
+}
+function setupWil(){
+ const box=$('#wil');box.ontoggle=()=>wOpen=box.open;
+ box.onchange=e=>{const n=+e.target.dataset.n;wf[n]=e.target.value;wf.fill('',n+1);fillWil();
+  const s=wStops();if(wf[0]&&s.length)fit(s.map(x=>[P[x.i][1],P[x.i][2]]))};
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){showRoute(b.dataset.r);if(innerWidth<960)$('#peta').scrollIntoView({behavior:'smooth'})}
+  if(b.dataset.s){$('#dari').value=b.dataset.s;$('#ke').focus()}};
+ fillWil();
+}
 function home(){trip=null;if(mapReady)showNetwork();
  V.innerHTML=`<div class="card"><h2>Mau pergi ke mana?</h2>
  <label>Tanggal perjalanan: <b>${tglID(date)}</b></label><div class="dates">${[['2026-12-27','27 Des<br>tarif lama'],['2026-12-31','31 Des<br>promo Rp1'],['2027-01-02','2 Jan 2027<br>tarif baru']].map(([v,t])=>`<button data-d="${v}" class="${date===v?'on':''}">${t}</button>`).join('')}</div>
+ ${wilBox()}
  ${field('dari','Berangkat dari')}
  ${field('ke','Tujuan')}
  <p class="row"><button id="swap">⇅ Tukar asal & tujuan</button></p>
  <p class="row actions"><button class="pri" id="cari">Cari rute</button><button id="misi">🎲 Misi acak</button></p><div id="err" class="no"></div></div>${banner()}<div id="res"></div>${myVouchers()}`;
  V.querySelector('.dates').onclick=e=>{const d=e.target.closest('button')?.dataset.d;if(!d)return;const a=$('#dari').value,b=$('#ke').value;date=d;home();$('#dari').value=a;$('#ke').value=b};
- suggest('dari');suggest('ke');
+ suggest('dari');suggest('ke');setupWil();
  $('#swap').onclick=()=>{const a=$('#dari').value;$('#dari').value=$('#ke').value;$('#ke').value=a};
  $('#cari').onclick=()=>{const a=byLabel.get($('#dari').value),b=byLabel.get($('#ke').value);
    if(a===undefined||b===undefined||a===b){$('#err').textContent='Pilih asal dan tujuan yang berbeda: ketik, lalu ketuk salah satu saran.';return}document.activeElement.blur();find(a,b)};
@@ -241,7 +273,7 @@ function adSlots(legs){
  return hit.map((a,n)=>({a,i:stops[Math.min(stops.length-1,Math.round((n+1)*(stops.length-1)/3))],open:false}));
 }
 const logo=a=>a?`<span class="logo" style="background:${esc(a.warna)}">${esc(a.ikon)}</span>`:'<span class="logo" style="background:#e7e0da">➕</span>';
-const adText=(a,d)=>a?`<b>${esc(a.nama)}</b> <span class="tag">IKLAN CONTOH</span><br>${esc(a.promo)}<br>${vouchers[a.nama]&&(d||aktif(vouchers[a.nama]))?vBox(vouchers[a.nama]):'<small>Tebak tarif dengan benar untuk membuka diskon</small>'}`:'<b>Slot iklan tersedia</b><br><small>Ruang untuk UMKM di rute ini</small>';
+const adText=(a,d)=>a?`<b>${esc(a.nama)}</b> <span class="tag">IKLAN CONTOH</span><br>${esc(a.promo)}<br>${vouchers[a.nama]&&(d||aktif(vouchers[a.nama]))?vBox(vouchers[a.nama])+infoVoucher(a,vouchers[a.nama]):'<small>Tebak tarif dengan benar untuk membuka diskon</small>'}`:'<b>Slot iklan tersedia</b><br><small>Ruang untuk UMKM di rute ini</small>';
 // voucher = status + masa berlaku, disimpan di HP pemain; ditunjukkan ke kasir, tanpa server
 let vouchers={};
 try{vouchers=JSON.parse(localStorage.getItem('angkot-voucher'))||{}}catch(e){}
@@ -250,20 +282,23 @@ const sisa=v=>{const s=Math.max(0,Math.ceil((v.sampai-Date.now())/1000));return[
 const jamID=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const vText=v=>aktif(v)?`✅ AKTIF · diskon ${v.d}% · sisa <span data-sampai="${v.sampai}">${sisa(v)}</span><br><small>Berlaku sampai ${jamID(v.sampai)}. Tunjukkan layar ini ke kasir; divalidasi oleh pemasang iklan.</small>`:'⌛ KEDALUWARSA';
 const vBox=v=>`<span class="voucher ${aktif(v)?'':'habis'}">${vText(v)}</span>`;
-function terbitkan(a,d){if(!a||!d)return;const v=vouchers[a.nama];
- if(aktif(v))v.d=Math.max(v.d,d);else vouchers[a.nama]={d,sampai:Date.now()+(a.jam||24)*36e5};
+// catat di perjalanan mana voucher didapat, supaya pemain ingat tempat menukarnya
+const asalVoucher=(t,i)=>({dari:P[t.a][0],ke:P[t.b][0],rute:t.o.legs.map(l=>`${MODE[l.m][0]}${l.m==='mrt'||l.m==='lrt'?'':' '+l.r}`).join(' → '),halte:P[i][0],wil:WIL[P[i][4]]?.slice(1,3).reverse().join(', ')||P[i][3]});
+const infoVoucher=(a,v)=>`<small>${a.alamat?`🏪 <b>Tukar di:</b> ${esc(a.alamat)}`:'🏪 Alamat toko belum diisi pemasang iklan.'}</small>${v?.info?`<small>🚩 <b>Didapat di rute:</b> ${esc(v.info.dari)} → ${esc(v.info.ke)} (${esc(v.info.rute)})<br>📍 Bendera dekat ${esc(v.info.halte)}, ${esc(v.info.wil)}</small>`:''}`;
+function terbitkan(a,d,info){if(!a||!d)return;const v=vouchers[a.nama];
+ if(aktif(v)){v.d=Math.max(v.d,d);v.info??=info}else vouchers[a.nama]={d,sampai:Date.now()+(a.jam||24)*36e5,info};
  try{localStorage.setItem('angkot-voucher',JSON.stringify(vouchers))}catch(e){}}
 setInterval(()=>document.querySelectorAll('[data-sampai]').forEach(el=>{const v={sampai:+el.dataset.sampai};
  if(aktif(v))el.textContent=sisa(v);else{const box=el.closest('.voucher');box.classList.add('habis');box.textContent='⌛ KEDALUWARSA'}}),1000);
 function myVouchers(){const list=ADS.filter(a=>aktif(vouchers[a.nama]));
- return list.length?`<div class="card"><h3>🎟️ Voucher aktif saya</h3>${list.map(a=>`<div class="ad">${logo(a)}<span><b>${esc(a.nama)}</b> <span class="tag">IKLAN CONTOH</span><br>${esc(a.promo)}<br>${vBox(vouchers[a.nama])}</span></div>`).join('')}</div>`:''}
+ return list.length?`<div class="card"><h3>🎟️ Voucher aktif saya</h3>${list.map(a=>`<div class="ad">${logo(a)}<span><b>${esc(a.nama)}</b> <span class="tag">IKLAN CONTOH</span><br>${esc(a.promo)}<br>${vBox(vouchers[a.nama])}${infoVoucher(a,vouchers[a.nama])}</span></div>`).join('')}</div>`:''}
 function showAds(t){
  t.flags??=adSlots(t.o.legs);adLayer.clearLayers();
  const d=diskon(t),card=document.createElement('div');card.className='card';V.appendChild(card);
  const markers=t.flags.map((f,n)=>{
   const icon=()=>L.divIcon({className:'flag',html:f.open?logo(f.a):'🚩',iconSize:[34,34],iconAnchor:f.open?[17,40]:[6,34],popupAnchor:[8,-34]});
   const m=L.marker([P[f.i][1],P[f.i][2]],{icon:icon(),zIndexOffset:2000,title:'Bendera UMKM '+(n+1)}).addTo(adLayer).bindPopup(()=>adText(f.a,d)+`<br><small>Dekat ${name(f.i)}</small>`);
-  m.on('click',()=>{f.open=true;terbitkan(f.a,d);m.setIcon(icon());draw()});return m});
+  m.on('click',()=>{f.open=true;terbitkan(f.a,d,asalVoucher(t,f.i));m.setIcon(icon());draw()});return m});
  function draw(){const got=t.flags.filter(f=>f.open).length;
   card.innerHTML=`<h3>🚩 Tangkap bendera UMKM (${got}/${t.flags.length})</h3><div class="mute">Ketuk bendera di peta atau di bawah ini. Diskonmu: <b>${d}%</b> (20% = tebakan tepat & cashback diklaim).</div>`+
    t.flags.map((f,n)=>`<button class="ad" data-n="${n}">${f.open?logo(f.a):'<span class="logo" style="background:#fff">🚩</span>'}<span>${f.open?adText(f.a,d):`<b>Bendera ${n+1}</b><small>Dekat ${name(f.i)} · ketuk untuk membuka</small>`}</span></button>`).join('')}
@@ -271,7 +306,7 @@ function showAds(t){
  draw();
 }
 let mapReady=false;
-const on={brt:true,mrt:true,lrt:true,nonbrt:false,mikro:false,tjd:false};
+const on={brt:false,mrt:false,lrt:false,nonbrt:false,mikro:false,tjd:false};
 const ORDER=['mikro','nonbrt','tjd','brt','lrt','mrt'];
 const linePath=l=>l.g||l.s.map(i=>[P[i][1],P[i][2]]);
 // potongan garis untuk satu perjalanan (dari halte naik sampai halte turun)
@@ -289,7 +324,7 @@ function showNetwork(){
  document.body.classList.remove('trip');adLayer.clearLayers();overlay.clearLayers();$('#rute').value='';
  ORDER.filter(m=>on[m]).forEach(m=>DATA.lines.forEach((l,n)=>{if(l.m!==m)return;
   stroke(m,linePath(l),m==='mrt'||m==='lrt'?6:m==='brt'?3.5:2,m==='mikro'?.7:.85).bindTooltip(`${MODE[m][0]} ${esc(l.r)} · ${esc(l.n)}`,{sticky:true}).on('click',()=>showRoute(m+'|'+l.r))}));
- $('#ket').textContent='Ketuk garis untuk menyorot satu rute. Cubit atau pakai tombol +/− untuk zoom.';
+ $('#ket').textContent=Object.values(on).some(Boolean)?'Ketuk garis untuk menyorot satu rute. Cubit atau pakai tombol +/− untuk zoom.':'Peta masih kosong. Pilih satu rute di atas, atau centang jenis angkutan.';
 }
 function showRoute(key){
  document.body.classList.remove('trip');adLayer.clearLayers();
@@ -321,7 +356,9 @@ $('#filter').onchange=e=>{on[e.target.value]=e.target.checked;showNetwork()};
 const uniqRoutes=new Map();DATA.lines.forEach(l=>uniqRoutes.set(l.m+'|'+l.r,l));
 $('#rute').innerHTML='<option value="">— Sorot satu rute —</option>'+Object.entries(MODE).map(([m,v])=>`<optgroup label="${v[0]}">${[...uniqRoutes].filter(([,l])=>l.m===m).sort((a,b)=>a[1].r.localeCompare(b[1].r,'id',{numeric:true})).map(([k,l])=>`<option value="${k}">${esc(l.r)} · ${esc(l.n)}</option>`).join('')}</optgroup>`).join('');
 $('#rute').onchange=e=>e.target.value?showRoute(e.target.value):showNetwork();
-$('#semua').onclick=()=>{showNetwork();fit(DATA.lines.filter(l=>on[l.m]).flatMap(linePath))};
+const setAll=v=>{for(const k in on)on[k]=v;document.querySelectorAll('#filter input').forEach(c=>c.checked=v);showNetwork()};
+$('#kosong').onclick=()=>{setAll(false);map.setView([-6.21,106.84],11)};
+$('#semua').onclick=()=>{setAll(true);fit(DATA.lines.filter(l=>on[l.m]).flatMap(linePath))};
 mapReady=true;
 render();
 </script></body></html>

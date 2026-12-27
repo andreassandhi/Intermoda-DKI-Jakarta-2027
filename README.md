@@ -20,7 +20,10 @@ Leaflet 1.9.4 (BSD-2-Clause, `src/vendor`), ubin peta dan garis batas © kontrib
 ## Slot iklan UMKM
 Di akhir perjalanan ada 3 bendera sepanjang rute. Isinya diatur di `src/iklan.json` (`daerah` dan `rute` menentukan kapan muncul), lalu `python3 src/assemble.py`. Semua data saat ini **contoh fiktif**.
 
-Voucher hanya berupa status "aktif" dengan hitung mundur (`jam` di `iklan.json`, bawaan 24), disimpan di HP pemain, ditunjukkan ke kasir, dan divalidasi oleh pemasang iklan (tanpa server).
+Voucher hanya berupa status "aktif" dengan hitung mundur (`jam` di `iklan.json`, bawaan 24), disimpan di HP pemain (beserta rute tempat didapat dan `alamat` toko dari `iklan.json`), ditunjukkan ke kasir, dan divalidasi oleh pemasang iklan (tanpa server).
+
+## Wilayah halte
+Kecamatan: batas BPS (2020) via HDX, CC BY 3.0 IGO, dari paket `@nusawilayah/geo-data`. Kelurahan: titik pusat terdekat dari paket `geografis` (MIT), jadi **perkiraan**. Dibuat ulang dengan `src/wilayah.py`.
 
 ## Asumsi simulasi
 MRT/LRT tanpa ganti moda memakai tarif normal; tarif MRT diperkirakan dari jarak; TransJakarta lalu Transjabodetabek menjadi Rp10.000; tarif jam pagi dan golongan gratis belum dihitung.
