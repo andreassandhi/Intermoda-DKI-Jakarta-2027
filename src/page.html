@@ -20,7 +20,7 @@ main{max-width:680px;margin:0 auto;padding:12px}
 .vsaya [data-voucher]{cursor:pointer}.vsaya .ke-lokasi{margin-top:6px;min-height:40px}.vsaya>summary{cursor:pointer;font-weight:700;font-size:17px;min-height:32px;align-content:center}.vsaya>summary{list-style:none}.vsaya>summary::-webkit-details-marker{display:none}.vsaya>summary::after{content:'Buka ▾';float:right;font-size:13px;font-weight:600;color:var(--r)}.vsaya[open]>summary::after{content:'Tutup ▴'}
 .rp1{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;background:#fff4d6;border-color:#f0c75a!important}.rp1 .angka{font-size:56px;font-weight:800;line-height:1;color:var(--r)}.tglp{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.tglp span{background:#fff;border:1px solid #f0c75a;border-radius:8px;padding:4px 10px;font-weight:600}.tglp .lalu{opacity:.5;text-decoration:line-through}.tglp .kini{background:#127a3e;color:#fff;border-color:#127a3e}
 @media(max-width:959px){main{display:flex;flex-direction:column}body.trip .peta,body:has(#toko) .peta{order:-1}#leaflet{height:55vh}}
-.veh{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#eef2f6}.veh>img{width:100%!important;height:100%;min-height:0;object-fit:cover;object-position:50% 45%}.veh>svg{width:90%;height:auto}.kendaraan{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin:6px 0}
+.veh{display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:8px;background:#eef2f6}.veh>img{width:100%!important;height:100%;min-height:0;object-fit:cover;object-position:50% 45%}.kendaraan{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin:6px 0}
 .kendaraan figure{margin:0;text-align:center;font-size:11px;font-weight:700}.kendaraan .veh{width:96px;margin:0 auto 2px}
 .kendaraan .arrow{color:var(--r);font-size:22px;font-weight:800;align-self:center}
 .hero .veh{width:min(100%,220px);margin:4px auto}
@@ -399,19 +399,11 @@ const walks=(a,b,legs)=>{const s=legs[0].stops[0],e=legs.at(-1).stops.at(-1),w=[
  if(s!==a)w.push(`Awal: jalan kaki dari ${name(a)} ke ${name(s)} (sekitar ${Math.round(dist(P[a],P[s]))} m)`);
  if(e!==b)w.push(`Akhir: turun di ${name(e)}, jalan kaki ke ${name(b)} (sekitar ${Math.round(dist(P[e],P[b]))} m)`);
  return w.length?`<p class="mute">${w.join('<br>')}</p>`:''};
-// gambar kendaraan dari src/kendaraan/*.webp (menghadap kiri); moda yang belum punya gambar memakai ilustrasi SVG (menghadap kanan)
+// gambar kendaraan dari src/kendaraan: <moda>.webp menghadap kiri, <moda>-kanan.webp menghadap kanan (terpisah supaya logo tidak terbalik).
 const FOTO=__KENDARAAN__;
-const veh=(m,balik)=>`<span class="veh" role="img" aria-label="${MODE[m][0]}"${balik?' style="transform:scaleX(-1)"':''}>${FOTO[m]?`<img src="${FOTO[m]}" alt="" draggable="false">`:ilustrasi(m)}</span>`;
-function ilustrasi(m){
- const win=(x,y,n,w,h,g)=>Array.from({length:n},(_,i)=>`<rect x="${x+i*(w+g)}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#1e3a5f"/>`).join('');
- const svg=s=>`<svg viewBox="0 0 120 52" width="120" height="52" aria-hidden="true">${s}</svg>`;
- if(m==='bandara') return svg(`<path d="M3 42V14q0-8 8-8h82q18 3 24 22v14z" fill="#fff" stroke="#475569"/>${win(10,13,4,13,12,4)}<path d="M88 12q15 3 20 17H88z" fill="#0f172a"/><path d="M3 30h111l2 7H3z" fill="#0d9488"/><text x="81" y="24" font-size="13">✈</text><path d="M6 43h108" stroke="#334155" stroke-width="3"/>${[18,34,82,98].map(x=>`<circle cx="${x}" cy="46" r="4" fill="#1f2937"/>`).join('')}<path d="M0 51h120" stroke="#94a3b8" stroke-width="2"/>`);
- if(m==='krl') return svg(`<path d="M3 42V12q0-6 6-6h92q12 0 15 16v20z" fill="#f1f5f9" stroke="#475569"/>${win(9,13,5,14,13,4)}<rect x="100" y="12" width="12" height="16" rx="2" fill="#0f172a"/><path d="M3 30h113v5H3z" fill="#dc2626"/><path d="M3 36h113v3H3z" fill="#facc15"/><path d="M6 43h108" stroke="#334155" stroke-width="3"/>${[18,34,82,98].map(x=>`<circle cx="${x}" cy="46" r="4" fill="#1f2937"/>`).join('')}<path d="M0 51h120" stroke="#94a3b8" stroke-width="2"/>`);
- const line='#db2777',body='#f8fafc';   // LRT Jabodebek
- return svg(`<path d="M2 42V12q0-4 4-4h78q18 2 30 22q4 7 2 12z" fill="${body}" stroke="#475569"/>${win(8,14,4,15,13,4)}<path d="M84 13q14 3 22 17H84z" fill="#0f172a"/><path d="M2 31h108l4 6H2z" fill="${line}"/><rect x="106" y="37" width="6" height="3" fill="#fde047"/><path d="M6 43h104" stroke="#334155" stroke-width="3"/>${[18,34,82,98].map(x=>`<circle cx="${x}" cy="46" r="4" fill="#1f2937"/>`).join('')}<path d="M0 51h120" stroke="#94a3b8" stroke-width="2"/>`);
-}
+const veh=(m,kanan)=>`<span class="veh" role="img" aria-label="${MODE[m][0]}"><img src="${FOTO[kanan?m+'-kanan':m]}" alt="" draggable="false"></span>`;
 const vehicleRow=legs=>`<div class="kendaraan">${legs.map((l,n)=>`${n?'<span class="arrow">›</span>':''}<figure>${veh(l.m)}${MODE[l.m][0]}${l.m==='mrt'||l.m==='lrt'?'':' '+esc(l.r)}${LUAR.includes(l.m)?'<span class="cap out">di luar integrasi</span>':'<span class="cap in">integrasi</span>'}</figure>`).join('')}</div>`;
-const busIcon=(m,west)=>L.divIcon({className:'bus-icon',iconSize:[60,45],iconAnchor:[30,34],html:veh(m,FOTO[m]?!west:west)});
+const busIcon=(m,west)=>L.divIcon({className:'bus-icon',iconSize:[60,45],iconAnchor:[30,34],html:veh(m,!west)});
 // daerah yang dilewati, berurutan sesuai halte
 const areas=legs=>legs.flatMap(l=>l.stops.map(i=>P[i][3])).filter((r,n,x)=>r&&x.indexOf(r)===n);
 const areaText=legs=>`<p><b>Melewati:</b> ${areas(legs).join(' → ')}</p>`;
@@ -569,7 +561,7 @@ data:['Sumber data',()=>`<div class="kisi"><div class="lebar"><h3>Dari mana data
 <div><h3>Sebelum bepergian</h3><p>Data rute bus per 30 Oktober 2026${selang('2026-10-30',hariWIB())>120?' dan <b>sudah lebih dari 4 bulan</b>':''}. Data bisa berubah atau keliru. Periksa jadwal dan tarif di aplikasi resmi Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI.</p><p>Menemukan yang salah? Tulis di tab <b>Masukan</b>.</p></div></div>`],
 hak:['Hak cipta',()=>`<div class="kisi">
 <div><h3>Tentang permainan ini</h3><table><tr><th>Nama</th><td>Integrasi Intermoda DKI Jakarta 2027</td></tr><tr><th>Pembuat</th><td>${luarSitus(REPO,'andreassandhi (GitHub)')}</td></tr><tr><th>Dibuat</th><td><b>${DIBUAT}</b></td></tr><tr><th>Terakhir diperbarui</th><td>${DIPERBARUI}</td></tr></table></div>
-<div><h3>Hak cipta permainan</h3><p><b>© 2026 andreassandhi.</b> Rancangan permainan, tulisan, kode, dan gambar kendaraan dibuat untuk permainan ini.</p><p>Gambar kendaraan adalah ilustrasi, bukan foto atau aset resmi operator. Nama dan logo pada kendaraan milik operatornya masing-masing.</p></div>
+<div><h3>Hak cipta permainan</h3><p><b>© 2026 andreassandhi.</b> Rancangan permainan, tulisan, kode, dan gambar kendaraan dibuat untuk permainan ini.</p><p>Gambar kendaraan adalah ilustrasi, bukan foto atau aset resmi operator. Nama dan logo pada kendaraan milik operatornya masing-masing dan digunakan dengan izin.</p></div>
 <div><h3>Hak cipta data</h3><ul><li>Data bus: © PT Transjakarta, lisensi ${luarSitus('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}, telah diolah untuk permainan ini.</li><li>Peta, batas wilayah, dan lintasan kereta: © kontributor OpenStreetMap, lisensi ${luarSitus('https://opendatacommons.org/licenses/odbl/','ODbL')}. Data turunannya mengikuti lisensi yang sama.</li><li>Peta interaktif: Leaflet 1.9.4 (BSD-2-Clause).</li><li>Foto dan isi iklan milik masing-masing pemasang.</li></ul></div>
 <div><h3>Bukan aplikasi resmi</h3><p>Permainan edukasi ini tidak dibuat atau disahkan oleh Pemprov DKI Jakarta, Transjakarta, MRT Jakarta, LRT Jakarta, atau KAI. Nama layanan dan merek milik pemiliknya masing-masing.</p></div></div>`]};
 // HP: bagian buka-tutup, hanya satu yang terbuka. Laptop: daftar bagian di kiri, isinya di kanan.
